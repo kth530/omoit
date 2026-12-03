@@ -1,0 +1,351 @@
+{
+  "_sheet": "색 역할 · 레이어드",
+  "_note": "B표 상태: 근거 충분 / 방향 확인 필요 / 안 됨 / 스냅만. 03 '안내'의 '칸별 규칙'대로 메인 + 이너·레이어는 '근거 충분'만 허용.",
+  "roles": [
+    {
+      "color": "흰색",
+      "snap_main": 7,
+      "snap_inner": 12,
+      "snap_shoes": 2,
+      "snap_hat": 1,
+      "role": "이너 1순위 + 메인",
+      "source": "스냅에서 이너·레이어 12회로 가장 많음. 장원: 차콜·버건디와는 '레이어드로나 입는 것', 합의: 흰색–차콜 '흰색을 레이어드로'. 태현: 흰티 단독 상의는 초보에게 어려움 → 셔츠 정도로."
+    },
+    {
+      "color": "아이보리",
+      "snap_main": 6,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "라이트그레이",
+      "snap_main": 10,
+      "snap_inner": 1,
+      "snap_shoes": 3,
+      "snap_hat": 0,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "그레이",
+      "snap_main": 14,
+      "snap_inner": 3,
+      "snap_shoes": 1,
+      "snap_hat": 1,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "차콜",
+      "snap_main": 5,
+      "snap_inner": 1,
+      "snap_shoes": 0,
+      "snap_hat": 3,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "검정",
+      "snap_main": 30,
+      "snap_inner": 1,
+      "snap_shoes": 18,
+      "snap_hat": 8,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "네이비",
+      "snap_main": 10,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 2,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "베이지",
+      "snap_main": 6,
+      "snap_inner": 1,
+      "snap_shoes": 6,
+      "snap_hat": 1,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "카키",
+      "snap_main": 11,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "메인 (상의 쪽)",
+      "source": "방향 조건: 연청·브라운·네이비 하의와 쓸 때 카키가 상의 (태현)."
+    },
+    {
+      "color": "브라운",
+      "snap_main": 9,
+      "snap_inner": 0,
+      "snap_shoes": 15,
+      "snap_hat": 2,
+      "role": "메인 + 신발",
+      "source": "스냅 신발 15회(검정 다음). 합의: 라이트그레이와는 다크 브라운 포인트, 네이비·진청과는 짙은 톤일 때."
+    },
+    {
+      "color": "연청",
+      "snap_main": 4,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "진청",
+      "snap_main": 4,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "버건디",
+      "snap_main": 3,
+      "snap_inner": 0,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "메인 (상의 쪽)",
+      "source": "방향 조건 8건이 모두 '버건디 상의일 때' (검정·차콜·네이비·연청·진청·흰색·라이트그레이·브라운). 합의: 라이트그레이와는 톤다운해서 포인트로."
+    },
+    {
+      "color": "하늘",
+      "snap_main": 1,
+      "snap_inner": 3,
+      "snap_shoes": 0,
+      "snap_hat": 0,
+      "role": "레이어드·포인트 위주",
+      "source": "합의: 네이비–하늘 '하늘은 레이어드 포인트로만, 메인 색 X' · 버건디–하늘 '하늘을 이너로'. 장원 메모 4건(흰색·라이트그레이·네이비·버건디와 레이어드로만)."
+    }
+  ],
+  "layering": [
+    {
+      "main": "차콜",
+      "over": "흰색",
+      "status": "근거 충분",
+      "source": "합의 '흰색을 레이어드로' · 장원 '레이어드로나 입는 것'"
+    },
+    {
+      "main": "네이비",
+      "over": "하늘",
+      "status": "근거 충분",
+      "source": "합의 '하늘은 레이어드 포인트로만' · 장원 '레이어드일 시'"
+    },
+    {
+      "main": "버건디",
+      "over": "하늘",
+      "status": "근거 충분",
+      "source": "합의 '하늘을 이너로 레이어드해 포인트' (단, 초보에겐 부담) · 장원 '레이어드 국한'"
+    },
+    {
+      "main": "차콜 + 연청",
+      "over": "흰색",
+      "status": "근거 충분",
+      "source": "태현 '흰티로 레이어드해서 층을 나누면 좋은 조합' (3색 조합)",
+      "main_is_plain_color": false
+    },
+    {
+      "main": "라이트그레이",
+      "over": "브라운 (다크)",
+      "status": "근거 충분",
+      "source": "합의 '다크 브라운을 포인트로, 밝은 브라운은 X'",
+      "over_is_plain_color": false
+    },
+    {
+      "main": "라이트그레이",
+      "over": "버건디 (톤다운)",
+      "status": "근거 충분",
+      "source": "합의 '톤다운해서 포인트로 살리면 괜찮으나 소화 어려움'",
+      "over_is_plain_color": false
+    },
+    {
+      "main": "차콜",
+      "over": "하늘",
+      "status": "근거 충분",
+      "source": "태현 '포인트를 주고 싶다면 나쁘지 않을 듯' · 합의는 '하늘 셔츠 + 차콜 슬랙스면 고려'"
+    },
+    {
+      "main": "흰색 ↔ 하늘",
+      "over": null,
+      "status": "방향 확인 필요",
+      "source": "장원 '레이어드 정석조합' — 어느 쪽을 겹치는지 없음",
+      "main_is_plain_color": false
+    },
+    {
+      "main": "라이트그레이 ↔ 하늘",
+      "over": null,
+      "status": "방향 확인 필요",
+      "source": "장원 '레이어드로는 좋음, 상하의로는 최악'",
+      "main_is_plain_color": false
+    },
+    {
+      "main": "흰색 ↔ 버건디",
+      "over": null,
+      "status": "방향 확인 필요",
+      "source": "장원 '레이어드 조합으로나 입는 것'",
+      "main_is_plain_color": false
+    },
+    {
+      "main": "브라운 ↔ 버건디",
+      "over": null,
+      "status": "방향 확인 필요",
+      "source": "장원 '보통 정석 레이어드 조합' · 합의는 '버건디 상의 + 브라운 하의'",
+      "main_is_plain_color": false
+    },
+    {
+      "main": "브라운",
+      "over": "하늘",
+      "status": "안 됨",
+      "source": "장원 '레이어드도 안 어울려, 상하의로도 안 어울려'"
+    },
+    {
+      "main": "검정",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 6회 (메인에 검정, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "그레이",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 4회 (메인에 그레이, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "네이비",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 3회 (메인에 네이비, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "브라운",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 3회 (메인에 브라운, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "베이지",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 2회 (메인에 베이지, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "카키",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 2회 (메인에 카키, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "네이비",
+      "over": "그레이",
+      "status": "스냅만",
+      "source": "스냅 2회 (메인에 네이비, 이너·레이어에 그레이)"
+    },
+    {
+      "main": "연청",
+      "over": "하늘",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 연청, 이너·레이어에 하늘)"
+    },
+    {
+      "main": "카키",
+      "over": "하늘",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 카키, 이너·레이어에 하늘)"
+    },
+    {
+      "main": "베이지",
+      "over": "차콜",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 베이지, 이너·레이어에 차콜)"
+    },
+    {
+      "main": "카키",
+      "over": "차콜",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 카키, 이너·레이어에 차콜)"
+    },
+    {
+      "main": "검정",
+      "over": "베이지",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 검정, 이너·레이어에 베이지)"
+    },
+    {
+      "main": "연청",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 연청, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "검정",
+      "over": "라이트그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 검정, 이너·레이어에 라이트그레이)"
+    },
+    {
+      "main": "버건디",
+      "over": "라이트그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 버건디, 이너·레이어에 라이트그레이)"
+    },
+    {
+      "main": "진청",
+      "over": "라이트그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 진청, 이너·레이어에 라이트그레이)"
+    },
+    {
+      "main": "아이보리",
+      "over": "그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 아이보리, 이너·레이어에 그레이)"
+    },
+    {
+      "main": "버건디",
+      "over": "검정",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 버건디, 이너·레이어에 검정)"
+    },
+    {
+      "main": "베이지",
+      "over": "하늘",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 베이지, 이너·레이어에 하늘)"
+    },
+    {
+      "main": "브라운",
+      "over": "그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 브라운, 이너·레이어에 그레이)"
+    },
+    {
+      "main": "라이트그레이",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 라이트그레이, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "아이보리",
+      "over": "흰색",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 아이보리, 이너·레이어에 흰색)"
+    },
+    {
+      "main": "카키",
+      "over": "그레이",
+      "status": "스냅만",
+      "source": "스냅 1회 (메인에 카키, 이너·레이어에 그레이)"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "_sheet": "색 목록",
+  "colors": [
+    {
+      "name": "흰색",
+      "hex": "#FFFFFF",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "밝음"
+    },
+    {
+      "name": "아이보리",
+      "hex": "#F5F0E1",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "밝음"
+    },
+    {
+      "name": "라이트그레이",
+      "hex": "#C8C8C8",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "밝음"
+    },
+    {
+      "name": "그레이",
+      "hex": "#8C8C8C",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "중간"
+    },
+    {
+      "name": "차콜",
+      "hex": "#3C3C3C",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "어두움"
+    },
+    {
+      "name": "검정",
+      "hex": "#000000",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "어두움"
+    },
+    {
+      "name": "네이비",
+      "hex": "#1F2A44",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "어두움"
+    },
+    {
+      "name": "베이지",
+      "hex": "#D8C3A5",
+      "group": "기본색",
+      "family": "브라운 계열",
+      "lightness": "밝음"
+    },
+    {
+      "name": "카키",
+      "hex": "#5E5B3C",
+      "group": "기본색",
+      "family": "그린 계열",
+      "lightness": "중간"
+    },
+    {
+      "name": "브라운",
+      "hex": "#6B4423",
+      "group": "기본색",
+      "family": "브라운 계열",
+      "lightness": "중간"
+    },
+    {
+      "name": "연청",
+      "hex": "#8FAACC",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "밝음"
+    },
+    {
+      "name": "진청",
+      "hex": "#2E4A7A",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "중간"
+    },
+    {
+      "name": "버건디",
+      "hex": "#6D1A2B",
+      "group": "강조색",
+      "family": "빨강 계열",
+      "lightness": "어두움"
+    },
+    {
+      "name": "하늘",
+      "hex": "#9CCBEA",
+      "group": "강조색",
+      "family": "파랑 계열",
+      "lightness": "밝음"
+    }
+  ]
+}

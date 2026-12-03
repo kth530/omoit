@@ -1,0 +1,82 @@
+{
+  "_note": "변환 스크립트가 만든다. 손으로 고치지 않는다.",
+  "generated_by": "scripts/convert_tables.py",
+  "data_versions": {
+    "01_weather_items.xlsx": "옷 · 날씨표 확정본 v1.2",
+    "02_outfit_combos.xlsx": "옷 조합표 확정본 v1 (12/2 '같이 못 입는 조합' 등산화 · 트래킹화 분리 포함)",
+    "03_color_pairs.xlsx": "색조합 최종본 v1.1",
+    "04_personal_color.xlsx": "퍼스널컬러표 확정본 v1 (12/2)"
+  },
+  "sources": [
+    {
+      "file": "data/source/01_weather_items.xlsx",
+      "table": "옷 · 날씨표",
+      "sha256": "0c491ef17bf6d4afbc1a7c2570028821c12037e3d187996e31bdbdabf11af818"
+    },
+    {
+      "file": "data/source/02_outfit_combos.xlsx",
+      "table": "옷 조합표",
+      "sha256": "b691dfe75c5814969aa0bccdf8507b49d3aeac2ec29aaf1d43826dc09fbdf339"
+    },
+    {
+      "file": "data/source/03_color_pairs.xlsx",
+      "table": "색조합표",
+      "sha256": "9a7361a83bb8173c62efbbe94998b8f991dcd8dd2365981578109eb25070f295"
+    },
+    {
+      "file": "data/source/04_personal_color.xlsx",
+      "table": "퍼스널컬러표",
+      "sha256": "e791c41954a3e386b9b48d0db1ed21be82d8638bb7fb5b6a230ed51a0052ee61"
+    }
+  ],
+  "checks": {
+    "names": {
+      "items_01": 76,
+      "items_02": 75,
+      "colors": 14,
+      "styles": 13
+    },
+    "temp_bands": {
+      "bands": 11,
+      "diffs": 1
+    },
+    "color_matrix": {
+      "pairs": 91,
+      "mismatches": 0
+    }
+  },
+  "warnings": [
+    {
+      "code": "B1",
+      "message": "02 '아우터 두 겹' 11줄(L23~L33)의 속 아우터 '후드 집업 (+기모)'를 ['후드 집업', '기모 후드 집업']로 펼쳤다 — 엑셀을 고치면 이 코드를 지운다"
+    },
+    {
+      "code": "B2",
+      "message": "02 '신발 · 소품': 소품 이름 '히트텍' → '히트텍 · 발열 내의'로 맞췄다 (01 '아이템 속성' 이름) — 엑셀을 고치면 이 코드를 지운다"
+    },
+    {
+      "code": "C5",
+      "message": "03 '조건' 방향 2줄에서 상의 · 하의를 못 읽었다 → docs/color_direction_draft.md에서 확인 필요: 흰색–버건디: '하의 버건디는 너무 강렬' (문장에 '색 + 상의/하의' 꼴이 없음) / 흰색–브라운: '흰색 상의면 약해짐' (한쪽만 말하고 말투가 분명하지 않음)"
+    },
+    {
+      "code": "C4",
+      "message": "03 '조건' 중 v0에서 쓰지 않는 종류: 레이어드 11줄 · 진하기 13줄 · 아이템 5줄 (OPEN_QUESTIONS OQ-11 ~ OQ-13)"
+    },
+    {
+      "code": "C2",
+      "message": "03 '색 역할 · 레이어드' B표 메인 색 5줄이 14색 이름이 아니다: 라이트그레이 ↔ 하늘 · 브라운 ↔ 버건디 · 차콜 + 연청 · 흰색 ↔ 버건디 · 흰색 ↔ 하늘"
+    },
+    {
+      "code": "C3",
+      "message": "03 '색 역할 · 레이어드' B표 겹치는 색 2줄이 14색 이름이 아니다: 버건디 (톤다운) · 브라운 (다크)"
+    },
+    {
+      "code": "C1",
+      "message": "03 '색 역할 · 레이어드' B표 상태: 근거 충분 7줄 · 방향 확인 필요 4줄 · 안 됨 1줄 · 스냅만 23줄 — 03 '안내'대로 v0은 '근거 충분'만 쓴다"
+    },
+    {
+      "code": "B3",
+      "message": "01 '기온별 후보' 재계산 대조: 23~27℃ 1순위: 시트에 없음 — 볼레로"
+    }
+  ]
+}

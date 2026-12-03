@@ -1,0 +1,2499 @@
+{
+  "_sheet": "상하의 조합",
+  "order": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C007",
+    "C008",
+    "C009",
+    "C010",
+    "C011",
+    "C012",
+    "C013",
+    "C014",
+    "C015",
+    "C016",
+    "C017",
+    "C018",
+    "C019",
+    "C020",
+    "C021",
+    "C023",
+    "C024",
+    "C025",
+    "C026",
+    "C028",
+    "C030",
+    "C031",
+    "C032",
+    "C033",
+    "C034",
+    "C036",
+    "C037",
+    "C038",
+    "C006",
+    "C039",
+    "C041",
+    "C042",
+    "C043",
+    "C044",
+    "C045",
+    "C046",
+    "C047",
+    "C048",
+    "C049",
+    "C050",
+    "C051",
+    "C052",
+    "C053",
+    "C054",
+    "C055",
+    "C056",
+    "C057",
+    "C058",
+    "C059",
+    "C060",
+    "C061",
+    "C062",
+    "C064",
+    "C065",
+    "C066",
+    "C067",
+    "C068",
+    "C069",
+    "C070",
+    "C071",
+    "C072",
+    "C073",
+    "C074",
+    "C075",
+    "C076",
+    "C077",
+    "C078",
+    "C079",
+    "C080",
+    "C081",
+    "C082",
+    "C083",
+    "C084",
+    "C085",
+    "C086",
+    "C087",
+    "C088",
+    "C089",
+    "C091",
+    "C092",
+    "C093",
+    "C022",
+    "C094",
+    "C095",
+    "C096",
+    "C098",
+    "C099",
+    "C100",
+    "C101",
+    "C102",
+    "C103",
+    "C104",
+    "C105",
+    "C106",
+    "C107",
+    "C108",
+    "C109",
+    "C110",
+    "C111",
+    "C112",
+    "C113",
+    "C114",
+    "C115",
+    "C116",
+    "C117",
+    "C118",
+    "C119",
+    "C121",
+    "C122",
+    "C135",
+    "C124",
+    "C125",
+    "C126",
+    "C127",
+    "C027",
+    "C128",
+    "C129",
+    "C097",
+    "C029",
+    "C040",
+    "C131",
+    "C133",
+    "C120",
+    "C123",
+    "C035",
+    "C063",
+    "C130",
+    "C132",
+    "C090",
+    "C134",
+    "C136",
+    "C137",
+    "C138",
+    "C139"
+  ],
+  "pairs": {
+    "C001": {
+      "id": "C001",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C002": {
+      "id": "C002",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": null
+    },
+    "C003": {
+      "id": "C003",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": "v5 유지: 장원: 스타일 = 미니멀, 캐주얼 → 태그 반영"
+    },
+    "C004": {
+      "id": "C004",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C005": {
+      "id": "C005",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.68,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C007": {
+      "id": "C007",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.68,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C008": {
+      "id": "C008",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.68,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C009": {
+      "id": "C009",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.63,
+      "fleece_pairs": [
+        "기모 맨투맨",
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C010": {
+      "id": "C010",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.46,
+      "fleece_pairs": [
+        "기모 맨투맨"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C011": {
+      "id": "C011",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.63,
+      "fleece_pairs": [
+        "기모 맨투맨",
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C012": {
+      "id": "C012",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.63,
+      "fleece_pairs": [
+        "기모 맨투맨",
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C013": {
+      "id": "C013",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C014": {
+      "id": "C014",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.25,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": null
+    },
+    "C015": {
+      "id": "C015",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": "v5 유지: 장원: 스타일 = 미니멀, 캐주얼 → 태그 반영"
+    },
+    "C016": {
+      "id": "C016",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C017": {
+      "id": "C017",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "아메카지"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.58,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": "v5 유지: 장원: 스타일 = 캐주얼, 댄디 → 셔츠에 캐주얼 태그 반영"
+    },
+    "C018": {
+      "id": "C018",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.41,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": null
+    },
+    "C019": {
+      "id": "C019",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "포멀",
+        "댄디",
+        "시크"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.58,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C020": {
+      "id": "C020",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피",
+        "댄디",
+        "아메카지"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.58,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C021": {
+      "id": "C021",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.53,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C023": {
+      "id": "C023",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "포멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.53,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C024": {
+      "id": "C024",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.53,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C025": {
+      "id": "C025",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.65,
+      "fleece_pairs": [
+        "기모 후드 티셔츠",
+        "기모 데님 팬츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C026": {
+      "id": "C026",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 후드 티셔츠"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C028": {
+      "id": "C028",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.65,
+      "fleece_pairs": [
+        "기모 후드 티셔츠",
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "기본",
+      "reason": null
+    },
+    "C030": {
+      "id": "C030",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.46,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C031": {
+      "id": "C031",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.33,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C032": {
+      "id": "C032",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.37,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C033": {
+      "id": "C033",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.51,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C034": {
+      "id": "C034",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.29,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C036": {
+      "id": "C036",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.66,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C037": {
+      "id": "C037",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.53,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C038": {
+      "id": "C038",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.57,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C006": {
+      "id": "C006",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "반바지",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.51,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "v5: 기본 → 가능 (태현: 계절감 · 부피 균형 / 장원: 남자 X, 여자 한정) · 성별 여성만 (장원)"
+    },
+    "C039": {
+      "id": "C039",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.71,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 코지룩으로 가능, 둘 다 부피감 있으면 둔해 보임"
+    },
+    "C041": {
+      "id": "C041",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 맨투맨",
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C042": {
+      "id": "C042",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.61,
+      "fleece_pairs": [
+        "기모 맨투맨"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C043": {
+      "id": "C043",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 맨투맨"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C044": {
+      "id": "C044",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.52,
+      "fleece_pairs": [
+        "기모 맨투맨"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C045": {
+      "id": "C045",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.66,
+      "fleece_pairs": [
+        "기모 맨투맨",
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C046": {
+      "id": "C046",
+      "kind": "상하의",
+      "top": "맨투맨",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.44,
+      "fleece_pairs": [
+        "기모 맨투맨"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C047": {
+      "id": "C047",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (남성)",
+      "bottom": "데님 팬츠",
+      "sex": "남성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C048": {
+      "id": "C048",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (남성)",
+      "bottom": "반바지",
+      "sex": "남성",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.22,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C049": {
+      "id": "C049",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (남성)",
+      "bottom": "슬랙스",
+      "sex": "남성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 의도적인 스트릿 코디에 적합"
+    },
+    "C050": {
+      "id": "C050",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (남성)",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "남성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 여름 스트릿 · 빈티지에서 활용"
+    },
+    "C051": {
+      "id": "C051",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (남성)",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "남성",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C052": {
+      "id": "C052",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "데님 팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C053": {
+      "id": "C053",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.24,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C054": {
+      "id": "C054",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.37,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C055": {
+      "id": "C055",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.24,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C056": {
+      "id": "C056",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.28,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C057": {
+      "id": "C057",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "반바지",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.22,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C058": {
+      "id": "C058",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "슬랙스",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 민소매(남성)과 같은 사유"
+    },
+    "C059": {
+      "id": "C059",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 민소매(남성)과 같은 사유"
+    },
+    "C060": {
+      "id": "C060",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C061": {
+      "id": "C061",
+      "kind": "상하의",
+      "top": "민소매 · 나시 (여성)",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.2,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C062": {
+      "id": "C062",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.52,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C064": {
+      "id": "C064",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C065": {
+      "id": "C065",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.37,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C066": {
+      "id": "C066",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.41,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C067": {
+      "id": "C067",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.35,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C068": {
+      "id": "C068",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.52,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C069": {
+      "id": "C069",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.52,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C070": {
+      "id": "C070",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.55,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C071": {
+      "id": "C071",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.33,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C072": {
+      "id": "C072",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.27,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C073": {
+      "id": "C073",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C074": {
+      "id": "C074",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.27,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C075": {
+      "id": "C075",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C076": {
+      "id": "C076",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.45,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C077": {
+      "id": "C077",
+      "kind": "상하의",
+      "top": "반소매 티셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.23,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C078": {
+      "id": "C078",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "데님 팬츠",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C079": {
+      "id": "C079",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.46,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C080": {
+      "id": "C080",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "걸리시"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.33,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C081": {
+      "id": "C081",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "걸리시",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.37,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C082": {
+      "id": "C082",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "반바지",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C083": {
+      "id": "C083",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "슬랙스",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "포멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C084": {
+      "id": "C084",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 잘 어울리지만 장식 많은 블라우스는 대비 큼"
+    },
+    "C085": {
+      "id": "C085",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "걸리시"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.29,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C086": {
+      "id": "C086",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.56,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C087": {
+      "id": "C087",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.43,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C088": {
+      "id": "C088",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.47,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C089": {
+      "id": "C089",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C091": {
+      "id": "C091",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.51,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C092": {
+      "id": "C092",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.38,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C093": {
+      "id": "C093",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C022": {
+      "id": "C022",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.36,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "v5: 기본 → 가능 (태현: 두꺼운 니트 + 반바지와 같은 사유)"
+    },
+    "C094": {
+      "id": "C094",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.56,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 소재 · 핏 선택이 중요"
+    },
+    "C095": {
+      "id": "C095",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.34,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C096": {
+      "id": "C096",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C098": {
+      "id": "C098",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C099": {
+      "id": "C099",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.35,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C100": {
+      "id": "C100",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.39,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C101": {
+      "id": "C101",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.33,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C102": {
+      "id": "C102",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C103": {
+      "id": "C103",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "프레피",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C104": {
+      "id": "C104",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.53,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C105": {
+      "id": "C105",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C106": {
+      "id": "C106",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "데님 팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C107": {
+      "id": "C107",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.25,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C108": {
+      "id": "C108",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.38,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C109": {
+      "id": "C109",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "걸리시"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.25,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C110": {
+      "id": "C110",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "걸리시"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.29,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C111": {
+      "id": "C111",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "반바지",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.23,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C112": {
+      "id": "C112",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "슬랙스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C113": {
+      "id": "C113",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C114": {
+      "id": "C114",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.43,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C115": {
+      "id": "C115",
+      "kind": "상하의",
+      "top": "크롭 티셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿",
+        "걸리시"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.21,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C116": {
+      "id": "C116",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.59,
+      "fleece_pairs": [
+        "기모 데님 팬츠"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 장원: 스타일 = 미니멀, 캐주얼"
+    },
+    "C117": {
+      "id": "C117",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.57,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C118": {
+      "id": "C118",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.44,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C119": {
+      "id": "C119",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.48,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": null
+    },
+    "C121": {
+      "id": "C121",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "댄디",
+        "시크"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.59,
+      "fleece_pairs": [
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C122": {
+      "id": "C122",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "댄디"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.59,
+      "fleece_pairs": [
+        "기모 코튼 팬츠 · 치노"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C135": {
+      "id": "C135",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.62,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 기본 조합은 아님 · 스타일 궁합 주의 → OK (v5 스타일 반영)"
+    },
+    "C124": {
+      "id": "C124",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [
+        "기모 후드 티셔츠",
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C125": {
+      "id": "C125",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.63,
+      "fleece_pairs": [
+        "기모 후드 티셔츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C126": {
+      "id": "C126",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.5,
+      "fleece_pairs": [
+        "기모 후드 티셔츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C127": {
+      "id": "C127",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.54,
+      "fleece_pairs": [
+        "기모 후드 티셔츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C027": {
+      "id": "C027",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.65,
+      "fleece_pairs": [
+        "기모 후드 티셔츠",
+        "기모 슬랙스"
+      ],
+      "grade": "가능",
+      "reason": "v5: 기본 → 가능 (태현: 요즘 쓰이지만 슬랙스 핏 · 후드 디자인 영향이 큼)"
+    },
+    "C128": {
+      "id": "C128",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼",
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.68,
+      "fleece_pairs": [
+        "기모 후드 티셔츠",
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 장원: 스타일 = 캐주얼, 스포티 → 태그 반영"
+    },
+    "C129": {
+      "id": "C129",
+      "kind": "상하의",
+      "top": "후드 티셔츠",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "스트릿"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.46,
+      "fleece_pairs": [
+        "기모 후드 티셔츠"
+      ],
+      "grade": "가능",
+      "reason": null
+    },
+    "C097": {
+      "id": "C097",
+      "kind": "상하의",
+      "top": "카라 · 피케 티셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.35,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "가능",
+      "reason": "v5 유지: 태현: 애슬레저에선 가능, 기본 조합은 아님 · 스타일 궁합 OK → 주의 (v5 스타일 반영)"
+    },
+    "C029": {
+      "id": "C029",
+      "kind": "상하의",
+      "top": "긴소매 티셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "스포티"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.33,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 일반 긴소매보다 오버핏 · 운동용 상의가 맞음)"
+    },
+    "C040": {
+      "id": "C040",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.49,
+      "fleece_pairs": [],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 데일리 코디로는 제한적)"
+    },
+    "C131": {
+      "id": "C131",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.51,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 조화 어려움 / 장원: 절대 안 됨) · 스타일 궁합 주의 → OK (v5 스타일 반영)"
+    },
+    "C133": {
+      "id": "C133",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.61,
+      "fleece_pairs": [
+        "기모 트레이닝 · 조거 팬츠"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 대비가 커서 믹스매치 스타일링 필요) · 스타일 궁합 주의 → OK (v5 스타일 반영)"
+    },
+    "C120": {
+      "id": "C120",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 계절감 차이 / 장원: 이상함)"
+    },
+    "C123": {
+      "id": "C123",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "핫팬츠",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 특정 스타일링 필요 / 장원: 이상함)"
+    },
+    "C035": {
+      "id": "C035",
+      "kind": "상하의",
+      "top": "두꺼운 니트",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.53,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 롱니트면 자연스럽지만 일반 기장은 비율 애매) · 스타일 궁합 OK → 주의 (v5 스타일 반영)"
+    },
+    "C063": {
+      "id": "C063",
+      "kind": "상하의",
+      "top": "반소매 셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.37,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 일반 기장 반소매 셔츠는 실루엣 맞추기 어려움) · 스타일 궁합 OK → 주의 (v5 스타일 반영)"
+    },
+    "C130": {
+      "id": "C130",
+      "kind": "상하의",
+      "top": "블라우스",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.33,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 분위기 · 실루엣이 안 맞음)"
+    },
+    "C132": {
+      "id": "C132",
+      "kind": "상하의",
+      "top": "셔츠",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.43,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 일반 기장 셔츠는 비율 맞추기 어려움)"
+    },
+    "C090": {
+      "id": "C090",
+      "kind": "상하의",
+      "top": "얇은 니트",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.38,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 일반 기장은 단독 매치 애매, 롱니트면 적합) · 스타일 궁합 OK → 주의 (v5 스타일 반영)"
+    },
+    "C134": {
+      "id": "C134",
+      "kind": "상하의",
+      "top": "터틀넥",
+      "bottom": "레깅스",
+      "sex": "여성",
+      "styles": [
+        "(다른 스타일끼리)"
+      ],
+      "style_fit": "주의",
+      "clo_ref": 0.44,
+      "fleece_pairs": [
+        "기모 레깅스"
+      ],
+      "grade": "빼기",
+      "reason": "v5: 가능 → 빼기 (태현: 상하의 모두 밀착돼 균형 어려움)"
+    },
+    "C136": {
+      "id": "C136",
+      "kind": "원피스",
+      "top": "긴소매 원피스",
+      "bottom": "(없음)",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.41,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "추울 땐 스타킹 · 타이츠 (엔진이 기온 보고 붙임)"
+    },
+    "C137": {
+      "id": "C137",
+      "kind": "원피스",
+      "top": "니트 원피스",
+      "bottom": "(없음)",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.55,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "추울 땐 스타킹 · 타이츠 (엔진이 기온 보고 붙임)"
+    },
+    "C138": {
+      "id": "C138",
+      "kind": "원피스",
+      "top": "반소매 · 민소매 원피스",
+      "bottom": "(없음)",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "걸리시",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.34,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "추울 땐 스타킹 · 타이츠 (엔진이 기온 보고 붙임)"
+    },
+    "C139": {
+      "id": "C139",
+      "kind": "원피스",
+      "top": "뷔스티에 원피스",
+      "bottom": "(없음)",
+      "sex": "여성",
+      "styles": [
+        "캐주얼",
+        "미니멀",
+        "걸리시",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "추울 땐 스타킹 · 타이츠 (엔진이 기온 보고 붙임)"
+    }
+  }
+}

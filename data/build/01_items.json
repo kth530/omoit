@@ -1,0 +1,2733 @@
+{
+  "_sheet": "아이템 속성",
+  "order": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24",
+    "I25",
+    "I26",
+    "I27",
+    "I28",
+    "I29",
+    "I30",
+    "I31",
+    "I32",
+    "I33",
+    "I34",
+    "I35",
+    "I36",
+    "I37",
+    "I38",
+    "I39",
+    "I40",
+    "I41",
+    "I42",
+    "I43",
+    "I44",
+    "I45",
+    "I46",
+    "I47",
+    "I48",
+    "I49",
+    "I50",
+    "I51",
+    "I52",
+    "I53",
+    "I54",
+    "I55",
+    "I56",
+    "I57",
+    "I58",
+    "I59",
+    "I60",
+    "I61",
+    "I62",
+    "I63",
+    "I64",
+    "I65",
+    "I66",
+    "I67",
+    "I68",
+    "I69",
+    "I70",
+    "I71",
+    "I72",
+    "I73",
+    "I74",
+    "I75",
+    "I76"
+  ],
+  "items": {
+    "I01": {
+      "id": "I01",
+      "slot": "아우터",
+      "name": "롱패딩",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 4,
+      "tier2_range_text": "-22~6℃",
+      "layer": null,
+      "clo": 0.75,
+      "clo_level": "아주 따뜻",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "차콜",
+        "카키",
+        "베이지",
+        "라이트그레이",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "롱패딩",
+      "search_variants": [
+        "구스 롱패딩"
+      ],
+      "clo_source": "추정: 파카 0.70(ET)보다 길이 김",
+      "memo": null
+    },
+    "I02": {
+      "id": "I02",
+      "slot": "아우터",
+      "name": "숏패딩",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.55,
+      "clo_level": "아주 따뜻",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "차콜",
+        "브라운",
+        "카키"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "아이보리",
+        "그레이",
+        "하늘",
+        "베이지"
+      ],
+      "sex": "공용",
+      "search": "숏패딩",
+      "search_variants": [
+        "구스다운",
+        "덕다운",
+        "푸퍼",
+        "패딩 점퍼",
+        "크롭 패딩"
+      ],
+      "clo_source": "ET 다운 재킷",
+      "memo": null
+    },
+    "I03": {
+      "id": "I03",
+      "slot": "아우터",
+      "name": "겨울 울 코트",
+      "thickness": "두꺼움",
+      "temp_min": -10,
+      "temp_max": 8,
+      "tier2_range_text": "-12~10℃",
+      "layer": null,
+      "clo": 0.6,
+      "clo_level": "아주 따뜻",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "베이지",
+        "네이비"
+      ],
+      "sub_colors": [
+        "브라운",
+        "그레이",
+        "아이보리"
+      ],
+      "sex": "공용",
+      "search": "울 코트",
+      "search_variants": [
+        "싱글 코트",
+        "더블 코트",
+        "핸드메이드 코트"
+      ],
+      "clo_source": "ET 코트",
+      "memo": null
+    },
+    "I04": {
+      "id": "I04",
+      "slot": "아우터",
+      "name": "무스탕",
+      "thickness": "두꺼움",
+      "temp_min": -10,
+      "temp_max": 8,
+      "tier2_range_text": "-12~10℃",
+      "layer": null,
+      "clo": 0.6,
+      "clo_level": "아주 따뜻",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "아이보리",
+        "베이지"
+      ],
+      "sub_colors": [
+        "차콜",
+        "그레이",
+        "라이트그레이",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "무스탕",
+      "search_variants": [],
+      "clo_source": "추정: 코트(ET)",
+      "memo": null
+    },
+    "I05": {
+      "id": "I05",
+      "slot": "아우터",
+      "name": "경량 패딩",
+      "thickness": "보통",
+      "temp_min": 5,
+      "temp_max": 11,
+      "tier2_range_text": "3~13℃",
+      "layer": "안에",
+      "clo": 0.35,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "차콜",
+        "하늘",
+        "베이지",
+        "그레이",
+        "카키"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "흰색",
+        "브라운",
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "경량 패딩",
+      "search_variants": [
+        "이너 다운"
+      ],
+      "clo_source": "추정: 재킷(ET)",
+      "memo": "속 아우터: 코트·패딩 등 겉 아우터 안에도 (그때 기온은 겉 아우터를 따름)"
+    },
+    "I06": {
+      "id": "I06",
+      "slot": "아우터",
+      "name": "플리스",
+      "thickness": "보통",
+      "temp_min": 5,
+      "temp_max": 11,
+      "tier2_range_text": "3~13℃",
+      "layer": null,
+      "clo": 0.35,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "아이보리",
+        "베이지",
+        "라이트그레이",
+        "네이비"
+      ],
+      "sub_colors": [
+        "브라운",
+        "그레이",
+        "카키",
+        "버건디",
+        "하늘",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "플리스 자켓",
+      "search_variants": [
+        "후리스",
+        "폴리스"
+      ],
+      "clo_source": "추정: 재킷(ET)",
+      "memo": null
+    },
+    "I07": {
+      "id": "I07",
+      "slot": "아우터",
+      "name": "가죽 재킷",
+      "thickness": "보통",
+      "temp_min": 5,
+      "temp_max": 11,
+      "tier2_range_text": "3~13℃",
+      "layer": null,
+      "clo": 0.35,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "차콜"
+      ],
+      "sub_colors": [],
+      "sex": "공용",
+      "search": "레더 자켓",
+      "search_variants": [],
+      "clo_source": "ET 재킷",
+      "memo": null
+    },
+    "I08": {
+      "id": "I08",
+      "slot": "아우터",
+      "name": "트렌치코트",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 16,
+      "tier2_range_text": "7~18℃",
+      "layer": null,
+      "clo": 0.44,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "베이지",
+        "차콜",
+        "네이비",
+        "카키"
+      ],
+      "sub_colors": [
+        "브라운",
+        "아이보리",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "트렌치 코트",
+      "search_variants": [],
+      "clo_source": "ASH 싱글 재킷(두꺼움)",
+      "memo": null
+    },
+    "I09": {
+      "id": "I09",
+      "slot": "아우터",
+      "name": "블루종 · MA-1",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 16,
+      "tier2_range_text": "7~18℃",
+      "layer": null,
+      "clo": 0.35,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "카키",
+        "차콜"
+      ],
+      "sub_colors": [
+        "베이지",
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "블루종",
+      "search_variants": [
+        "MA-1",
+        "항공 점퍼",
+        "야구잠바",
+        "스타디움 재킷"
+      ],
+      "clo_source": "ET 재킷",
+      "memo": null
+    },
+    "I10": {
+      "id": "I10",
+      "slot": "아우터",
+      "name": "후드 집업",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": "안에",
+      "clo": 0.3,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "라이트그레이",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "흰색",
+        "브라운",
+        "버건디"
+      ],
+      "sex": "공용",
+      "search": "후드 집업",
+      "search_variants": [],
+      "clo_source": "추정: 스목(ET)",
+      "memo": "속 아우터: 코트·패딩 등 겉 아우터 안에도 (그때 기온은 겉 아우터를 따름)"
+    },
+    "I11": {
+      "id": "I11",
+      "slot": "아우터",
+      "name": "기모 후드 집업",
+      "thickness": "보통",
+      "temp_min": 5,
+      "temp_max": 14,
+      "tier2_range_text": "3~16℃",
+      "layer": "안에",
+      "clo": 0.38,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "라이트그레이",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "흰색",
+        "브라운",
+        "버건디"
+      ],
+      "sex": "공용",
+      "search": "기모 후드 집업",
+      "search_variants": [
+        "속기모 후드 집업"
+      ],
+      "clo_source": "추정: 후드 집업 0.30 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 후드 집업 + 안쪽 기모 (따뜻함 +0.08) / 속 아우터: 코트·패딩 등 겉 아우터 안에도 (그때 기온은 겉 아우터를 따름)"
+    },
+    "I12": {
+      "id": "I12",
+      "slot": "아우터",
+      "name": "데님 재킷",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": null,
+      "clo": 0.3,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비",
+        "진청",
+        "연청",
+        "브라운"
+      ],
+      "sub_colors": [
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "데님 자켓",
+      "search_variants": [],
+      "clo_source": "추정: 재킷보다 얇음",
+      "memo": null
+    },
+    "I13": {
+      "id": "I13",
+      "slot": "아우터",
+      "name": "블레이저",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": "안에",
+      "clo": 0.36,
+      "clo_level": "두툼",
+      "cool_delta": -0.05,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "브라운",
+        "네이비"
+      ],
+      "sub_colors": [
+        "그레이",
+        "베이지",
+        "카키",
+        "아이보리"
+      ],
+      "sex": "공용",
+      "search": "블레이저",
+      "search_variants": [
+        "쿨 블레이저"
+      ],
+      "clo_source": "ASH 싱글 재킷(얇음)",
+      "memo": "속 아우터: 울 코트 · 트렌치 등 코트 안에 (패딩 안엔 X). 그때 기온은 겉 아우터를 따름"
+    },
+    "I14": {
+      "id": "I14",
+      "slot": "아우터",
+      "name": "바람막이 · 아노락",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": null,
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "차콜",
+        "네이비",
+        "흰색"
+      ],
+      "sub_colors": [
+        "베이지",
+        "카키",
+        "하늘",
+        "브라운",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "바람막이",
+      "search_variants": [],
+      "clo_source": "ET 얇은 여름 재킷",
+      "memo": null
+    },
+    "I15": {
+      "id": "I15",
+      "slot": "아우터",
+      "name": "카디건",
+      "thickness": "얇음",
+      "temp_min": 15,
+      "temp_max": 22,
+      "tier2_range_text": "13~24℃",
+      "layer": "안에",
+      "clo": 0.2,
+      "clo_level": "얇음",
+      "cool_delta": -0.05,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비",
+        "그레이",
+        "브라운",
+        "버건디"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "라이트그레이",
+        "베이지",
+        "흰색",
+        "카키"
+      ],
+      "sex": "공용",
+      "search": "카디건",
+      "search_variants": [
+        "크롭 카디건",
+        "니트 카디건",
+        "린넨 카디건",
+        "가디건"
+      ],
+      "clo_source": "ET 얇은 스웨터",
+      "memo": "속 아우터: 코트·패딩 등 겉 아우터 안에도 (그때 기온은 겉 아우터를 따름)"
+    },
+    "I16": {
+      "id": "I16",
+      "slot": "아우터",
+      "name": "오버셔츠 · 셔츠 재킷",
+      "thickness": "얇음",
+      "temp_min": 17,
+      "temp_max": 22,
+      "tier2_range_text": "15~24℃",
+      "layer": null,
+      "clo": 0.3,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "차콜",
+        "베이지",
+        "브라운",
+        "카키"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "하늘",
+        "그레이",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "오버셔츠",
+      "search_variants": [
+        "린넨 오버셔츠",
+        "셔츠 자켓",
+        "셔켓"
+      ],
+      "clo_source": "추정: 플란넬 셔츠(ET)",
+      "memo": null
+    },
+    "I17": {
+      "id": "I17",
+      "slot": "아우터",
+      "name": "패딩 베스트 (아우터)",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 16,
+      "tier2_range_text": "7~18℃",
+      "layer": "위에",
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "브라운"
+      ],
+      "sub_colors": [
+        "베이지",
+        "카키",
+        "라이트그레이",
+        "아이보리",
+        "연청"
+      ],
+      "sex": "공용",
+      "search": "패딩 베스트",
+      "search_variants": [
+        "패딩 조끼",
+        "푸퍼 베스트"
+      ],
+      "clo_source": "추정: 베스트 0.13(ET) + 두꺼운 충전재",
+      "memo": "후드티·맨투맨 위에. 5℃엔 팔이 추움(태현)"
+    },
+    "I18": {
+      "id": "I18",
+      "slot": "아우터",
+      "name": "트위드 · 숏 재킷",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": null,
+      "clo": 0.3,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "하늘"
+      ],
+      "sub_colors": [
+        "흰색",
+        "차콜",
+        "네이비",
+        "그레이",
+        "카키"
+      ],
+      "sex": "여성",
+      "search": "트위드 자켓",
+      "search_variants": [
+        "트위드 자켓",
+        "크롭 자켓"
+      ],
+      "clo_source": "추정: 재킷보다 짧음",
+      "memo": null
+    },
+    "I19": {
+      "id": "I19",
+      "slot": "아우터",
+      "name": "볼레로",
+      "thickness": "얇음",
+      "temp_min": 17,
+      "temp_max": 27,
+      "tier2_range_text": "15~29℃",
+      "layer": null,
+      "clo": 0.1,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.03,
+      "basic": "트렌디",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "차콜",
+        "흰색",
+        "그레이",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "베이지",
+        "하늘",
+        "네이비",
+        "카키"
+      ],
+      "sex": "여성",
+      "search": "볼레로",
+      "search_variants": [
+        "니트 볼레로",
+        "린넨 볼레로"
+      ],
+      "clo_source": "추정: 짧은 소매 덧옷",
+      "memo": "원피스·슬리브리스 위에"
+    },
+    "I20": {
+      "id": "I20",
+      "slot": "아우터",
+      "name": "야상",
+      "thickness": "보통",
+      "temp_min": 0,
+      "temp_max": 16,
+      "tier2_range_text": "-2~18℃",
+      "layer": null,
+      "clo": 0.45,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "카키",
+        "검정",
+        "베이지"
+      ],
+      "sub_colors": [
+        "네이비",
+        "차콜"
+      ],
+      "sex": "공용",
+      "search": "야상",
+      "search_variants": [
+        "야상 패딩",
+        "M-65",
+        "피쉬테일 파카",
+        "필드 자켓"
+      ],
+      "clo_source": "추정: 재킷 0.35(ET)보다 길고 두꺼움",
+      "memo": "안감 있는 야상 패딩은 영하 근처까지"
+    },
+    "I21": {
+      "id": "I21",
+      "slot": "상의",
+      "name": "민소매 · 나시 (남성)",
+      "thickness": "얇음",
+      "temp_min": 28,
+      "temp_max": 40,
+      "tier2_range_text": "26~42℃",
+      "layer": null,
+      "clo": 0.06,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.02,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "그레이",
+        "차콜"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "아이보리",
+        "베이지"
+      ],
+      "sex": "남성",
+      "search": "나시",
+      "search_variants": [
+        "민소매",
+        "슬리브리스",
+        "탱크탑",
+        "쿨 나시"
+      ],
+      "clo_source": "ET 민소매 셔츠",
+      "memo": "남성은 잘 안 입음 → 엔진에서 우선순위 낮게"
+    },
+    "I22": {
+      "id": "I22",
+      "slot": "상의",
+      "name": "반소매 티셔츠",
+      "thickness": "얇음",
+      "temp_min": 20,
+      "temp_max": 40,
+      "tier2_range_text": "18~42℃",
+      "layer": "안에",
+      "clo": 0.09,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.02,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "흰색",
+        "검정",
+        "차콜",
+        "라이트그레이",
+        "그레이"
+      ],
+      "sub_colors": [
+        "네이비",
+        "버건디",
+        "아이보리",
+        "카키",
+        "브라운"
+      ],
+      "sex": "공용",
+      "search": "반팔 티셔츠",
+      "search_variants": [
+        "무지 반팔",
+        "오버핏 반팔",
+        "쿨 반소매 티셔츠"
+      ],
+      "clo_source": "ET 티셔츠",
+      "memo": "아우터 안 이너로는 기온 상관없이 / 이너로 입을 땐 무지"
+    },
+    "I23": {
+      "id": "I23",
+      "slot": "상의",
+      "name": "카라 · 피케 티셔츠",
+      "thickness": "얇음",
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.17,
+      "clo_level": "얇음",
+      "cool_delta": -0.02,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "흰색",
+        "차콜",
+        "아이보리",
+        "브라운"
+      ],
+      "sub_colors": [
+        "그레이",
+        "베이지",
+        "하늘",
+        "버건디",
+        "라이트그레이"
+      ],
+      "sex": "공용",
+      "search": "피케 티셔츠",
+      "search_variants": [
+        "쿨 카라"
+      ],
+      "clo_source": "ASH 반소매 니트 셔츠",
+      "memo": null
+    },
+    "I24": {
+      "id": "I24",
+      "slot": "상의",
+      "name": "반소매 셔츠",
+      "thickness": "얇음",
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.19,
+      "clo_level": "얇음",
+      "cool_delta": -0.03,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "네이비",
+        "차콜",
+        "그레이"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "하늘",
+        "브라운",
+        "베이지",
+        "카키"
+      ],
+      "sex": "공용",
+      "search": "반팔 셔츠",
+      "search_variants": [
+        "린넨 반소매 셔츠"
+      ],
+      "clo_source": "ASH 반소매 드레스 셔츠",
+      "memo": null
+    },
+    "I25": {
+      "id": "I25",
+      "slot": "상의",
+      "name": "긴소매 티셔츠",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 22,
+      "tier2_range_text": "10~24℃",
+      "layer": "안에",
+      "clo": 0.15,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "그레이",
+        "차콜",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "네이비",
+        "카키",
+        "브라운",
+        "베이지"
+      ],
+      "sex": "공용",
+      "search": "긴팔 티셔츠",
+      "search_variants": [],
+      "clo_source": "ET 얇은 긴소매 블라우스 수준",
+      "memo": null
+    },
+    "I26": {
+      "id": "I26",
+      "slot": "상의",
+      "name": "셔츠",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 22,
+      "tier2_range_text": "10~24℃",
+      "layer": "안에",
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "흰색",
+        "검정",
+        "네이비",
+        "차콜",
+        "하늘",
+        "그레이"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "라이트그레이",
+        "브라운",
+        "베이지",
+        "카키"
+      ],
+      "sex": "공용",
+      "search": "셔츠",
+      "search_variants": [
+        "옥스포드 셔츠",
+        "스트라이프 셔츠",
+        "린넨 셔츠"
+      ],
+      "clo_source": "ASH 긴소매 드레스 셔츠",
+      "memo": "흰티 대신 셔츠(태현 메모)"
+    },
+    "I27": {
+      "id": "I27",
+      "slot": "상의",
+      "name": "맨투맨",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 19,
+      "tier2_range_text": "7~21℃",
+      "layer": null,
+      "clo": 0.3,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "네이비",
+        "차콜",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "버건디",
+        "브라운",
+        "카키",
+        "베이지"
+      ],
+      "sex": "공용",
+      "search": "맨투맨",
+      "search_variants": [],
+      "clo_source": "추정: 스웨트셔츠 (ASH 스웨트 상하 0.74)",
+      "memo": null
+    },
+    "I28": {
+      "id": "I28",
+      "slot": "상의",
+      "name": "기모 맨투맨",
+      "thickness": "보통",
+      "temp_min": 0,
+      "temp_max": 12,
+      "tier2_range_text": "-2~14℃",
+      "layer": null,
+      "clo": 0.38,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "네이비",
+        "차콜",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "버건디",
+        "브라운",
+        "카키",
+        "베이지"
+      ],
+      "sex": "공용",
+      "search": "기모 맨투맨",
+      "search_variants": [
+        "속기모 맨투맨"
+      ],
+      "clo_source": "추정: 맨투맨 0.30 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 맨투맨 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I29": {
+      "id": "I29",
+      "slot": "상의",
+      "name": "후드 티셔츠",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 19,
+      "tier2_range_text": "7~21℃",
+      "layer": null,
+      "clo": 0.32,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "그레이",
+        "라이트그레이",
+        "차콜",
+        "버건디"
+      ],
+      "sub_colors": [
+        "카키",
+        "아이보리",
+        "베이지",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "후드 티셔츠",
+      "search_variants": [],
+      "clo_source": "추정: 맨투맨 + 후드",
+      "memo": null
+    },
+    "I30": {
+      "id": "I30",
+      "slot": "상의",
+      "name": "기모 후드 티셔츠",
+      "thickness": "보통",
+      "temp_min": 0,
+      "temp_max": 12,
+      "tier2_range_text": "-2~14℃",
+      "layer": null,
+      "clo": 0.4,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "그레이",
+        "라이트그레이",
+        "차콜",
+        "버건디"
+      ],
+      "sub_colors": [
+        "카키",
+        "아이보리",
+        "베이지",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "기모 후드 티셔츠",
+      "search_variants": [
+        "속기모 후드 티셔츠"
+      ],
+      "clo_source": "추정: 후드 티셔츠 0.32 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 후드 티셔츠 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I31": {
+      "id": "I31",
+      "slot": "상의",
+      "name": "얇은 니트",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": null,
+      "clo": 0.2,
+      "clo_level": "얇음",
+      "cool_delta": -0.03,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비",
+        "그레이",
+        "브라운",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "베이지",
+        "버건디",
+        "라이트그레이"
+      ],
+      "sex": "공용",
+      "search": "니트",
+      "search_variants": [
+        "라운드 니트",
+        "브이넥 니트",
+        "린넨 얇은 니트"
+      ],
+      "clo_source": "ET 얇은 스웨터",
+      "memo": null
+    },
+    "I32": {
+      "id": "I32",
+      "slot": "상의",
+      "name": "터틀넥",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 16,
+      "tier2_range_text": "-22~18℃",
+      "layer": "안에",
+      "clo": 0.26,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "브라운",
+        "아이보리",
+        "그레이"
+      ],
+      "sub_colors": [
+        "흰색",
+        "베이지",
+        "라이트그레이",
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "터틀넥",
+      "search_variants": [],
+      "clo_source": "ET 얇은 터틀넥",
+      "memo": "코트 안 레이어드 / 단독보다 다른 옷과 겹쳐 입기"
+    },
+    "I33": {
+      "id": "I33",
+      "slot": "상의",
+      "name": "두꺼운 니트",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 11,
+      "tier2_range_text": "-22~13℃",
+      "layer": null,
+      "clo": 0.35,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "네이비",
+        "검정",
+        "아이보리",
+        "차콜",
+        "그레이"
+      ],
+      "sub_colors": [
+        "브라운",
+        "베이지",
+        "라이트그레이",
+        "카키",
+        "하늘",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "케이블 니트",
+      "search_variants": [],
+      "clo_source": "ET 두꺼운 스웨터",
+      "memo": null
+    },
+    "I34": {
+      "id": "I34",
+      "slot": "상의",
+      "name": "블라우스",
+      "thickness": "얇음",
+      "temp_min": 17,
+      "temp_max": 27,
+      "tier2_range_text": "15~29℃",
+      "layer": "안에",
+      "clo": 0.15,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "흰색",
+        "차콜"
+      ],
+      "sub_colors": [
+        "네이비",
+        "그레이",
+        "라이트그레이",
+        "하늘"
+      ],
+      "sex": "여성",
+      "search": "블라우스",
+      "search_variants": [
+        "셔링 블라우스",
+        "리본 블라우스"
+      ],
+      "clo_source": "ET 얇은 긴소매 블라우스",
+      "memo": null
+    },
+    "I35": {
+      "id": "I35",
+      "slot": "상의",
+      "name": "크롭 티셔츠",
+      "thickness": "얇음",
+      "temp_min": 20,
+      "temp_max": 40,
+      "tier2_range_text": "18~42℃",
+      "layer": null,
+      "clo": 0.07,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "흰색",
+        "검정",
+        "차콜",
+        "그레이",
+        "네이비"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "버건디",
+        "라이트그레이"
+      ],
+      "sex": "여성",
+      "search": "크롭 티셔츠",
+      "search_variants": [],
+      "clo_source": "추정: 티셔츠보다 짧음",
+      "memo": null
+    },
+    "I36": {
+      "id": "I36",
+      "slot": "상의",
+      "name": "뷔스티에",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 27,
+      "tier2_range_text": "10~29℃",
+      "layer": "위에",
+      "clo": 0.1,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "트렌디",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "그레이",
+        "흰색",
+        "차콜"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "하늘",
+        "베이지",
+        "네이비",
+        "카키",
+        "브라운"
+      ],
+      "sex": "여성",
+      "search": "뷔스티에",
+      "search_variants": [],
+      "clo_source": "추정: 덧입는 민소매",
+      "memo": "셔츠·티 위에 겹쳐 입기"
+    },
+    "I37": {
+      "id": "I37",
+      "slot": "상의",
+      "name": "니트 베스트",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 19,
+      "tier2_range_text": "10~21℃",
+      "layer": "위에",
+      "clo": 0.12,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "베이지",
+        "아이보리",
+        "차콜",
+        "그레이"
+      ],
+      "sub_colors": [
+        "카키",
+        "라이트그레이",
+        "브라운",
+        "하늘"
+      ],
+      "sex": "공용",
+      "search": "니트 베스트",
+      "search_variants": [],
+      "clo_source": "ET 민소매 베스트",
+      "memo": "셔츠·긴팔 티 위에"
+    },
+    "I38": {
+      "id": "I38",
+      "slot": "상의",
+      "name": "민소매 · 나시 (여성)",
+      "thickness": "얇음",
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.06,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.02,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "그레이",
+        "아이보리",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "베이지",
+        "차콜",
+        "네이비"
+      ],
+      "sex": "여성",
+      "search": "나시",
+      "search_variants": [
+        "슬리브리스",
+        "캐미솔",
+        "니트 나시",
+        "레이스 탑",
+        "쿨 나시"
+      ],
+      "clo_source": "ET 민소매 셔츠",
+      "memo": "카디건·블라우스 안에 받쳐도 됨 (슬리브리스 톱 합침)"
+    },
+    "I39": {
+      "id": "I39",
+      "slot": "이너",
+      "name": "경량 패딩 베스트 (이너)",
+      "thickness": "얇음",
+      "temp_min": 0,
+      "temp_max": 16,
+      "tier2_range_text": "-2~18℃",
+      "layer": "안에",
+      "clo": 0.15,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "차콜",
+        "하늘",
+        "베이지",
+        "그레이",
+        "카키"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "흰색",
+        "브라운",
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "경량 패딩 베스트",
+      "search_variants": [
+        "이너 다운 베스트",
+        "경량 조끼"
+      ],
+      "clo_source": "추정: 베스트 0.13(ET) + 얇은 충전재",
+      "memo": "정장·코트 안에"
+    },
+    "I40": {
+      "id": "I40",
+      "slot": "원피스",
+      "name": "긴소매 원피스",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 22,
+      "tier2_range_text": "10~24℃",
+      "layer": null,
+      "clo": 0.33,
+      "clo_level": "두툼",
+      "cool_delta": -0.05,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리",
+        "차콜",
+        "그레이"
+      ],
+      "sub_colors": [
+        "베이지",
+        "네이비",
+        "라이트그레이",
+        "브라운"
+      ],
+      "sex": "여성",
+      "search": "롱슬리브 원피스",
+      "search_variants": [
+        "미디 원피스",
+        "맥시 원피스",
+        "셔츠 원피스",
+        "린넨 긴소매 원피스"
+      ],
+      "clo_source": "ASH 긴소매 셔츠드레스(얇음)",
+      "memo": "상의+하의 칸을 한 번에"
+    },
+    "I41": {
+      "id": "I41",
+      "slot": "원피스",
+      "name": "반소매 · 민소매 원피스",
+      "thickness": "얇음",
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.26,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "네이비",
+        "차콜",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "하늘",
+        "라이트그레이",
+        "베이지",
+        "그레이"
+      ],
+      "sex": "여성",
+      "search": "반팔 원피스",
+      "search_variants": [
+        "미니 원피스",
+        "슬리브리스 원피스",
+        "린넨 반소매"
+      ],
+      "clo_source": "ASH 민소매 0.23 ~ 반소매 0.29",
+      "memo": "상의+하의 칸을 한 번에"
+    },
+    "I42": {
+      "id": "I42",
+      "slot": "원피스",
+      "name": "니트 원피스",
+      "thickness": "두꺼움",
+      "temp_min": -5,
+      "temp_max": 11,
+      "tier2_range_text": "-7~13℃",
+      "layer": null,
+      "clo": 0.47,
+      "clo_level": "아주 따뜻",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "아이보리",
+        "그레이",
+        "브라운",
+        "네이비"
+      ],
+      "sub_colors": [
+        "하늘",
+        "라이트그레이",
+        "흰색",
+        "카키",
+        "베이지"
+      ],
+      "sex": "여성",
+      "search": "니트 원피스",
+      "search_variants": [
+        "니트 롱 원피스"
+      ],
+      "clo_source": "ASH 긴소매 셔츠드레스(두꺼움)",
+      "memo": "아우터와 함께 (코트 · 짧은 아우터 모두 OK)"
+    },
+    "I43": {
+      "id": "I43",
+      "slot": "원피스",
+      "name": "뷔스티에 원피스",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 27,
+      "tier2_range_text": "10~29℃",
+      "layer": "위에",
+      "clo": 0.23,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "트렌디",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "흰색",
+        "차콜",
+        "그레이"
+      ],
+      "sub_colors": [
+        "하늘",
+        "라이트그레이",
+        "베이지",
+        "카키",
+        "브라운"
+      ],
+      "sex": "여성",
+      "search": "뷔스티에 원피스",
+      "search_variants": [],
+      "clo_source": "ASH 민소매 드레스(얇음)",
+      "memo": "셔츠·티 위에 겹쳐 입는 원피스"
+    },
+    "I44": {
+      "id": "I44",
+      "slot": "하의",
+      "name": "반바지",
+      "thickness": "얇음",
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.08,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.02,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "차콜",
+        "그레이",
+        "네이비",
+        "베이지"
+      ],
+      "sub_colors": [
+        "카키",
+        "진청",
+        "브라운",
+        "아이보리",
+        "하늘"
+      ],
+      "sex": "공용",
+      "search": "반바지",
+      "search_variants": [
+        "쿨 반바지"
+      ],
+      "clo_source": "ET 반바지 0.06 ~ 워킹쇼츠 0.11",
+      "memo": null
+    },
+    "I45": {
+      "id": "I45",
+      "slot": "하의",
+      "name": "데님 팬츠",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 27,
+      "tier2_range_text": "-22~29℃",
+      "layer": null,
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": -0.03,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "진청",
+        "연청",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "라이트그레이",
+        "브라운",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "데님 팬츠",
+      "search_variants": [
+        "와이드 데님",
+        "스트레이트 데님",
+        "부츠컷 데님",
+        "슬림 데님",
+        "쿨 데님 팬츠"
+      ],
+      "clo_source": "ET 보통 바지",
+      "memo": "영하엔 기모 버전(별도 아이템)도 후보"
+    },
+    "I46": {
+      "id": "I46",
+      "slot": "하의",
+      "name": "기모 데님 팬츠",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.33,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "진청",
+        "연청",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "라이트그레이",
+        "브라운",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "기모 데님 팬츠",
+      "search_variants": [
+        "속기모 데님 팬츠"
+      ],
+      "clo_source": "추정: 데님 팬츠 0.25 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 데님 팬츠 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I47": {
+      "id": "I47",
+      "slot": "하의",
+      "name": "코튼 팬츠 · 치노",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 27,
+      "tier2_range_text": "-22~29℃",
+      "layer": null,
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "베이지",
+        "카키",
+        "브라운"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "차콜"
+      ],
+      "sex": "공용",
+      "search": "치노 팬츠",
+      "search_variants": [
+        "와이드 코튼 팬츠",
+        "스트레이트 치노",
+        "슬림 치노",
+        "린넨 코튼 팬츠"
+      ],
+      "clo_source": "ET 보통 바지",
+      "memo": "영하엔 기모 버전(별도 아이템)도 후보"
+    },
+    "I48": {
+      "id": "I48",
+      "slot": "하의",
+      "name": "기모 코튼 팬츠 · 치노",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.33,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "베이지",
+        "카키",
+        "브라운"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "차콜"
+      ],
+      "sex": "공용",
+      "search": "기모 치노 팬츠",
+      "search_variants": [
+        "속기모 코튼 팬츠"
+      ],
+      "clo_source": "추정: 코튼 팬츠 · 치노 0.25 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 코튼 팬츠 · 치노 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I49": {
+      "id": "I49",
+      "slot": "하의",
+      "name": "슬랙스",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 27,
+      "tier2_range_text": "-22~29℃",
+      "layer": null,
+      "clo": 0.25,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "그레이",
+        "베이지",
+        "브라운"
+      ],
+      "sex": "공용",
+      "search": "슬랙스",
+      "search_variants": [
+        "와이드 슬랙스",
+        "스트레이트 슬랙스",
+        "부츠컷 슬랙스",
+        "슬림 슬랙스",
+        "플레어 팬츠",
+        "린넨 슬랙스"
+      ],
+      "clo_source": "ET 보통 바지",
+      "memo": "영하엔 기모 버전(별도 아이템)도 후보"
+    },
+    "I50": {
+      "id": "I50",
+      "slot": "하의",
+      "name": "기모 슬랙스",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.33,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "그레이",
+        "베이지",
+        "브라운"
+      ],
+      "sex": "공용",
+      "search": "기모 슬랙스",
+      "search_variants": [
+        "속기모 슬랙스"
+      ],
+      "clo_source": "추정: 슬랙스 0.25 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 슬랙스 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I51": {
+      "id": "I51",
+      "slot": "하의",
+      "name": "트레이닝 · 조거 팬츠",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 22,
+      "tier2_range_text": "-22~24℃",
+      "layer": null,
+      "clo": 0.28,
+      "clo_level": "보통",
+      "cool_delta": -0.05,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "그레이",
+        "차콜"
+      ],
+      "sub_colors": [
+        "브라운",
+        "카키",
+        "아이보리",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "트레이닝 팬츠",
+      "search_variants": [
+        "쿨 트레이닝"
+      ],
+      "clo_source": "추정: 스웨트팬츠",
+      "memo": "영하엔 기모 버전(별도 아이템)도 후보"
+    },
+    "I52": {
+      "id": "I52",
+      "slot": "하의",
+      "name": "기모 트레이닝 · 조거 팬츠",
+      "thickness": "두꺼움",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.36,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "그레이",
+        "차콜"
+      ],
+      "sub_colors": [
+        "브라운",
+        "카키",
+        "아이보리",
+        "흰색"
+      ],
+      "sex": "공용",
+      "search": "기모 트레이닝 팬츠",
+      "search_variants": [
+        "속기모 트레이닝"
+      ],
+      "clo_source": "추정: 트레이닝 · 조거 팬츠 0.28 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 트레이닝 · 조거 팬츠 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I53": {
+      "id": "I53",
+      "slot": "하의",
+      "name": "롱스커트",
+      "thickness": "보통",
+      "temp_min": 9,
+      "temp_max": 27,
+      "tier2_range_text": "7~29℃",
+      "layer": null,
+      "clo": 0.23,
+      "clo_level": "보통",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "흰색",
+        "라이트그레이",
+        "아이보리",
+        "그레이"
+      ],
+      "sub_colors": [
+        "브라운",
+        "베이지",
+        "네이비",
+        "카키",
+        "하늘"
+      ],
+      "sex": "여성",
+      "search": "롱스커트",
+      "search_variants": [
+        "맥시 스커트",
+        "머메이드 스커트"
+      ],
+      "clo_source": "ASH 스커트(두꺼움)",
+      "memo": null
+    },
+    "I54": {
+      "id": "I54",
+      "slot": "하의",
+      "name": "미니 스커트",
+      "thickness": "얇음",
+      "temp_min": 17,
+      "temp_max": 40,
+      "tier2_range_text": "15~42℃",
+      "layer": null,
+      "clo": 0.1,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "흰색",
+        "아이보리",
+        "라이트그레이",
+        "베이지",
+        "브라운"
+      ],
+      "sub_colors": [
+        "네이비",
+        "버건디",
+        "그레이",
+        "카키",
+        "하늘"
+      ],
+      "sex": "여성",
+      "search": "미니 스커트",
+      "search_variants": [
+        "스커트 팬츠",
+        "데님 미니 스커트",
+        "플리츠 미니 스커트"
+      ],
+      "clo_source": "추정: 얇은 스커트보다 짧음",
+      "memo": null
+    },
+    "I55": {
+      "id": "I55",
+      "slot": "하의",
+      "name": "미디 · 플리츠 스커트",
+      "thickness": "보통",
+      "temp_min": 12,
+      "temp_max": 27,
+      "tier2_range_text": "10~29℃",
+      "layer": null,
+      "clo": 0.14,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "아이보리",
+        "흰색",
+        "그레이"
+      ],
+      "sub_colors": [
+        "베이지",
+        "네이비",
+        "카키",
+        "브라운",
+        "하늘",
+        "진청"
+      ],
+      "sex": "여성",
+      "search": "플리츠 스커트",
+      "search_variants": [
+        "미디 스커트",
+        "플리츠 스커트"
+      ],
+      "clo_source": "ASH 스커트(얇음)",
+      "memo": null
+    },
+    "I56": {
+      "id": "I56",
+      "slot": "하의",
+      "name": "레깅스",
+      "thickness": "보통",
+      "temp_min": 5,
+      "temp_max": 22,
+      "tier2_range_text": "3~24℃",
+      "layer": null,
+      "clo": 0.1,
+      "clo_level": "아주 얇음",
+      "cool_delta": -0.03,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "그레이",
+        "브라운",
+        "베이지"
+      ],
+      "sex": "여성",
+      "search": "레깅스",
+      "search_variants": [
+        "쿨 레깅스"
+      ],
+      "clo_source": "추정",
+      "memo": null
+    },
+    "I57": {
+      "id": "I57",
+      "slot": "하의",
+      "name": "기모 레깅스",
+      "thickness": "두꺼움",
+      "temp_min": -10,
+      "temp_max": 8,
+      "tier2_range_text": "-12~10℃",
+      "layer": null,
+      "clo": 0.18,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비"
+      ],
+      "sub_colors": [
+        "그레이",
+        "브라운",
+        "베이지"
+      ],
+      "sex": "여성",
+      "search": "기모 레깅스",
+      "search_variants": [
+        "속기모 레깅스"
+      ],
+      "clo_source": "추정: 레깅스 0.10 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 레깅스 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I58": {
+      "id": "I58",
+      "slot": "하의",
+      "name": "핫팬츠",
+      "thickness": "얇음",
+      "temp_min": 28,
+      "temp_max": 40,
+      "tier2_range_text": "26~42℃",
+      "layer": null,
+      "clo": 0.06,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "라이트그레이",
+        "차콜",
+        "그레이",
+        "네이비",
+        "베이지"
+      ],
+      "sub_colors": [
+        "카키",
+        "진청",
+        "브라운",
+        "아이보리",
+        "하늘"
+      ],
+      "sex": "여성",
+      "search": "핫팬츠",
+      "search_variants": [
+        "숏팬츠",
+        "데님 쇼츠"
+      ],
+      "clo_source": "ET 반바지(짧음)",
+      "memo": null
+    },
+    "I59": {
+      "id": "I59",
+      "slot": "레그웨어",
+      "name": "스타킹 · 타이츠",
+      "thickness": null,
+      "temp_min": -20,
+      "temp_max": 16,
+      "tier2_range_text": "-22~18℃",
+      "layer": null,
+      "clo": 0.05,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "흰색",
+        "아이보리",
+        "그레이",
+        "베이지"
+      ],
+      "sub_colors": [
+        "브라운",
+        "하늘",
+        "라이트그레이",
+        "네이비",
+        "버건디"
+      ],
+      "sex": "여성",
+      "search": "타이츠",
+      "search_variants": [
+        "블랙 스타킹"
+      ],
+      "clo_source": "ET 팬티스타킹 0.02 ~ 기모 타이츠",
+      "memo": "스커트·원피스를 16℃ 이하에 입을 때 함께"
+    },
+    "I60": {
+      "id": "I60",
+      "slot": "레그웨어",
+      "name": "기모 스타킹 · 타이츠",
+      "thickness": "보통",
+      "temp_min": -20,
+      "temp_max": 8,
+      "tier2_range_text": "-22~10℃",
+      "layer": null,
+      "clo": 0.13,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "흰색",
+        "아이보리",
+        "그레이",
+        "베이지"
+      ],
+      "sub_colors": [
+        "브라운",
+        "하늘",
+        "라이트그레이",
+        "네이비",
+        "버건디"
+      ],
+      "sex": "여성",
+      "search": "기모 타이츠",
+      "search_variants": [
+        "기모 타이츠",
+        "기모 스타킹"
+      ],
+      "clo_source": "추정: 스타킹 · 타이츠 0.05 + 기모 0.08 (무게 100~200g 증가 가정, KR 식)",
+      "memo": "기모 = 스타킹 · 타이츠 + 안쪽 기모 (따뜻함 +0.08)"
+    },
+    "I61": {
+      "id": "I61",
+      "slot": "레그웨어",
+      "name": "니삭스",
+      "thickness": null,
+      "temp_min": 9,
+      "temp_max": 19,
+      "tier2_range_text": "7~21℃",
+      "layer": null,
+      "clo": 0.03,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "트렌디",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리",
+        "그레이",
+        "차콜"
+      ],
+      "sub_colors": [
+        "라이트그레이",
+        "브라운",
+        "베이지",
+        "네이비"
+      ],
+      "sex": "여성",
+      "search": "니삭스",
+      "search_variants": [
+        "니삭스",
+        "레그워머"
+      ],
+      "clo_source": "추정",
+      "memo": "미니 스커트와"
+    },
+    "I62": {
+      "id": "I62",
+      "slot": "신발",
+      "name": "가죽 스니커즈",
+      "thickness": null,
+      "temp_min": -10,
+      "temp_max": 40,
+      "tier2_range_text": "-12~42℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리",
+        "브라운"
+      ],
+      "sub_colors": [
+        "베이지",
+        "그레이",
+        "라이트그레이"
+      ],
+      "sex": "공용",
+      "search": "스니커즈",
+      "search_variants": [
+        "레더 스니커즈"
+      ],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I63": {
+      "id": "I63",
+      "slot": "신발",
+      "name": "캔버스 스니커즈",
+      "thickness": null,
+      "temp_min": 9,
+      "temp_max": 40,
+      "tier2_range_text": "7~42℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": "Y",
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "네이비",
+        "베이지",
+        "브라운",
+        "차콜"
+      ],
+      "sex": "공용",
+      "search": "캔버스화",
+      "search_variants": [
+        "반스",
+        "컨버스"
+      ],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": "비·눈 오는 날 제외"
+    },
+    "I64": {
+      "id": "I64",
+      "slot": "신발",
+      "name": "러닝화",
+      "thickness": null,
+      "temp_min": -10,
+      "temp_max": 40,
+      "tier2_range_text": "-12~42℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "그레이",
+        "브라운",
+        "차콜",
+        "라이트그레이"
+      ],
+      "sex": "공용",
+      "search": "러닝화",
+      "search_variants": [],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I65": {
+      "id": "I65",
+      "slot": "신발",
+      "name": "로퍼",
+      "thickness": null,
+      "temp_min": 5,
+      "temp_max": 27,
+      "tier2_range_text": "3~29℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "베이지"
+      ],
+      "sex": "공용",
+      "search": "로퍼",
+      "search_variants": [],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I66": {
+      "id": "I66",
+      "slot": "신발",
+      "name": "더비 · 구두",
+      "thickness": null,
+      "temp_min": -10,
+      "temp_max": 27,
+      "tier2_range_text": "-12~29℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "베이지"
+      ],
+      "sub_colors": [],
+      "sex": "공용",
+      "search": "더비 슈즈",
+      "search_variants": [],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I67": {
+      "id": "I67",
+      "slot": "신발",
+      "name": "부츠",
+      "thickness": null,
+      "temp_min": -20,
+      "temp_max": 11,
+      "tier2_range_text": "-22~13℃",
+      "layer": null,
+      "clo": 0.05,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "베이지"
+      ],
+      "sub_colors": [
+        "차콜",
+        "아이보리"
+      ],
+      "sex": "공용",
+      "search": "첼시 부츠",
+      "search_variants": [
+        "앵클 부츠",
+        "워커",
+        "첼시 부츠"
+      ],
+      "clo_source": "추정: 발목 이상 덮음",
+      "memo": "스웨이드 소재는 비·눈 주의"
+    },
+    "I68": {
+      "id": "I68",
+      "slot": "신발",
+      "name": "샌들 · 슬라이드",
+      "thickness": null,
+      "temp_min": 23,
+      "temp_max": 40,
+      "tier2_range_text": "21~42℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": "Y",
+      "main_colors": [
+        "검정",
+        "흰색",
+        "아이보리",
+        "베이지"
+      ],
+      "sub_colors": [
+        "브라운",
+        "차콜",
+        "카키",
+        "그레이"
+      ],
+      "sex": "공용",
+      "search": "샌들",
+      "search_variants": [
+        "스트랩 샌들",
+        "슬라이드"
+      ],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I69": {
+      "id": "I69",
+      "slot": "신발",
+      "name": "플랫 · 메리제인",
+      "thickness": null,
+      "temp_min": 9,
+      "temp_max": 27,
+      "tier2_range_text": "7~29℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "브라운",
+        "그레이"
+      ],
+      "sub_colors": [
+        "아이보리",
+        "베이지",
+        "차콜"
+      ],
+      "sex": "여성",
+      "search": "메리제인",
+      "search_variants": [],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I70": {
+      "id": "I70",
+      "slot": "신발",
+      "name": "롱부츠",
+      "thickness": null,
+      "temp_min": -15,
+      "temp_max": 11,
+      "tier2_range_text": "-17~13℃",
+      "layer": null,
+      "clo": 0.05,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "브라운",
+        "베이지"
+      ],
+      "sub_colors": [
+        "그레이"
+      ],
+      "sex": "여성",
+      "search": "롱부츠",
+      "search_variants": [],
+      "clo_source": "추정: 발목 이상 덮음",
+      "memo": null
+    },
+    "I71": {
+      "id": "I71",
+      "slot": "신발",
+      "name": "펌프스 · 뮬",
+      "thickness": null,
+      "temp_min": 12,
+      "temp_max": 27,
+      "tier2_range_text": "10~29℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "베이지",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "브라운",
+        "흰색",
+        "버건디"
+      ],
+      "sex": "여성",
+      "search": "펌프스",
+      "search_variants": [
+        "펌프스",
+        "뮬",
+        "슬링백"
+      ],
+      "clo_source": "ET 얇은 밑창 신발",
+      "memo": null
+    },
+    "I72": {
+      "id": "I72",
+      "slot": "모자",
+      "name": "비니",
+      "thickness": null,
+      "temp_min": -20,
+      "temp_max": 11,
+      "tier2_range_text": "-22~13℃",
+      "layer": null,
+      "clo": 0.03,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "아이보리",
+        "차콜",
+        "그레이",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "흰색",
+        "베이지",
+        "네이비",
+        "브라운"
+      ],
+      "sex": "공용",
+      "search": "비니",
+      "search_variants": [],
+      "clo_source": "KR 모자 0.03",
+      "memo": null
+    },
+    "I73": {
+      "id": "I73",
+      "slot": "모자",
+      "name": "볼캡",
+      "thickness": null,
+      "temp_min": -20,
+      "temp_max": 40,
+      "tier2_range_text": "-22~42℃",
+      "layer": null,
+      "clo": 0.02,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "네이비",
+        "차콜",
+        "브라운"
+      ],
+      "sub_colors": [
+        "버건디",
+        "베이지",
+        "그레이",
+        "아이보리"
+      ],
+      "sex": "공용",
+      "search": "볼캡",
+      "search_variants": [
+        "모자",
+        "캡"
+      ],
+      "clo_source": "KR 모자 0.03 (얇음)",
+      "memo": null
+    },
+    "I74": {
+      "id": "I74",
+      "slot": "소품",
+      "name": "목도리",
+      "thickness": null,
+      "temp_min": -40,
+      "temp_max": 8,
+      "tier2_range_text": "-42~10℃",
+      "layer": null,
+      "clo": 0.05,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "차콜",
+        "아이보리",
+        "브라운",
+        "네이비",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "베이지",
+        "흰색",
+        "하늘",
+        "카키",
+        "버건디"
+      ],
+      "sex": "공용",
+      "search": "머플러",
+      "search_variants": [
+        "머플러",
+        "니트 머플러"
+      ],
+      "clo_source": "추정",
+      "memo": null
+    },
+    "I75": {
+      "id": "I75",
+      "slot": "소품",
+      "name": "장갑",
+      "thickness": null,
+      "temp_min": -40,
+      "temp_max": 4,
+      "tier2_range_text": "-42~6℃",
+      "layer": null,
+      "clo": 0.03,
+      "clo_level": "아주 얇음",
+      "cool_delta": null,
+      "basic": "기본템",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "그레이",
+        "차콜",
+        "브라운",
+        "아이보리"
+      ],
+      "sub_colors": [
+        "베이지",
+        "라이트그레이",
+        "흰색",
+        "하늘",
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "장갑",
+      "search_variants": [],
+      "clo_source": "KR 장갑·신발 0.03",
+      "memo": null
+    },
+    "I76": {
+      "id": "I76",
+      "slot": "내의",
+      "name": "히트텍 · 발열 내의",
+      "thickness": "얇음",
+      "temp_min": -40,
+      "temp_max": 11,
+      "tier2_range_text": "-42~13℃",
+      "layer": null,
+      "clo": 0.2,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "흰색",
+        "그레이",
+        "베이지"
+      ],
+      "sub_colors": [
+        "네이비"
+      ],
+      "sex": "공용",
+      "search": "히트텍",
+      "search_variants": [
+        "발열 내의",
+        "내복",
+        "히트텍 레깅스"
+      ],
+      "clo_source": "ASH 긴 내의 상의 0.20 (하의 0.15)",
+      "memo": "코디 추천엔 안 넣음. 한 벌이 조금 추울 때 안내 메시지로만 (점수 = 상의 기준, 하의까지 입으면 +0.15)"
+    }
+  }
+}

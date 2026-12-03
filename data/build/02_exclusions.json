@@ -1,0 +1,116 @@
+{
+  "_sheet": "같이 못 입는 조합",
+  "_skipped_note": "판정이 빈 줄 (OQ-07: 엔진은 무시). 대부분 우리 아이템 목록에 없는 옷.",
+  "pairs": [
+    {
+      "item_a": "블레이저",
+      "item_b": "롱패딩",
+      "verdict": "X",
+      "reason": "정장 위에 스포티 패딩 (11/08 회의: 정장 + 대장패딩)"
+    },
+    {
+      "item_a": "슬랙스",
+      "item_b": "롱패딩",
+      "verdict": "주의",
+      "reason": "출퇴근엔 흔하지만 '코디'로 추천하긴 애매"
+    },
+    {
+      "item_a": "기모 슬랙스",
+      "item_b": "롱패딩",
+      "verdict": "주의",
+      "reason": "슬랙스와 같음"
+    },
+    {
+      "item_a": "블레이저",
+      "item_b": "트레이닝 · 조거 팬츠",
+      "verdict": "X",
+      "reason": "포멀 + 스포티"
+    },
+    {
+      "item_a": "트레이닝 · 조거 팬츠",
+      "item_b": "더비 · 구두",
+      "verdict": "X",
+      "reason": "포멀 + 스포티"
+    },
+    {
+      "item_a": "트레이닝 · 조거 팬츠",
+      "item_b": "로퍼",
+      "verdict": "주의",
+      "reason": null
+    },
+    {
+      "item_a": "반바지",
+      "item_b": "부츠",
+      "verdict": "주의",
+      "reason": "v7: X → 주의 (태현: 워커 · 바이커 부츠 + 반바지 가능 / 장원: 레인부츠 + 반바지 많이 입음)"
+    },
+    {
+      "item_a": "셔츠",
+      "item_b": "러닝화",
+      "verdict": "주의",
+      "reason": null
+    },
+    {
+      "item_a": "겨울 울 코트",
+      "item_b": "러닝화",
+      "verdict": "주의",
+      "reason": "요즘은 흔하지만 초보에겐 애매"
+    }
+  ],
+  "_skipped": [
+    {
+      "item_a": "블레이저",
+      "item_b": "등산화",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "블레이저",
+      "item_b": "트래킹화",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "코트",
+      "item_b": "트랙자켓",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "코트",
+      "item_b": "저지",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "롱패딩",
+      "item_b": "반바지",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "린넨셔츠",
+      "item_b": "부츠 구두",
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "item_a": "반팔",
+      "item_b": "목도리",
+      "verdict": null,
+      "reason": "안에 입는거라면 얘기가 달라짐"
+    },
+    {
+      "item_a": "길이 긴 셔츠",
+      "item_b": "크롭자켓 숏패딩",
+      "verdict": null,
+      "reason": "안에 입는거라면 얘기가 달라짐"
+    },
+    {
+      "item_a": "스키니진",
+      "item_b": "어글리슈즈",
+      "verdict": null,
+      "reason": "근데 스키니진은 어디에나 안어울리긴함"
+    }
+  ]
+}

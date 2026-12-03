@@ -1,0 +1,621 @@
+{
+  "_sheet": "아우터 두 겹",
+  "rows": [
+    {
+      "id": "L01",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.95,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7: 기본 → 가능 (장원: 이너 베스트도 아닌 경량 패딩을 코트 안에? / 태현 ✔ 없음) · 원래 근거: 보그 · 얼루어: 코트 안 경량 패딩",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L02",
+      "outer": "트렌치코트",
+      "clo_ref": 0.79,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7: 기본 → 가능 (장원: 트렌치 안에 경량 패딩? / 태현 ✔ 없음) · 원래 근거: 보그 '아우터 안에 아우터': 트렌치 + 경량 패딩",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L03",
+      "outer": "롱패딩",
+      "clo_ref": 1.1,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (태현: 패딩 안 패딩은 빼는 게 좋음 / 장원: 이렇게들 입나?) · 원래 근거: 패딩 안 패딩 — 부피 큼",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L04",
+      "outer": "숏패딩",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (태현: 패딩 안 패딩은 빼는 게 좋음 / 장원: 롱패딩과 같은 의견) · 원래 근거: 패딩 안 패딩 — 부피 큼",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L05",
+      "outer": "무스탕",
+      "clo_ref": 0.95,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 진짜 안 어울림)",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L06",
+      "outer": "야상",
+      "clo_ref": 0.8,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "야상 내피처럼",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L07",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.7,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 안 어울림) · 원래 근거: 얼루어: 재킷 안 경량 패딩",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L08",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.7,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L09",
+      "outer": "데님 재킷",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "짧은 재킷 밖으로 패딩이 보임",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L10",
+      "outer": "플리스",
+      "clo_ref": 0.7,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L11",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.6,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7 유지: 가능만, 추천은 아님 (장원) · 아웃도어 레이어링",
+      "inner": "경량 패딩"
+    },
+    {
+      "id": "L12",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.75,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "에스콰이어 패딩 조끼: 코트 · 파카 안",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L13",
+      "outer": "트렌치코트",
+      "clo_ref": 0.59,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "에스콰이어 패딩 조끼: 재킷 · 코트 안",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L14",
+      "outer": "롱패딩",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7: 기본 → 가능 (태현: 패딩 안 패딩은 빼는 게 좋음 / 장원 ✔ 기본 → 한 칸) · 원래 근거: 에스콰이어 패딩 조끼: 파카 안",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L15",
+      "outer": "숏패딩",
+      "clo_ref": 0.7,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (태현: 패딩 안 패딩은 빼는 게 좋음)",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L16",
+      "outer": "무스탕",
+      "clo_ref": 0.75,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L17",
+      "outer": "야상",
+      "clo_ref": 0.6,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "에스콰이어 패딩 조끼: 파카 안",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L18",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.5,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L19",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.5,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L20",
+      "outer": "데님 재킷",
+      "clo_ref": 0.45,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L21",
+      "outer": "플리스",
+      "clo_ref": 0.5,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7 유지: 태현: 플리스 안 이너면 입을 만할지도? → 한 사람 의견이라 빼기 유지",
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L22",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.4,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "경량 패딩 베스트 (이너)"
+    },
+    {
+      "id": "L23",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르 후드 집업 기사 · 보그: 코트 + 후디",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L23",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르 후드 집업 기사 · 보그: 코트 + 후디",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L24",
+      "outer": "트렌치코트",
+      "clo_ref": 0.74,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 트렌치에도 후드 집업을? / 태현: 동의)",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L24",
+      "outer": "트렌치코트",
+      "clo_ref": 0.74,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 트렌치에도 후드 집업을? / 태현: 동의)",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L25",
+      "outer": "롱패딩",
+      "clo_ref": 1.05,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7 유지: 모자 두 겹 주의 — 탈부착 모자면 떼고 입기 (태현) · 엘르: 패딩 + 후드",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L25",
+      "outer": "롱패딩",
+      "clo_ref": 1.05,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7 유지: 모자 두 겹 주의 — 탈부착 모자면 떼고 입기 (태현) · 엘르: 패딩 + 후드",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L26",
+      "outer": "숏패딩",
+      "clo_ref": 0.85,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "v7 유지: 모자 두 겹 주의 — 탈부착 모자면 떼고 입기 (태현) · 엘르: 패딩 + 후드",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L26",
+      "outer": "숏패딩",
+      "clo_ref": 0.85,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "v7 유지: 모자 두 겹 주의 — 탈부착 모자면 떼고 입기 (태현) · 엘르: 패딩 + 후드",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L27",
+      "outer": "무스탕",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 안 어울림 / 태현 ✔ 없음)",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L27",
+      "outer": "무스탕",
+      "clo_ref": 0.9,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 안 어울림 / 태현 ✔ 없음)",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L28",
+      "outer": "야상",
+      "clo_ref": 0.75,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "v7 유지: 모자 없는 야상일 때 (태현) · 엘르 후드 집업 기사: 필드 재킷 안",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L28",
+      "outer": "야상",
+      "clo_ref": 0.75,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "v7 유지: 모자 없는 야상일 때 (태현) · 엘르 후드 집업 기사: 필드 재킷 안",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L29",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르 후드 집업 기사: 가죽 재킷 안",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L29",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르 후드 집업 기사: 가죽 재킷 안",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L30",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "얼루어: 봄버 안 후디",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L30",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "얼루어: 봄버 안 후디",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L31",
+      "outer": "데님 재킷",
+      "clo_ref": 0.6,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르: 데님 재킷 + 후드",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L31",
+      "outer": "데님 재킷",
+      "clo_ref": 0.6,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "엘르: 데님 재킷 + 후드",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L32",
+      "outer": "플리스",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7: 빼기 → 가능 (장원: 잘 어울릴 듯 / 태현: 인정, 꾸안꾸로도 좋음 → 둘 다 올리자 → 한 칸)",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L32",
+      "outer": "플리스",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "v7: 빼기 → 가능 (장원: 잘 어울릴 듯 / 태현: 인정, 꾸안꾸로도 좋음 → 둘 다 올리자 → 한 칸)",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L33",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.55,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 별로, 모자 두 겹 / 태현: 가능은 하지만 별로)",
+      "inner": "후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L33",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.55,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 별로, 모자 두 겹 / 태현: 가능은 하지만 별로)",
+      "inner": "기모 후드 집업",
+      "_normalized_from": "후드 집업 (+기모)"
+    },
+    {
+      "id": "L34",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.8,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "보그 코트 속 카디건 · 하퍼스 바자",
+      "inner": "카디건"
+    },
+    {
+      "id": "L35",
+      "outer": "트렌치코트",
+      "clo_ref": 0.64,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "코트 속 카디건",
+      "inner": "카디건"
+    },
+    {
+      "id": "L36",
+      "outer": "롱패딩",
+      "clo_ref": 0.95,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L37",
+      "outer": "숏패딩",
+      "clo_ref": 0.75,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L38",
+      "outer": "무스탕",
+      "clo_ref": 0.8,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L39",
+      "outer": "야상",
+      "clo_ref": 0.65,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L40",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.55,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "W: 재킷 안 카디건",
+      "inner": "카디건"
+    },
+    {
+      "id": "L41",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.55,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L42",
+      "outer": "데님 재킷",
+      "clo_ref": 0.5,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L43",
+      "outer": "플리스",
+      "clo_ref": 0.55,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "카디건"
+    },
+    {
+      "id": "L44",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.45,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "스포티 + 니트 어색",
+      "inner": "카디건"
+    },
+    {
+      "id": "L45",
+      "outer": "겨울 울 코트",
+      "clo_ref": 0.96,
+      "style_fit": "OK",
+      "grade": "기본",
+      "reason": "보그 블레이저 6단계: 롱 코트 + 블레이저",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L46",
+      "outer": "트렌치코트",
+      "clo_ref": 0.8,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "보그 '아우터 안에 아우터'",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L47",
+      "outer": "롱패딩",
+      "clo_ref": 1.11,
+      "style_fit": "X",
+      "grade": "빼기",
+      "reason": "같이 못 입는 조합: 블레이저 + 롱패딩 X",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L48",
+      "outer": "숏패딩",
+      "clo_ref": 0.91,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "패딩 안 블레이저 X (옷 · 날씨표 메모)",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L49",
+      "outer": "무스탕",
+      "clo_ref": 0.96,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": "v7: 가능 → 빼기 (장원: 가능임? / 태현: 불가능)",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L50",
+      "outer": "야상",
+      "clo_ref": 0.81,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "블레이저"
+    },
+    {
+      "id": "L51",
+      "outer": "가죽 재킷",
+      "clo_ref": 0.71,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "블레이저"
+    },
+    {
+      "id": "L52",
+      "outer": "블루종 · MA-1",
+      "clo_ref": 0.71,
+      "style_fit": "OK",
+      "grade": "가능",
+      "reason": "보그 블레이저 6단계: 봄버 + 블레이저",
+      "inner": "블레이저"
+    },
+    {
+      "id": "L53",
+      "outer": "데님 재킷",
+      "clo_ref": 0.66,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "블레이저"
+    },
+    {
+      "id": "L54",
+      "outer": "플리스",
+      "clo_ref": 0.71,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "블레이저"
+    },
+    {
+      "id": "L55",
+      "outer": "바람막이 · 아노락",
+      "clo_ref": 0.61,
+      "style_fit": "OK",
+      "grade": "빼기",
+      "reason": null,
+      "inner": "블레이저"
+    }
+  ]
+}
