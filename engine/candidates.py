@@ -76,9 +76,11 @@ def prefers_cool(item: Item, temp: float, params: dict, band_min: float) -> bool
 
 
 def wearable(item: Item, *, sex: str, wet: bool) -> str | None:
-    """성별 · 비 · 눈으로 빼야 하면 그 이유를, 쓸 수 있으면 None."""
+    """성별 · 비 · 눈 · 생존템으로 빼야 하면 그 이유를, 쓸 수 있으면 None."""
     if item.slot in NOT_WORN:
         return "코디에 넣지 않는 칸 (D-11)"
+    if item.name in config.SURVIVAL_OUTERS:
+        return "생존템 — 코디 추천 대상이 아니다 (T-27)"
     if item.sex != "공용" and item.sex != sex:
         return f"성별 {item.sex} 전용"
     if wet and item.drop_when_wet:

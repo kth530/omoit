@@ -440,16 +440,64 @@ def _legwear_allowed(outfit: Outfit, name: str) -> bool:
 
 # ------------------------------------------------------------------ 전체
 
+def prefer_outers(outfits: list[Outfit], limit: int) -> list[Outfit]:
+    """아우터 가지를 자른다 — 스타일 궁합(OK > 주의) → 기온 1순위 → 표의 ID 순 (T-26).
+
+    기본템은 보지 않는다. 아우터 없는 벌은 맨 앞에 둔다.
+    """
+    def key(o: Outfit):
+        outer = [p for p in o.pieces if p.slot == "outer"]
+        if not outer:
+            return (0, 0, "")
+        return (o.style_caution, max(p.tier for p in outer),
+                min(p.item.id for p in outer))
+
+    return sorted(outfits, key=key)[:limit]
+
+
+def _outer_key(outfit: Outfit) -> tuple:
+    """아우터 묶음. 아우터가 없으면 빈 묶음."""
+    return tuple(p.item.name for p in outfit.pieces if p.slot == "outer")
+
+
+def _round_robin_by_outer(outfits: list[Outfit], limit: int) -> list[Outfit]:
+    """조합 안에서 아우터별로 한 개씩 돌아가며 뽑는다 (T-26).
+
+    그냥 자르면 신발 가지가 자리를 다 먹어 조합마다 아우터가 한두 가지만 남는다
+    (2~6℃에서 아우터 후보 4개 중 2개만 형태로 만들어졌다).
+    """
+    buckets: dict[tuple, list[Outfit]] = {}
+    for outfit in _prefer(outfits, len(outfits)):
+        buckets.setdefault(_outer_key(outfit), []).append(outfit)
+
+    out: list[Outfit] = []
+    depth = 0
+    while len(out) < limit and any(len(v) > depth for v in buckets.values()):
+        for key in buckets:
+            if len(out) >= limit:
+                break
+            if len(buckets[key]) > depth:
+                out.append(buckets[key][depth])
+        depth += 1
+    return out
+
+
 def _prefer(outfits: list[Outfit], limit: int) -> list[Outfit]:
     """'주의'가 적고 2순위가 적고 기본템이 많고 조각이 적은 쪽을 앞에 두고 잘라낸다.
 
     표에 없는 상한이라 config에 모아 두었다. 자르는 순서는 표의 뜻을 따른다
     (스타일 '주의'는 순위 낮춤 · 2순위는 뒤쪽 순위로 · 기본템은 초보에게 먼저).
-    신발의 기본템은 세지 않는다 (T-18) — 기본템은 상하의용 개념이다.
+    신발 · 아우터의 기본템은 세지 않는다 (T-18 · T-26) — 기본템은 상하의용 개념이고,
+    02 '아우터 붙이기' · '신발 · 소품'은 스타일 궁합 표다. 최종 정렬의 'basic'에는
+    아우터도 그대로 들어간다 (1순위는 기본템 위주, 2 · 3순위에서 다양성).
     """
     def basic_count(o: Outfit) -> int:
-        return sum(1 for p in o.pieces if p.item.basic
-                   and (config.COUNT_BASIC_FOR_SHOES or p.slot != "shoes"))
+        skip = set()
+        if not config.COUNT_BASIC_FOR_SHOES:
+            skip.add("shoes")
+        if not config.COUNT_BASIC_FOR_OUTER_WHEN_PRUNING:
+            skip.add("outer")
+        return sum(1 for p in o.pieces if p.item.basic and p.slot not in skip)
 
     ordered = sorted(outfits, key=lambda o: (
         o.style_caution,
@@ -474,15 +522,16 @@ def build(tables: Tables, weather: Weather, cands: dict[str, list[Candidate]], *
                            config.MAX_OVERLAYS_PER_PAIR)
         shapes: list[Outfit] = []
         for with_overlay in overlays:
-            outers = _prefer(add_outers(tables, weather, with_overlay, cands, sex=sex),
-                             config.MAX_OUTERS_PER_PAIR)
+            outers = prefer_outers(
+                add_outers(tables, weather, with_overlay, cands, sex=sex),
+                config.MAX_OUTERS_PER_PAIR)
             for with_outer in outers:
                 for with_shoes in _prefer(
                         add_shoes(tables, with_outer, cands, sex=sex),
                         config.MAX_SHOES_PER_PAIR):
                     shapes.append(
                         add_accessories(tables, weather, with_shoes, cands, sex=sex))
-        out.extend(_prefer(shapes, config.MAX_SHAPES_PER_PAIR))
+        out.extend(_round_robin_by_outer(shapes, config.MAX_SHAPES_PER_PAIR))
         if len(out) >= config.MAX_OUTFITS_PER_RUN:
             break
     return out[:config.MAX_OUTFITS_PER_RUN]

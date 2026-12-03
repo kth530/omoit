@@ -123,9 +123,57 @@ def test_heattech_message_not_item(t):
 
 def test_message_texts_resolve(t):
     got = recommend(Request(temp_min=-15, temp_max=-10, sex="여성", skin="중간 피부"), t)
+    extra = [config.COLD_WAVE_OUTER_MESSAGE["text"]]      # T-27 한파 안내
     for outfit in got["outfits"]:
-        assert len(outfit["message_texts"]) == len(outfit["messages"])
+        assert len(outfit["message_texts"]) == len(outfit["messages"]) + len(extra)
         assert all(text for text in outfit["message_texts"])
+        assert outfit["message_texts"][-1] == extra[0]
+
+
+def test_survival_outer_is_not_recommended(t):
+    """T-27: 롱패딩은 코디에 안 들어가고, 한파엔 안내로만 알린다."""
+    for temp_min, temp_max in BANDS:
+        got = recommend(Request(temp_min=temp_min, temp_max=temp_max, sex="여성",
+                                skin="중간 피부"), t)
+        for outfit in got["outfits"]:
+            assert all(i["item"] != "롱패딩" for i in outfit["items"]), temp_min
+
+    wave = recommend(Request(temp_min=-15, temp_max=-10, sex="여성",
+                             skin="중간 피부"), t)
+    assert config.COLD_WAVE_OUTER_MESSAGE["text"] in wave["message_texts"]
+    mild = recommend(Request(temp_min=2, temp_max=6, sex="여성", skin="중간 피부"), t)
+    assert config.COLD_WAVE_OUTER_MESSAGE["text"] not in mild["message_texts"]
+
+
+def test_outers_differ_across_three(t):
+    """T-26: 아우터가 있는 상황에서는 세 벌의 아우터가 되도록 서로 다르다."""
+    same = 0
+    with_outer = 0
+    for temp_min, temp_max in BANDS:
+        got = recommend(Request(temp_min=temp_min, temp_max=temp_max, sex="여성",
+                                skin="중간 피부"), t)
+        outers = [tuple(i["item"] for i in o["items"] if i["slot"] == "outer")
+                  for o in got["outfits"]]
+        if not any(outers):
+            continue
+        with_outer += 1
+        if len(set(outers)) == 1:
+            same += 1
+    assert with_outer >= 6
+    assert same <= 2, f"아우터가 전부 같은 구간이 {same}개"
+
+
+def test_hot_outfits_get_a_message(t):
+    """'조금 더움'으로 통과한 코디에는 M3 안내가 붙는다."""
+    hot = 0
+    for temp_min, temp_max in BANDS:
+        got = recommend(Request(temp_min=temp_min, temp_max=temp_max, sex="여성",
+                                skin="중간 피부"), t)
+        for outfit in got["outfits"]:
+            if outfit["warmth"]["outdoor"] == "더움":
+                hot += 1
+                assert "M3" in outfit["messages"], outfit["pair_id"]
+    assert hot >= 1
 
 
 def test_one_hat_at_most(t):
