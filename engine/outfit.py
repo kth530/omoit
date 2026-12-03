@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from . import config
+from . import candidates
 from .candidates import Candidate
 from .load import Item, Tables
 from .weather import Weather
@@ -263,21 +264,28 @@ def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
         if best_single < weather.target_clo_min:
             for one, item in singles:
                 if one.outdoor_clo() < weather.target_clo_min:
-                    results.extend(_add_second_layer(tables, one, cands, item))
+                    results.extend(_add_second_layer(
+                        tables, one, cands, item, sex=sex, wet=weather.wet,
+                        outer_tier=max(p.tier for p in one.by_slot("outer"))))
 
     if not results:
         results.append(outfit)
     return results
 
 
-def _add_second_layer(tables: Tables, outfit: Outfit, cands, outer: Item) -> list[Outfit]:
-    """02 '아우터 두 겹' — 등급 기본 · 가능만. 기온은 겉 아우터를 따른다."""
+def _add_second_layer(tables: Tables, outfit: Outfit, cands, outer: Item, *,
+                      sex: str, wet: bool, outer_tier: int) -> list[Outfit]:
+    """02 '아우터 두 겹' — 등급 기본 · 가능만.
+
+    **기온은 겉 아우터를 따른다** (01 '안내'). 그래서 속 아우터는 1단계 후보에서
+    찾지 않고, 성별 · 비 · 눈만 따져 표에 적힌 짝을 그대로 쓴다.
+    """
     out = []
-    inner_pool = {c.item.name: c for c in cands.get("outer", []) + cands.get("inner", [])}
     for row in tables.outer_layer:
         if row["outer"] != outer.name or row["grade"] == "빼기":
             continue
-        cand = inner_pool.get(row["inner"])
+        cand = candidates.inner_layer(tables, row["inner"], sex=sex, wet=wet,
+                                      tier=outer_tier)
         if cand is None:
             continue
         if len(outfit.by_slot("outer")) + 1 > config.MAX_OUTER_LAYERS:

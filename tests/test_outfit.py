@@ -119,6 +119,38 @@ def test_two_layers_appear_when_one_is_short(t):
     assert made, "한 겹으로 모자란 경우를 못 찾았다"
 
 
+def test_cold_wave_can_use_inner_layer(t):
+    """한파에도 속 아우터를 쓸 수 있어야 한다 (02 '아우터 두 겹' L26 후드 집업 + 숏패딩 = 기본).
+
+    그전에는 1단계가 속 아우터를 제 기온으로 걸러서 한파에 두 겹이 아예 안 나왔고,
+    한 겹(숏패딩)으로는 목표 1.60을 못 채워 세 벌이 모두 '추움'이었다.
+    """
+    w, c = setup(t, -15, -10, sex="여성")
+    assert [x.item.name for x in c["outer"]] == ["숏패딩"]     # 한 겹 후보는 하나뿐
+    built = []
+    for pair in outfit_mod.build_pairs(t, w, c, sex="여성")[:10]:
+        for overlay in outfit_mod.add_overlays(t, pair, c, sex="여성"):
+            built.extend(outfit_mod.add_outers(t, w, overlay, c, sex="여성"))
+    two = [o for o in built if len(o.by_slot("outer")) == 2]
+    assert two, "한파에 두 겹이 하나도 안 만들어졌다"
+    inners = {p.item.name for o in two for p in o.by_slot("outer") if p.role == "outer2"}
+    assert inners <= {"후드 집업", "기모 후드 집업", "카디건"}
+    assert "경량 패딩" not in inners          # L04 = 빼기 (패딩 안 패딩)
+    assert max(o.outdoor_clo() for o in two) >= w.target_clo_min
+
+
+def test_second_layer_grade_still_applies(t):
+    """기온을 겉 아우터로 따라가도 02 '아우터 두 겹'의 '빼기'는 그대로 막는다."""
+    w, c = setup(t, -15, -10, sex="여성")
+    built = []
+    for pair in outfit_mod.build_pairs(t, w, c, sex="여성")[:10]:
+        built.extend(outfit_mod.add_outers(t, w, pair, c, sex="여성"))
+    for o in built:
+        names_ = set(o.item_names)
+        assert not {"숏패딩", "경량 패딩"} <= names_       # L04 빼기
+        assert not {"숏패딩", "블레이저"} <= names_        # L48 빼기
+
+
 def test_second_layer_max_two(t):
     w, c = setup(t, -14, -8)
     pairs = outfit_mod.build_pairs(t, w, c, sex="공용")

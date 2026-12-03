@@ -113,6 +113,16 @@ def test_personal_color_changes_colors(t):
                 assert t.pc_season[item["color"]]["봄웜"] != "피하기", item
 
 
+def test_cold_wave_reaches_target_without_longpadding(t):
+    """한파에도 롱패딩 없이 '적당'한 코디가 나온다 (속 아우터가 겉 아우터 기온을 따름)."""
+    got = recommend(Request(temp_min=-15, temp_max=-10, sex="여성",
+                            skin="중간 피부"), t)
+    assert any(o["warmth"]["outdoor"] == "적당" for o in got["outfits"])
+    assert all(i["item"] != "롱패딩" for o in got["outfits"] for i in o["items"])
+    # 한파 안내는 따뜻함과 무관하게 그대로 붙는다 (추위를 많이 타는 사람용)
+    assert config.COLD_WAVE_OUTER_MESSAGE["text"] in got["message_texts"]
+
+
 def test_heattech_message_not_item(t):
     got = recommend(Request(temp_min=-15, temp_max=-10, sex="여성", skin="중간 피부"), t)
     assert got["outfits"]
