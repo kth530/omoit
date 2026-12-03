@@ -118,15 +118,17 @@ def build(data: dict, *, start_no: int, show_nav: bool, show_stats: bool,
         '엔진(rule_v0)이 방금 돌린 결과 그대로. 메모는 왼쪽에서 적으면 '
         'review/notes.csv에 쌓여요.',
         what="아래쪽 안내 문구")
+    # 안 쓰는 칸은 **지우지 말고 숨긴다**. 지우면 템플릿의
+    # document.getElementById("prev").onclick=... 이 null에서 터지고
+    # 그 뒤 스크립트가 통째로 멈춰 그림이 안 그려진다.
     if not show_nav:
         for needle, what in (
-            ('<button id="prev" aria-label="이전 상황">←</button>', "이전 버튼"),
-            ('<select id="pick" aria-label="상황 선택"></select>', "상황 select"),
-            ('<button id="next" aria-label="다음 상황">→</button>', "다음 버튼"),
+            ('<button id="prev" aria-label="이전 상황">', "이전 버튼"),
+            ('<select id="pick" aria-label="상황 선택">', "상황 select"),
+            ('<button id="next" aria-label="다음 상황">', "다음 버튼"),
         ):
-            html = html.replace(needle, f'<span hidden>{what}</span>', 1)
+            html = _cut(html, needle, needle[:-1] + ' hidden>', what=what)
     if not show_stats:
-        start = html.index('<section class="band" id="overview">')
-        end = html.index("</section>", start) + len("</section>")
-        html = html[:start] + html[end:]
+        html = _cut(html, '<section class="band" id="overview">',
+                    '<section class="band" id="overview" hidden>', what="한눈에 보기")
     return html
