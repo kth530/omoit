@@ -1,0 +1,457 @@
+{
+  "_sheet": "조건",
+  "_note": "한 색 쌍에 여러 줄이 있을 수 있다. 같은 쌍에 둘 다 있으면 출처 '합의'가 우선 (시트 맨 아래).",
+  "source_priority": [
+    "합의",
+    "태현·장원",
+    "태현",
+    "장원",
+    "장원 (충돌 확인)"
+  ],
+  "rows": [
+    {
+      "kind": "방향",
+      "color_a": "흰색",
+      "color_b": "버건디",
+      "text": "하의 버건디는 너무 강렬",
+      "source": "태현",
+      "grade": "보류",
+      "side": null,
+      "confirm_needed": "문장에 '색 + 상의/하의' 꼴이 없음"
+    },
+    {
+      "kind": "방향",
+      "color_a": "흰색",
+      "color_b": "브라운",
+      "text": "흰색 상의면 약해짐",
+      "source": "태현",
+      "grade": "추천",
+      "side": null,
+      "confirm_needed": "한쪽만 말하고 말투가 분명하지 않음"
+    },
+    {
+      "kind": "방향",
+      "color_a": "아이보리",
+      "color_b": "하늘",
+      "text": "하늘 상의 + 아이보리 하의가 더 좋음",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "하늘",
+        "bottom": "아이보리"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "라이트그레이",
+      "color_b": "버건디",
+      "text": "버건디 상의일 때만",
+      "source": "태현",
+      "grade": "보류",
+      "side": {
+        "top": "버건디",
+        "bottom": "라이트그레이"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "차콜",
+      "color_b": "버건디",
+      "text": "버건디 상의 + 차콜 하의",
+      "source": "태현",
+      "grade": "추천",
+      "side": {
+        "top": "버건디",
+        "bottom": "차콜"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "차콜",
+      "color_b": "하늘",
+      "text": "하늘 셔츠 상의 + 차콜 슬랙스 하의면 고려 가능",
+      "source": "합의",
+      "grade": "보류",
+      "side": {
+        "top": "하늘",
+        "bottom": "차콜"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "검정",
+      "color_b": "버건디",
+      "text": "버건디 상의 쪽 (하의 버건디는 도전 느낌)",
+      "source": "장원",
+      "grade": "도전",
+      "side": {
+        "top": "버건디",
+        "bottom": "검정"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "네이비",
+      "color_b": "카키",
+      "text": "카키 상의(니트) + 네이비 하의(데님)",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "카키",
+        "bottom": "네이비"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "네이비",
+      "color_b": "버건디",
+      "text": "버건디 상의 + 네이비 하의",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "버건디",
+        "bottom": "네이비"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "네이비",
+      "color_b": "브라운",
+      "text": "네이비 상의 + 브라운 하의 (반대는 올드)",
+      "source": "합의",
+      "grade": "도전",
+      "side": {
+        "top": "네이비",
+        "bottom": "브라운"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "카키",
+      "color_b": "연청",
+      "text": "카키 상의 + 연청 하의",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "카키",
+        "bottom": "연청"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "카키",
+      "color_b": "브라운",
+      "text": "카키 상의 + 브라운 하의",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "카키",
+        "bottom": "브라운"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "브라운",
+      "color_b": "연청",
+      "text": "브라운 상의 + 연청 하의",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "브라운",
+        "bottom": "연청"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "브라운",
+      "color_b": "하늘",
+      "text": "브라운 상의 + 하늘 하의일 때만",
+      "source": "태현",
+      "grade": "보류",
+      "side": {
+        "top": "브라운",
+        "bottom": "하늘"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "브라운",
+      "color_b": "버건디",
+      "text": "버건디 상의 + 브라운 하의 (반대는 어색)",
+      "source": "합의",
+      "grade": "도전",
+      "side": {
+        "top": "버건디",
+        "bottom": "브라운"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "브라운",
+      "color_b": "진청",
+      "text": "다크 브라운 상의 + 진한 진청 하의",
+      "source": "합의",
+      "grade": "도전",
+      "side": {
+        "top": "브라운",
+        "bottom": "진청"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "연청",
+      "color_b": "버건디",
+      "text": "버건디 상의일 때만",
+      "source": "태현",
+      "grade": "보류",
+      "side": {
+        "top": "버건디",
+        "bottom": "연청"
+      }
+    },
+    {
+      "kind": "방향",
+      "color_a": "진청",
+      "color_b": "버건디",
+      "text": "버건디 상의일 때만",
+      "source": "태현",
+      "grade": "도전",
+      "side": {
+        "top": "버건디",
+        "bottom": "진청"
+      }
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "흰색",
+      "color_b": "하늘",
+      "text": "레이어드 정석",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "흰색",
+      "color_b": "차콜",
+      "text": "레이어드로만",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "흰색",
+      "color_b": "버건디",
+      "text": "상하의 말고 레이어드로",
+      "source": "장원",
+      "grade": "보류"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "흰색",
+      "color_b": "차콜",
+      "text": "흰색을 레이어드로",
+      "source": "합의",
+      "grade": "도전"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "라이트그레이",
+      "color_b": "하늘",
+      "text": "레이어드는 좋음, 상하의는 최악",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "차콜",
+      "color_b": "연청",
+      "text": "흰 이너로 층을 나누면 가능",
+      "source": "태현",
+      "grade": "추천"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "네이비",
+      "color_b": "하늘",
+      "text": "레이어드일 때",
+      "source": "장원",
+      "grade": "보류"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "네이비",
+      "color_b": "하늘",
+      "text": "하늘은 레이어드 포인트로만, 메인 색 X",
+      "source": "합의",
+      "grade": "보류"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "브라운",
+      "color_b": "버건디",
+      "text": "레이어드 정석 (상하의도 가능)",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "버건디",
+      "color_b": "하늘",
+      "text": "레이어드 국한",
+      "source": "장원",
+      "grade": "보류"
+    },
+    {
+      "kind": "레이어드",
+      "color_a": "버건디",
+      "color_b": "하늘",
+      "text": "하늘을 이너로 레이어드해 포인트 (초보에겐 부담)",
+      "source": "합의",
+      "grade": "보류"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "흰색",
+      "color_b": "브라운",
+      "text": "어두운 브라운일 때",
+      "source": "장원",
+      "grade": "추천"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "아이보리",
+      "color_b": "그레이",
+      "text": "다크그레이~차콜만, 라이트그레이는 안 됨",
+      "source": "장원",
+      "grade": "추천"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "아이보리",
+      "color_b": "라이트그레이",
+      "text": "그레이가 더 진하면 좋음",
+      "source": "태현·장원",
+      "grade": "보류"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "라이트그레이",
+      "color_b": "브라운",
+      "text": "다크 브라운을 포인트로, 밝은 브라운은 X",
+      "source": "합의",
+      "grade": "도전"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "라이트그레이",
+      "color_b": "버건디",
+      "text": "버건디를 톤다운해서 포인트로 (그래도 어려움)",
+      "source": "합의",
+      "grade": "보류"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "그레이",
+      "color_b": "카키",
+      "text": "라이트그레이–카키는 안 맞음 ↔ 라이트그레이–카키는 둘 다 '추천'",
+      "source": "장원 (충돌 확인)",
+      "grade": "추천"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "그레이",
+      "color_b": "브라운",
+      "text": "짙은 브라운이면 더 좋음 (연한 브라운도 괜찮음)",
+      "source": "합의",
+      "grade": "추천"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "검정",
+      "color_b": "네이비",
+      "text": "네이비는 인디고 바지일 때만",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "네이비",
+      "color_b": "브라운",
+      "text": "브라운은 짙은 톤일 때",
+      "source": "합의",
+      "grade": "도전"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "카키",
+      "color_b": "버건디",
+      "text": "짙은 카키면 도전할 만",
+      "source": "장원",
+      "grade": "보류"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "카키",
+      "color_b": "진청",
+      "text": "진청을 톤다운하면 괜찮음",
+      "source": "태현",
+      "grade": "도전"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "카키",
+      "color_b": "브라운",
+      "text": "둘 다 채도 낮을 때",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "진하기",
+      "color_a": "카키",
+      "color_b": "연청",
+      "text": "카키만큼 채도 낮은 색이어야 함",
+      "source": "장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "아이템",
+      "color_a": "흰색",
+      "color_b": "연청",
+      "text": "흰티보다 셔츠로",
+      "source": "태현",
+      "grade": "도전"
+    },
+    {
+      "kind": "아이템",
+      "color_a": "흰색",
+      "color_b": "진청",
+      "text": "흰티보다 셔츠로",
+      "source": "태현",
+      "grade": "도전"
+    },
+    {
+      "kind": "아이템",
+      "color_a": "라이트그레이",
+      "color_b": "그레이",
+      "text": "명확히 갈려야 함 (통일감 생기면 내복 느낌)",
+      "source": "태현·장원",
+      "grade": "도전"
+    },
+    {
+      "kind": "아이템",
+      "color_a": "네이비",
+      "color_b": "진청",
+      "text": "입는 옷 종류에 따라",
+      "source": "태현",
+      "grade": "도전"
+    },
+    {
+      "kind": "아이템",
+      "color_a": "진청",
+      "color_b": "버건디",
+      "text": "상의 종류에 따라 세련됨/올드함이 갈림",
+      "source": "태현",
+      "grade": "도전"
+    }
+  ]
+}
