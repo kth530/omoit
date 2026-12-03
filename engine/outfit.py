@@ -214,7 +214,12 @@ def _exception_blocks(entry: dict, names) -> str | None:
 
 def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
                cands: dict[str, list[Candidate]], *, sex: str) -> list[Outfit]:
-    """따뜻함이 모자라면 아우터를 붙인다. 모자라지 않으면 아우터 없는 벌도 남긴다."""
+    """따뜻함이 모자라면 아우터를 붙인다. 모자라지 않으면 아우터 없는 벌도 남긴다.
+
+    두 겹은 **같은 상하의에 한 겹 아우터로 목표 최저를 못 채울 때만** 만든다.
+    그전에는 아우터마다 따로 따져서, 다른 아우터 한 겹으로 충분한데도
+    얇은 아우터에 속 아우터를 덧대 1순위로 올라왔다 (10~13℃ 블루종 + 경량 패딩).
+    """
     results: list[Outfit] = []
     needs_outer = (weather.outer_required
                    or outfit.outdoor_clo() < weather.target_clo_min)
@@ -225,6 +230,8 @@ def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
 
     styles = outfit.styles
     names = set(outfit.item_names)
+
+    singles: list[tuple[Outfit, Item]] = []
     for cand in cands.get("outer", []):
         entry = tables.outer_fit.get(cand.item.name)
         if entry is None or entry["slot_kind"].startswith("이너"):
@@ -246,10 +253,17 @@ def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
             with_outer,
             style_caution=outfit.style_caution + (1 if fit == "주의" else 0))
         results.append(with_outer)
+        singles.append((with_outer, cand.item))
 
-        # 한 겹으로도 모자라면 속 아우터를 하나 더 (최대 두 겹)
-        if with_outer.outdoor_clo() < weather.target_clo_min:
-            results.extend(_add_second_layer(tables, with_outer, cands, cand.item))
+    # 두 겹은 **같은 상하의에 한 겹 아우터로 목표 최저를 못 채울 때만** 만든다
+    # (01 '안내' "기본은 아우터 한 겹, 한 겹으로 따뜻함이 모자랄 때만 두 겹").
+    # 한 겹으로 되는 아우터가 하나라도 있으면 두 겹을 아예 만들지 않는다.
+    if singles:
+        best_single = max(one.outdoor_clo() for one, _item in singles)
+        if best_single < weather.target_clo_min:
+            for one, item in singles:
+                if one.outdoor_clo() < weather.target_clo_min:
+                    results.extend(_add_second_layer(tables, one, cands, item))
 
     if not results:
         results.append(outfit)

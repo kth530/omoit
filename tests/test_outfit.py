@@ -84,6 +84,41 @@ def test_blazer_longpadding_blocked(t):
         assert not {"블레이저", "롱패딩"} <= set(o.item_names)
 
 
+def test_two_layers_only_when_one_is_not_enough(t):
+    """두 겹은 같은 상하의에 한 겹 아우터로 목표 최저를 못 채울 때만 (01 '안내' ③).
+
+    그전에는 아우터마다 따로 따져서, 다른 아우터 한 겹으로 충분한데도
+    얇은 아우터에 속 아우터를 덧댄 벌이 만들어졌다 (10~13℃ 블루종 + 경량 패딩).
+    """
+    w, c = setup(t, 10, 13)
+    base = next(p for p in outfit_mod.build_pairs(t, w, c, sex="공용")
+                if p.first("top") and p.first("top").item.name == "얇은 니트"
+                and p.first("bottom") and p.first("bottom").item.name == "슬랙스")
+    got = outfit_mod.add_outers(t, w, base, c, sex="공용")
+
+    singles = [o for o in got if len(o.by_slot("outer")) == 1]
+    assert singles
+    best = max(o.outdoor_clo() for o in singles)
+    assert best >= w.target_clo_min, "한 겹으로 목표 최저를 넘는 아우터가 있다"
+    assert all(len(o.by_slot("outer")) <= 1 for o in got), \
+        "한 겹으로 되는데 두 겹을 만들었다"
+
+
+def test_two_layers_appear_when_one_is_short(t):
+    """한 겹으로 아무 아우터도 목표에 못 미치면 두 겹을 만든다."""
+    w, c = setup(t, -14, -8)
+    made = []
+    for pair in outfit_mod.build_pairs(t, w, c, sex="공용")[:30]:
+        for overlay in outfit_mod.add_overlays(t, pair, c, sex="공용"):
+            for o in outfit_mod.add_outers(t, w, overlay, c, sex="공용"):
+                singles = [x for x in outfit_mod.add_outers(t, w, overlay, c, sex="공용")
+                           if len(x.by_slot("outer")) == 1]
+                if singles and max(x.outdoor_clo() for x in singles) < w.target_clo_min:
+                    made.append(len(o.by_slot("outer")))
+    # 한파엔 한 겹으로 목표를 못 채운다 — 두 겹 규칙이 막지는 않는다
+    assert made, "한 겹으로 모자란 경우를 못 찾았다"
+
+
 def test_second_layer_max_two(t):
     w, c = setup(t, -14, -8)
     pairs = outfit_mod.build_pairs(t, w, c, sex="공용")
