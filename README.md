@@ -47,6 +47,7 @@ docs/
   engine-design.md   엔진이 하는 일 · 처리 순서 · 정렬 방식
   DECISIONS.md       정해진 것 (엑셀 밖 결정 포함) · 데이터 버전
   OPEN_QUESTIONS.md  아직 안 정한 것
+  NEXT.md            다음 세션이 이어서 할 일 · 주의점
 data/
   source/            검수 끝난 엑셀 4개 (사람이 고침)
   build/             변환 스크립트가 만드는 JSON (손으로 안 고침)
