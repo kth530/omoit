@@ -4,7 +4,8 @@
 앞 기준이 같을 때만 다음 기준을 본다. 작을수록 앞이다.
 
 기준 순서는 config.RANK_KEYS에 있다. 바꾸면 이 파일의 score()와
-docs/DECISIONS.md의 T-01을 같이 고친다.
+docs/DECISIONS.md의 T-01을 같이 고친다. 따뜻함은 먼저 거르는 조건이고(T-28),
+통과한 것끼리는 맨 뒤에서 한 번 더 본다 (T-30).
 
 3개를 고를 때 지키는 것:
 - T-04 같은 상하의 조합 ID는 한 번만
@@ -22,7 +23,7 @@ from . import color as color_mod
 from . import config
 from .load import Tables
 from .outfit import Outfit
-from .warmth import Warmth
+from .warmth import OK, Warmth, warmth_rank
 from .weather import Weather
 
 
@@ -92,10 +93,17 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
         "pc_recommend": -color_mod.count_pc_recommend(outfit),
         "basic": -_basic_count(outfit),
         "pref_style": -_pref_style_count(outfit, pref_styles),
+        # T-30: 다른 기준이 다 같을 때만 보는 마지막 기준 (적당 > 조금 벗어남)
+        "warmth": warmth_rank(warmth),
         "id": outfit.pair_id,
     }
 
     reasons = list(outfit.reasons)
+    if warmth.outdoor == OK and warmth.indoor == OK:
+        reasons.append("야외 · 실내 따뜻함 모두 '적당'")
+    elif key["warmth"] == 1:
+        reasons.append(f"따뜻함이 목표에서 {warmth.off_by:.2f} 벗어남 "
+                       f"({warmth.outdoor}) → 같은 조건이면 뒤로 (T-30)")
     if key["pair_grade"] == 0:
         reasons.append("상하의가 '기본' 조합")
     if key["tier2"]:

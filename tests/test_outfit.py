@@ -104,6 +104,36 @@ def test_two_layers_only_when_one_is_not_enough(t):
         "한 겹으로 되는데 두 겹을 만들었다"
 
 
+def test_no_two_layers_when_one_is_only_a_little_short(t):
+    """T-31: 한 겹으로 '조금 추움'(부족분 0.2 이내)까지 되면 두 겹을 안 만든다.
+
+    목표 최저만 보던 동안에는 -11~-1℃에서 0.0085 모자란 것까지 두 겹을 만들어
+    상한을 0.06 넘겼다.
+    """
+    w, c = setup(t, -5, 2, sex="여성")
+    checked = 0
+    for pair in outfit_mod.build_pairs(t, w, c, sex="여성")[:20]:
+        got = outfit_mod.add_outers(t, w, pair, c, sex="여성")
+        singles = [o for o in got if len(o.by_slot("outer")) == 1]
+        if not singles:
+            continue
+        best = max(o.outdoor_clo() for o in singles)
+        short = outfit_mod._shortfall(best, w)
+        two = [o for o in got if len(o.by_slot("outer")) == 2]
+        if short <= config.WARMTH_ALLOWED_GAP:
+            assert not two, f"한 겹으로 {short:.3f}만 모자란데 두 겹을 만들었다"
+            checked += 1
+        else:
+            assert two, f"한 겹으로 {short:.3f} 모자란데 두 겹이 없다"
+    assert checked, "'조금 추움'까지 되는 조합을 못 찾았다"
+
+    # 기준선 자체를 직접 확인한다 (목표 최저 1.60)
+    w_wave, _c = setup(t, -15, -10, sex="여성")
+    assert outfit_mod._shortfall(1.38, w_wave) > config.WARMTH_ALLOWED_GAP   # 두 겹 만듦
+    assert outfit_mod._shortfall(1.45, w_wave) <= config.WARMTH_ALLOWED_GAP  # 안 만듦
+    assert outfit_mod._shortfall(2.0, w_wave) == 0
+
+
 def test_two_layers_appear_when_one_is_short(t):
     """한 겹으로 아무 아우터도 목표에 못 미치면 두 겹을 만든다."""
     w, c = setup(t, -14, -8)

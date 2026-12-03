@@ -53,10 +53,10 @@ def test_basic_beats_possible(t):
     assert "상하의가 '기본' 조합" in a.reasons
 
 
-def test_warmth_is_not_a_rank_key(t):
-    """T-28: 따뜻함은 정렬 기준이 아니라 거르는 조건이다."""
-    assert "warmth" not in config.RANK_KEYS
+def test_warmth_is_the_last_rank_key(t):
+    """T-28 · T-30: 따뜻함은 먼저 거르는 조건이고, 정렬에서는 맨 뒤(ID 바로 앞)."""
     assert config.RANK_KEYS[0] == "pair_grade"
+    assert config.RANK_KEYS[-2:] == ("warmth", "id")
     w_cold = weather.read(t, temp_min=5, temp_max=5)
     cold = rank.score(t, fake(t, "C009", grade="기본"),
                       warmth_mod.judge(t, w_cold, fake(t, "C009")), wet=False)
@@ -279,3 +279,23 @@ def test_relax_order_starts_with_outer(t):
     """못 채우면 아우터 제약부터 푼다 (한파엔 쓸 수 있는 아우터가 두셋뿐)."""
     assert rank.RELAX_ORDER[0] == "outer"
     assert "practical" not in rank.RELAX_ORDER
+
+
+def test_warmth_breaks_ties_only(t):
+    """T-30: 다른 기준이 다 같을 때만 따뜻함으로 가른다."""
+    w = weather.read(t, temp_min=18, temp_max=18)
+    warm_fit = fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
+    chilly = fake(t, "C009", pieces=[("top", "반소매 티셔츠"), ("bottom", "반바지")])
+    a = rank.score(t, warm_fit, warmth_mod.judge(t, w, warm_fit), wet=False)
+    b = rank.score(t, chilly, warmth_mod.judge(t, w, chilly), wet=False)
+    assert a.key["warmth"] < b.key["warmth"]
+    assert a.sort_key < b.sort_key
+
+    # 앞 기준이 다르면 따뜻함은 못 뒤집는다 ('기본'이 '가능'보다 앞)
+    basic_cold = rank.score(t, fake(t, "C009", grade="기본",
+                                    pieces=[("top", "반소매 티셔츠"), ("bottom", "반바지")]),
+                            warmth_mod.judge(t, w, chilly), wet=False)
+    possible_warm = rank.score(t, fake(t, "C033", grade="가능",
+                                       pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")]),
+                               warmth_mod.judge(t, w, warm_fit), wet=False)
+    assert basic_cold.sort_key < possible_warm.sort_key

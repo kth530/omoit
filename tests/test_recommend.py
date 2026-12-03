@@ -174,16 +174,19 @@ def test_outers_differ_across_three(t):
 
 
 def test_hot_outfits_get_a_message(t):
-    """'조금 더움'으로 통과한 코디에는 M3 안내가 붙는다."""
-    hot = 0
+    """'조금 더움'으로 통과한 코디에는 M3 안내가 붙는다.
+
+    T-31 뒤로는 '더움'이 드물어서(두 겹을 덜 만든다) 건수는 단정하지 않는다.
+    """
     for temp_min, temp_max in BANDS:
-        got = recommend(Request(temp_min=temp_min, temp_max=temp_max, sex="여성",
-                                skin="중간 피부"), t)
-        for outfit in got["outfits"]:
-            if outfit["warmth"]["outdoor"] == "더움":
-                hot += 1
-                assert "M3" in outfit["messages"], outfit["pair_id"]
-    assert hot >= 1
+        for sex in ("여성", "남성"):
+            got = recommend(Request(temp_min=temp_min, temp_max=temp_max, sex=sex,
+                                    skin="중간 피부"), t)
+            for outfit in got["outfits"]:
+                if outfit["warmth"]["outdoor"] == "더움":
+                    assert "M3" in outfit["messages"], outfit["pair_id"]
+                if outfit["warmth"]["indoor"] == "더움":
+                    assert "M4" in outfit["messages"], outfit["pair_id"]
 
 
 def test_one_hat_at_most(t):

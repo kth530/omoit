@@ -213,13 +213,19 @@ def _exception_blocks(entry: dict, names) -> str | None:
     return worst
 
 
+def _shortfall(clo: float, weather: Weather) -> float:
+    """목표 최저에서 얼마나 모자란가 (넘치면 0)."""
+    return max(0.0, round(weather.target_clo_min - clo, 4))
+
+
 def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
                cands: dict[str, list[Candidate]], *, sex: str) -> list[Outfit]:
     """따뜻함이 모자라면 아우터를 붙인다. 모자라지 않으면 아우터 없는 벌도 남긴다.
 
-    두 겹은 **같은 상하의에 한 겹 아우터로 목표 최저를 못 채울 때만** 만든다.
-    그전에는 아우터마다 따로 따져서, 다른 아우터 한 겹으로 충분한데도
-    얇은 아우터에 속 아우터를 덧대 1순위로 올라왔다 (10~13℃ 블루종 + 경량 패딩).
+    두 겹은 **같은 상하의에 한 겹 아우터로는 '입고 나갈 수 있음'이 안 될 때만** 만든다
+    (T-31 — 부족분이 0.2 초과). 그전에는 아우터마다 따로 따져서 다른 아우터 한 겹으로
+    충분한데도 두 겹이 생겼고(10~13℃ 블루종 + 경량 패딩), 목표 최저만 보던 동안에는
+    0.0085 모자란 것까지 두 겹을 만들어 상한을 넘겼다(-11~-1℃).
     """
     results: list[Outfit] = []
     needs_outer = (weather.outer_required
@@ -256,17 +262,17 @@ def add_outers(tables: Tables, weather: Weather, outfit: Outfit,
         results.append(with_outer)
         singles.append((with_outer, cand.item))
 
-    # 두 겹은 **같은 상하의에 한 겹 아우터로 목표 최저를 못 채울 때만** 만든다
+    # 두 겹은 **같은 상하의에 한 겹 아우터로는 '입고 나갈 수 있음'이 안 될 때만** 만든다
     # (01 '안내' "기본은 아우터 한 겹, 한 겹으로 따뜻함이 모자랄 때만 두 겹").
-    # 한 겹으로 되는 아우터가 하나라도 있으면 두 겹을 아예 만들지 않는다.
-    if singles:
-        best_single = max(one.outdoor_clo() for one, _item in singles)
-        if best_single < weather.target_clo_min:
-            for one, item in singles:
-                if one.outdoor_clo() < weather.target_clo_min:
-                    results.extend(_add_second_layer(
-                        tables, one, cands, item, sex=sex, wet=weather.wet,
-                        outer_tier=max(p.tier for p in one.by_slot("outer"))))
+    # 기준선은 T-28과 같다 — 부족분이 WARMTH_ALLOWED_GAP을 넘을 때만.
+    # 한 겹으로 '조금 추움'까지 되면 두 겹을 만들지 않는다 (T-31).
+    if singles and _shortfall(max(one.outdoor_clo() for one, _i in singles),
+                              weather) > config.WARMTH_ALLOWED_GAP:
+        for one, item in singles:
+            if _shortfall(one.outdoor_clo(), weather) > 0:
+                results.extend(_add_second_layer(
+                    tables, one, cands, item, sex=sex, wet=weather.wet,
+                    outer_tier=max(p.tier for p in one.by_slot("outer"))))
 
     if not results:
         results.append(outfit)
