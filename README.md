@@ -19,6 +19,15 @@ python scripts/make_review_sheet.py  # 대표 상황 30개 → review/engine_v0_
 pytest                               # 테스트
 ```
 
+검수용 뷰어 (조건을 바꿔 가며 코디를 보고 '이상함'을 메모한다):
+
+```bash
+pip install -r requirements-dev.txt   # streamlit 추가
+streamlit run tools/viewer/app.py
+```
+
+메모는 `review/notes.csv`에 쌓인다.
+
 추천 한 번 돌려 보기:
 
 ```python
@@ -46,6 +55,8 @@ scripts/
   convert/               파일별 변환 로직 · 공용 헬퍼 · 검사
   make_review_sheet.py   대표 상황 30개 → review/ 엑셀
   make_direction_draft.py 03 '조건' 방향 → docs 초안
+tools/
+  viewer/                검수용 뷰어 (Streamlit) — app.py · look_template.html
 engine/
   config.py      표에 없는 상수 + 엑셀과 다른 결정 (D-xx · T-xx)
   load.py        data/build 읽기 · 색인
