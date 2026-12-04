@@ -6,6 +6,7 @@
   - `DECISIONS.md`: 정해진 것 (`D-xx` 확정 · `T-xx` v0 잠정) + 데이터 버전
   - `OPEN_QUESTIONS.md`: 아직 안 정한 것 (`OQ-xx`)
   - `NEXT.md`: 다음 세션이 이어서 할 일 · 이번에 알게 된 주의점
+  - `data_request.md`: 엔진에 넣으려면 표에 더 필요한 값 (두 사람에게 보내는 요청서)
   - `color_direction_draft.md`: 스크립트가 만든 초안 — 손으로 고치지 않는다 (T-14)
 - **결정은 줄을 지우지 않는다.** 바뀌면 새 번호를 달고 이전 줄에 "→ D-xx로 대체"를 적는다.
 - `OPEN_QUESTIONS.md` 항목을 정하면 `DECISIONS.md`로 옮기고 상태를 `CLOSED`로 바꾼다.
