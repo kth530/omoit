@@ -217,7 +217,7 @@ T-35 적용 뒤 측정: 두 겹 12 → **10 / 90**, **90줄 중 6줄**(1순위 0
   `.venv/bin/streamlit run tools/viewer/app.py` 처럼 경로로 직접 부르면 된다.
   (터미널이 conda base로 자동 활성화돼 있지만 상관없다.)
 - 뷰어는 `requirements-dev.txt`(streamlit). 엔진은 `requirements.txt`만으로 돈다.
-- `review/notes.csv`(뷰어 메모)는 커밋돼 있지 않고 `.gitignore`에도 없다.
+- `review/notes.csv`(뷰어 메모)는 **`.gitignore`에 넣어 커밋하지 않는다** — 사람마다 다른 메모라서다. 검수 결과는 메모를 보고 `DECISIONS.md`에 옮긴다.
 - **PR은 Squash and merge.** 커밋 메시지와 PR 본문에 AI 도구를 공동 작업자로
   넣지 않는다 (PR #9).
 - 일하는 방식: **원인을 수치로 보고 → 선택지 제시 → 두 사람이 결정 → 반영 +
