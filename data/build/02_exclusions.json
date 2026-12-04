@@ -55,15 +55,39 @@
       "item_b": "러닝화",
       "verdict": "주의",
       "reason": "요즘은 흔하지만 초보에겐 애매"
+    },
+    {
+      "item_a": "블레이저",
+      "item_b": "러닝화",
+      "verdict": "X",
+      "reason": "포멀 + 스포티 (등산화 · 트래킹화를 러닝화로 통합, 12/4)"
+    },
+    {
+      "item_a": "롱패딩",
+      "item_b": "반바지",
+      "verdict": "X",
+      "reason": null
+    },
+    {
+      "item_a": "셔츠",
+      "item_b": "부츠",
+      "verdict": "X",
+      "reason": "린넨은 셔츠의 소재 버전이라 셔츠로 본다 (12/4)"
+    },
+    {
+      "item_a": "셔츠",
+      "item_b": "숏패딩",
+      "verdict": "X",
+      "reason": "셔츠 기장 구분이 없어 셔츠 + 숏패딩 전체로 본다 (12/4)"
+    },
+    {
+      "item_a": "셔츠",
+      "item_b": "더비 · 구두",
+      "verdict": "X",
+      "reason": "19행 '린넨셔츠 ↔ 부츠 구두'에서 나온 줄 ('부츠 구두' = 부츠 · 더비 · 구두)"
     }
   ],
   "_skipped": [
-    {
-      "item_a": "블레이저",
-      "item_b": "등산화",
-      "verdict": null,
-      "reason": null
-    },
     {
       "item_a": "블레이저",
       "item_b": "트래킹화",
@@ -83,26 +107,8 @@
       "reason": null
     },
     {
-      "item_a": "롱패딩",
-      "item_b": "반바지",
-      "verdict": null,
-      "reason": null
-    },
-    {
-      "item_a": "린넨셔츠",
-      "item_b": "부츠 구두",
-      "verdict": null,
-      "reason": null
-    },
-    {
       "item_a": "반팔",
       "item_b": "목도리",
-      "verdict": null,
-      "reason": "안에 입는거라면 얘기가 달라짐"
-    },
-    {
-      "item_a": "길이 긴 셔츠",
-      "item_b": "크롭자켓 숏패딩",
       "verdict": null,
       "reason": "안에 입는거라면 얘기가 달라짐"
     },

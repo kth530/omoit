@@ -3,7 +3,7 @@
   "generated_by": "scripts/convert_tables.py",
   "data_versions": {
     "01_weather_items.xlsx": "옷 · 날씨표 확정본 v1.3 (12/4: '기온별 후보' 23~27℃ 아우터 후보 수식 · '안내' 실내 예시 숫자 · '안내 메시지' M9 추가)",
-    "02_outfit_combos.xlsx": "옷 조합표 확정본 v1.1 (12/4: '아우터 두 겹' 후드 집업을 두 줄로 나눔 · '신발 · 소품' 히트텍 이름 / 12/2 '같이 못 입는 조합' 등산화 · 트래킹화 분리 포함)",
+    "02_outfit_combos.xlsx": "옷 조합표 확정본 v1.2 (12/4: '같이 못 입는 조합' 장원 추가 9줄을 줄마다 판정 — T-36 / v1.1 '아우터 두 겹' 후드 집업을 두 줄로 나눔 · '신발 · 소품' 히트텍 이름)",
     "03_color_pairs.xlsx": "색조합 최종본 v1.1",
     "04_personal_color.xlsx": "퍼스널컬러표 확정본 v1 (12/2)"
   },
@@ -16,7 +16,7 @@
     {
       "file": "data/source/02_outfit_combos.xlsx",
       "table": "옷 조합표",
-      "sha256": "341bf7b8129b9fb623d8cacef0127a55bf74e387da264607f7522d2a4db80497"
+      "sha256": "b723ae2fb82e8a67ba1dc8672a1f1b1acc4a151bfb03b7d1b82998574bbfa948"
     },
     {
       "file": "data/source/03_color_pairs.xlsx",
