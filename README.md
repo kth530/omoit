@@ -26,7 +26,55 @@ pip install -r requirements-dev.txt   # streamlit 추가
 streamlit run tools/viewer/app.py
 ```
 
-메모는 `review/notes.csv`에 쌓인다.
+메모는 `review/notes.csv`에 쌓인다 (커밋하지 않는다 — `.gitignore`).
+
+퍼스널컬러 없이 먼저 볼 때는 뷰어 '검수 시트 상황 30개' 모드의 **'퍼스널컬러 쓰기' 토글을
+끈 상태**(기본값)로 보거나, `python scripts/make_review_sheet.py --no-pc`로 뽑은
+`review/engine_v0_review_no_pc.xlsx`를 본다.
+
+## 같이 작업하기
+
+### 처음 받는 사람 (clone → 뷰어까지)
+
+```bash
+git clone https://github.com/kth530/omoit.git
+cd omoit
+git checkout develop                  # 작업을 합치는 브랜치
+
+python3 -m venv .venv                 # Python 3.11 이상 (팀은 3.13)
+source .venv/bin/activate             # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt   # 엔진 + 뷰어(streamlit)
+
+pytest                                # 다 통과하면 환경이 맞다
+streamlit run tools/viewer/app.py     # 뷰어 (브라우저가 자동으로 열린다)
+```
+
+엑셀을 고칠 일이 없으면 `scripts/convert_tables.py`를 돌릴 필요가 없다 —
+`data/build/`의 JSON이 저장소에 함께 들어 있어 뷰어 · 테스트가 바로 돈다.
+
+`.venv/bin/streamlit run ...` 처럼 경로로 직접 불러도 된다 (activate 없이).
+
+### 검수 결과 남기기
+
+- **로컬**이면 뷰어에서 '이상함' + 메모 → `review/notes.csv`
+- **클라우드**(배포된 뷰어)는 파일이 남지 않는다 → 코디마다 **'검수 메모 이슈 열기'**
+  단추가 칸이 채워진 GitHub 이슈를 연다
+- 둘이 정해야 하는 것은 **'의논'** 이슈로 (선택지 · 각자 의견 · 관련 결정 번호)
+
+이슈 템플릿은 `.github/ISSUE_TEMPLATE/`에 있다 (`검수 메모` · `의논`).
+
+### 배포된 뷰어 (Streamlit Community Cloud)
+
+| | |
+|---|---|
+| 브랜치 | `develop` (푸시하면 자동으로 다시 뜬다) |
+| 진입 파일 | `tools/viewer/app.py` |
+| 의존성 | `tools/viewer/requirements.txt` — 클라우드는 **진입 파일 폴더 → 저장소 뿌리** 순서로 찾고 처음 하나만 쓴다 |
+| Python | 배포할 때 Advanced settings에서 고른다 (기본 3.12, 팀은 3.13). `.python-version` · `runtime.txt`는 무시된다 |
+| 메모 | 저장되지 않는다 → 이슈로 (위 '검수 결과 남기기') |
+
+저장소가 비공개라 **보는 사람도 초대**가 필요하다 (앱 Settings → Sharing). 무료 워크스페이스는
+비공개 앱을 하나만 둘 수 있고, 아무도 안 보면 앱이 잠든다 (열면 다시 깨어난다).
 
 추천 한 번 돌려 보기:
 
@@ -58,6 +106,8 @@ scripts/
   make_direction_draft.py 03 '조건' 방향 → docs 초안
 tools/
   viewer/                검수용 뷰어 (Streamlit) — app.py · look_template.html
+                         requirements.txt = 클라우드 배포용 의존성
+.github/ISSUE_TEMPLATE/  이슈 템플릿 (검수 메모 · 의논)
 engine/
   config.py      표에 없는 상수 + 엑셀과 다른 결정 (D-xx · T-xx)
   load.py        data/build 읽기 · 색인
