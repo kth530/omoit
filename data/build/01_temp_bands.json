@@ -667,7 +667,9 @@
       "example_clo": 0.42,
       "memo": null,
       "_listed": {
-        "outer": [],
+        "outer": [
+          "볼레로"
+        ],
         "top": [
           "반소매 티셔츠",
           "카라 · 피케 티셔츠",
