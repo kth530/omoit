@@ -90,6 +90,7 @@ recommend(Request(temp_min=8, temp_max=17, sex="여성", skin="중간 피부",
 ```
 AGENTS.md            에이전트 규칙 원본 (Codex · Claude Code 공통)
 CLAUDE.md            AGENTS.md를 불러옴 + Claude 전용 몇 줄
+<폴더>/AGENTS.md     폴더별 규칙 (CLAUDE.md는 @AGENTS.md 한 줄)
 docs/
   PRODUCT.md         문제 정의 · 대상 · 핵심 흐름 · 범위 · 지표 · 용어
   engine-design.md   엔진이 하는 일 · 처리 순서 · 정렬 방식
