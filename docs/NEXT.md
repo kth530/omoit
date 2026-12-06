@@ -1,7 +1,28 @@
 # 다음 세션에서 이어서 할 일
 
-> 2026-12-04 기준. 새 세션이 이 파일만 읽고도 이어서 작업할 수 있게 적는다.
+> 2026-12-04 기준 (12/6 갱신). 새 세션이 이 파일만 읽고도 이어서 작업할 수 있게 적는다.
 > 일을 끝내면 이 파일의 해당 줄을 지우거나 '끝남'으로 고친다.
+
+## 다른 도구로 이어받을 때 (Claude Code ↔ Codex)
+
+도구가 달라도 규칙과 상태는 같은 파일에서 읽는다. 순서대로 한다.
+
+1. **브랜치 확인** — `git status -sb` · `git log --oneline -5` · `gh pr list`
+   작업을 합치는 곳은 `develop`이다 (`main`은 배포용, 아직 안 씀). 직접 커밋하지 않고
+   `feature/<작업>`(문서만 바꾸면 `docs/<작업>`)을 만들어 `develop`으로 PR을 올린다.
+   앞선 도구가 올려 둔 **열린 PR**이나 **wip 커밋이 남은 브랜치**가 있는지 먼저 본다.
+2. **`AGENTS.md`** (저장소 뿌리) — 규칙의 원본. 폴더 안 파일을 고치기 전에
+   **그 폴더의 `AGENTS.md`도 읽는다** (`engine/` · `scripts/` · `tests/` · `tools/` ·
+   `data/` · `docs/` · `review/`). 각 폴더의 `CLAUDE.md`는 `@AGENTS.md` 한 줄이라
+   Claude Code · Codex가 같은 내용을 본다.
+3. **`docs/NEXT.md`** (이 파일) — 지금 상태 · 다음 할 일 · 알게 된 주의점.
+   결정은 `docs/DECISIONS.md`(D-xx 확정 · T-xx v0 잠정), 안 정한 것은
+   `docs/OPEN_QUESTIONS.md`(OQ-xx)에 있다.
+
+환경: 가상환경은 프로젝트 안 `.venv`다. `conda activate`는 필요 없고
+`.venv/bin/python` · `.venv/bin/pytest`처럼 경로로 직접 부르면 된다.
+엔진을 고치면 **`.venv/bin/python scripts/compare_runs.py develop`으로 몇 줄이 바뀌는지
+먼저 보고**, 검수 시트를 다시 뽑는다 (`make_review_sheet.py`, 퍼컬 없는 판은 `--no-pc`).
 
 ## 먼저 읽을 것
 
