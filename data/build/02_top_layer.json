@@ -7,7 +7,7 @@
       "outer": "얇은 니트",
       "outer_item": "얇은 니트",
       "worn_as": null,
-      "clo_ref": 0.43,
+      "clo_ref": 0.45,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "GQ: 셔츠 위 니트·맨투맨이 가장 클래식하고 실패 확률 낮음 · 엘르(2/22): 클래식 공식 · 엘르(10/10): 넥라인에 카라가 살짝"
@@ -18,7 +18,7 @@
       "outer": "두꺼운 니트",
       "outer_item": "두꺼운 니트",
       "worn_as": null,
-      "clo_ref": 0.58,
+      "clo_ref": 0.6,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "W(25.10): 그레이 니트 안 체크 셔츠, 소매·밑단 꺼내기 · W(24.09) 니트 + 셔츠"
@@ -29,7 +29,7 @@
       "outer": "맨투맨",
       "outer_item": "맨투맨",
       "worn_as": null,
-      "clo_ref": 0.53,
+      "clo_ref": 0.55,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "GQ: 셔츠 위 맨투맨 · 에스콰이어: 맨투맨 안에 받쳐 칼라·밑단 드러내기 · 엘르(9/28): 셔츠를 맨투맨과도"
@@ -40,7 +40,7 @@
       "outer": "기모 맨투맨",
       "outer_item": "기모 맨투맨",
       "worn_as": null,
-      "clo_ref": 0.61,
+      "clo_ref": 0.63,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "S03과 같음 (기모는 원래 옷을 따라감)"
@@ -51,7 +51,7 @@
       "outer": "후드 티셔츠",
       "outer_item": "후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.55,
+      "clo_ref": 0.57,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라와 후드가 겹쳐 어색) · 원래 근거: 기사 근거 약함 — 카라와 후드가 목에서 겹침. 프레피 + 스트릿 믹스라 초보에겐 '가능'까지"
@@ -62,7 +62,7 @@
       "outer": "기모 후드 티셔츠",
       "outer_item": "기모 후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.63,
+      "clo_ref": 0.65,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라와 후드가 겹쳐 어색) · 원래 근거: S04와 같음"
@@ -73,7 +73,7 @@
       "outer": "반소매 티셔츠",
       "outer_item": "반소매 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.32,
+      "clo_ref": 0.34,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "엘르(스트라이프 셔츠): 셔츠 위 반팔 역레이어드, 밑단으로 셔츠가 보임 · W: 줄무늬 티 안에 흰 셔츠"
@@ -84,7 +84,7 @@
       "outer": "민소매 · 나시 (여성)",
       "outer_item": "민소매 · 나시 (여성)",
       "worn_as": null,
-      "clo_ref": 0.29,
+      "clo_ref": 0.31,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "엘르(차정원): 셔츠 위 홀터넥 나시 — 유행이지만 초보 기준 어려움"
@@ -95,7 +95,7 @@
       "outer": "얇은 니트",
       "outer_item": "얇은 니트",
       "worn_as": null,
-      "clo_ref": 0.33,
+      "clo_ref": 0.35,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "엘르(2/22): 블루 셔츠 위 크롭 니트 레이디라이크 룩 — 셔츠 + 니트 공식의 여성 버전"
@@ -106,7 +106,7 @@
       "outer": "두꺼운 니트",
       "outer_item": "두꺼운 니트",
       "worn_as": null,
-      "clo_ref": 0.48,
+      "clo_ref": 0.5,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "블라우스 소매·카라 볼륨 + 두꺼운 니트 → 부해 보일 수 있음"
@@ -117,7 +117,7 @@
       "outer": "맨투맨",
       "outer_item": "맨투맨",
       "worn_as": null,
-      "clo_ref": 0.43,
+      "clo_ref": 0.45,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (블라우스 + 맨투맨 어색) · 원래 근거: 셔츠 + 맨투맨 공식의 여성 버전 (카라 블라우스 + 맨투맨 = 걸리시). 기사 근거는 셔츠 쪽"
@@ -128,7 +128,7 @@
       "outer": "기모 맨투맨",
       "outer_item": "기모 맨투맨",
       "worn_as": null,
-      "clo_ref": 0.51,
+      "clo_ref": 0.53,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (블라우스 + 맨투맨 어색) · 원래 근거: S09와 같음"
@@ -139,7 +139,7 @@
       "outer": "후드 티셔츠",
       "outer_item": "후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.45,
+      "clo_ref": 0.47,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "카라·러플과 후드가 목에서 겹침"
@@ -150,7 +150,7 @@
       "outer": "기모 후드 티셔츠",
       "outer_item": "기모 후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.53,
+      "clo_ref": 0.55,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "S10과 같음"
@@ -161,7 +161,7 @@
       "outer": "얇은 니트",
       "outer_item": "얇은 니트",
       "worn_as": null,
-      "clo_ref": 0.35,
+      "clo_ref": 0.37,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라 달린 니트를 추천하는 쪽이 나음) · 원래 근거: 니트 목선 밖으로 카라만 빼는 프레피 연출 (셔츠 대신). 기사 근거는 셔츠 쪽"
@@ -172,7 +172,7 @@
       "outer": "두꺼운 니트",
       "outer_item": "두꺼운 니트",
       "worn_as": null,
-      "clo_ref": 0.5,
+      "clo_ref": 0.52,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라 달린 니트를 추천하는 쪽이 나음) · 원래 근거: S11과 같음"
@@ -183,7 +183,7 @@
       "outer": "맨투맨",
       "outer_item": "맨투맨",
       "worn_as": null,
-      "clo_ref": 0.45,
+      "clo_ref": 0.47,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라 티 + 맨투맨 어색) · 원래 근거: S11과 같음 · 엘르(맨투맨 기본템): 카라 디테일 맨투맨이 레이어드 포인트"
@@ -194,7 +194,7 @@
       "outer": "기모 맨투맨",
       "outer_item": "기모 맨투맨",
       "worn_as": null,
-      "clo_ref": 0.53,
+      "clo_ref": 0.55,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (카라 티 + 맨투맨 어색) · 원래 근거: S13과 같음"
@@ -205,7 +205,7 @@
       "outer": "후드 티셔츠",
       "outer_item": "후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.47,
+      "clo_ref": 0.49,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "카라와 후드가 목에서 겹침"
@@ -216,7 +216,7 @@
       "outer": "기모 후드 티셔츠",
       "outer_item": "기모 후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.55,
+      "clo_ref": 0.57,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "S14와 같음"
@@ -227,7 +227,7 @@
       "outer": "반소매 티셔츠",
       "outer_item": "반소매 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.22,
+      "clo_ref": 0.24,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (이렇게 입는 사람을 못 봄) · 원래 근거: 하퍼스(4/07·9/14) · 엘르(9/12) · W(26.10) · GQ: 긴팔 위 반팔 — 2026 기사 다수. 스트릿 느낌이라 '가능', 기본으로 올릴지 검토"
@@ -238,7 +238,7 @@
       "outer": "셔츠",
       "outer_item": "셔츠",
       "worn_as": null,
-      "clo_ref": 0.38,
+      "clo_ref": 0.4,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "에스콰이어(반팔 셔츠): 셔츠를 티셔츠 위에 걸쳐 아우터처럼 · W(25.10): 단추 풀고 걸치기"
@@ -249,7 +249,7 @@
       "outer": "반소매 셔츠",
       "outer_item": "반소매 셔츠",
       "worn_as": null,
-      "clo_ref": 0.32,
+      "clo_ref": 0.34,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (어색) · 원래 근거: 하퍼스(9/14): 긴팔 티 위 박시한 반팔 셔츠 = 티 두 장보다 단정"
@@ -260,7 +260,7 @@
       "outer": "얇은 니트",
       "outer_item": "얇은 니트",
       "worn_as": null,
-      "clo_ref": 0.33,
+      "clo_ref": 0.35,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "태현: 가능 → 빼기 (어색) · 원래 근거: 엘르(브이넥): 브이넥 니트일 때만 안의 티가 보임"
@@ -271,7 +271,7 @@
       "outer": "맨투맨",
       "outer_item": "맨투맨",
       "worn_as": null,
-      "clo_ref": 0.43,
+      "clo_ref": 0.45,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "겉에서 거의 안 보임 — 보온용이면 히트텍 안내로"
@@ -282,7 +282,7 @@
       "outer": "기모 맨투맨",
       "outer_item": "기모 맨투맨",
       "worn_as": null,
-      "clo_ref": 0.51,
+      "clo_ref": 0.53,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "S25와 같음"
@@ -293,7 +293,7 @@
       "outer": "두꺼운 니트",
       "outer_item": "두꺼운 니트",
       "worn_as": null,
-      "clo_ref": 0.48,
+      "clo_ref": 0.5,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "겉에서 거의 안 보임"
@@ -304,7 +304,7 @@
       "outer": "후드 티셔츠",
       "outer_item": "후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.45,
+      "clo_ref": 0.47,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "겉에서 거의 안 보임"
@@ -315,7 +315,7 @@
       "outer": "기모 후드 티셔츠",
       "outer_item": "기모 후드 티셔츠",
       "worn_as": null,
-      "clo_ref": 0.53,
+      "clo_ref": 0.55,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "S27과 같음"
@@ -326,7 +326,7 @@
       "outer": "셔츠",
       "outer_item": "셔츠",
       "worn_as": null,
-      "clo_ref": 0.32,
+      "clo_ref": 0.34,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "엘르(스트라이프 셔츠): 단추 풀고 흰 티 받쳐 입기 · 보그(25.05) 오픈 셔츠"
@@ -337,7 +337,7 @@
       "outer": "반소매 셔츠",
       "outer_item": "반소매 셔츠",
       "worn_as": null,
-      "clo_ref": 0.26,
+      "clo_ref": 0.28,
       "style_fit": "OK",
       "grade": "기본",
       "reason": "에스콰이어(반팔 셔츠): 화이트 티셔츠 하나만 더해도 클래식한 여름 스타일"
@@ -348,7 +348,7 @@
       "outer": "얇은 니트",
       "outer_item": "얇은 니트",
       "worn_as": null,
-      "clo_ref": 0.27,
+      "clo_ref": 0.29,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "엘르(브이넥): 흰 티 위 브이넥 니트 — 브이넥일 때만 보임"
@@ -359,7 +359,7 @@
       "outer": "맨투맨",
       "outer_item": "맨투맨",
       "worn_as": null,
-      "clo_ref": 0.37,
+      "clo_ref": 0.39,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "브이넥 맨투맨이 아니면 안 보임 (엘르 브이넥 기사)"
@@ -370,7 +370,7 @@
       "outer": "기모 맨투맨",
       "outer_item": "기모 맨투맨",
       "worn_as": null,
-      "clo_ref": 0.45,
+      "clo_ref": 0.47,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "S31과 같음"
@@ -381,7 +381,7 @@
       "outer": "두꺼운 니트",
       "outer_item": "두꺼운 니트",
       "worn_as": null,
-      "clo_ref": 0.42,
+      "clo_ref": 0.44,
       "style_fit": "OK",
       "grade": "빼기",
       "reason": "겉에서 거의 안 보임"
@@ -392,7 +392,7 @@
       "outer": "셔츠",
       "outer_item": "셔츠",
       "worn_as": null,
-      "clo_ref": 0.29,
+      "clo_ref": 0.31,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "보그(25.05): 더위에 약하면 탱크톱 위에 셔츠 걸치기"
@@ -403,7 +403,7 @@
       "outer": "반소매 셔츠",
       "outer_item": "반소매 셔츠",
       "worn_as": null,
-      "clo_ref": 0.23,
+      "clo_ref": 0.25,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "얼루어(반팔 셔츠): 슬리브리스·브라톱과 찰떡 궁합"
@@ -414,7 +414,7 @@
       "outer": "반소매 셔츠",
       "outer_item": "반소매 셔츠",
       "worn_as": null,
-      "clo_ref": 0.23,
+      "clo_ref": 0.25,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "에스콰이어(반팔 셔츠): 이너는 화이트 슬리브리스나 무지 티"
@@ -425,7 +425,7 @@
       "outer": "셔츠",
       "outer_item": "셔츠",
       "worn_as": null,
-      "clo_ref": 0.29,
+      "clo_ref": 0.31,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "S35와 같음 (긴팔 셔츠를 오픈해 걸치기)"
@@ -436,7 +436,7 @@
       "outer": "셔츠",
       "outer_item": "셔츠",
       "worn_as": null,
-      "clo_ref": 0.3,
+      "clo_ref": 0.32,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "W(화이트 셔츠): 셔츠를 모두 풀고 크롭 톱 매치"
@@ -447,7 +447,7 @@
       "outer": "반소매 셔츠",
       "outer_item": "반소매 셔츠",
       "worn_as": null,
-      "clo_ref": 0.24,
+      "clo_ref": 0.26,
       "style_fit": "OK",
       "grade": "가능",
       "reason": "S37과 같음 · 얼루어(반팔 셔츠)"
