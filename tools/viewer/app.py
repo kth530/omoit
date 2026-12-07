@@ -72,11 +72,19 @@ def github_token() -> str | None:
     클라우드는 앱 Settings → Secrets에, 로컬은 `.streamlit/secrets.toml`이나
     환경변수 `GITHUB_TOKEN`에 둔다. 저장소에는 넣지 않는다 (.gitignore).
     """
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        return token
+    # secrets.toml이 없는데 st.secrets를 건드리면 화면에 빨간 안내가 뜬다 — 먼저 확인한다
+    places = [Path.home() / ".streamlit" / "secrets.toml",
+              ROOT / ".streamlit" / "secrets.toml"]
+    if not any(place.exists() for place in places):
+        return None
     try:
-        value = st.secrets.get("github_token")          # secrets.toml이 없으면 예외
+        value = st.secrets.get("github_token")
     except Exception:                                    # noqa: BLE001
-        value = None
-    return str(value) if value else os.environ.get("GITHUB_TOKEN") or None
+        return None
+    return str(value) if value else None
 
 
 def post_issue(title: str, body: str, *, token: str) -> str:
