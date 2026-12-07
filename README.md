@@ -56,6 +56,11 @@ streamlit run tools/viewer/app.py     # 뷰어 (브라우저가 자동으로 열
 
 ### 검수 결과 남기기
 
+- **배포된 사이트에서 적으려면** 앱 Settings → Secrets에 `github_token = "..."` 한 줄을 넣는다.
+  그러면 뷰어에서 '이상함'과 메모를 적고 **저장을 누르는 것만으로 '검수' 라벨 이슈가 바로
+  올라간다** (GitHub에서 Submit을 다시 누르지 않아도 된다). 토큰은 `omoit` 저장소의
+  Issues 쓰기 권한만 주면 되고, 저장소에는 넣지 않는다. 로컬에서 쓰려면
+  `.streamlit/secrets.toml`이나 환경변수 `GITHUB_TOKEN`에 둔다 (둘 다 `.gitignore`)
 - **케이스별로 적어 두려면** 검수 시트(`review/engine_v0_review.xlsx`)의 노란 칸에 적고
   `python scripts/review_notes.py --from-sheet`를 돌린다 → `review/case_notes.csv`에 모인다.
   **이 CSV가 메모의 원본이고 커밋한다** — 시트는 자동 생성이라 다시 뽑으면 손으로 적은 것이
@@ -63,8 +68,8 @@ streamlit run tools/viewer/app.py     # 뷰어 (브라우저가 자동으로 열
   "메모를 적을 때의 코디"를 같이 보여 준다). 쌓인 메모는 `--list`로 본다
 - **로컬**이면 뷰어에서 '이상함' + 메모 → `review/notes.csv` →
   `python scripts/review_notes.py --from-viewer`로 같은 CSV에 모은다
-- **클라우드**(배포된 뷰어)는 파일이 남지 않는다 → 코디마다 **'검수 메모 이슈 열기'**
-  단추가 칸이 채워진 GitHub 이슈를 연다
+- **클라우드**(배포된 뷰어)는 파일이 남지 않는다 → 토큰이 있으면 저장만 눌러도 이슈가
+  올라가고, 없으면 칸이 채워진 **이슈 작성 화면**을 연다 (마지막 Submit은 사람이)
 - 둘이 정해야 하는 것은 **'의논'** 이슈로 (선택지 · 각자 의견 · 관련 결정 번호)
 
 이슈 템플릿은 `.github/ISSUE_TEMPLATE/`에 있다 (`검수 메모` · `의논`).

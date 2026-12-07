@@ -130,3 +130,31 @@ def test_thirty_situations_fit_the_page(t):
     raw = html[html.index('D={"scen"') + 2:]
     raw = raw[:raw.index(";\n")]
     assert json.loads(raw)["scen"][0]["번호"] == 1
+
+
+def test_issue_body_uses_template_fields():
+    """토큰이 있으면 올리는 이슈 본문이 '검수 메모' 템플릿의 칸 이름을 쓴다.
+
+    템플릿(.github/ISSUE_TEMPLATE/review-note.yml)과 머리글이 어긋나면 사람이 읽을 때
+    칸이 섞인다 — 이름을 같이 맞춰 둔다.
+    """
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "tools" / "viewer"))
+    import app
+
+    class FakeRequest:
+        temp_min, temp_max = 8, 17
+        sex, skin, personal_color, wet = "여성", "중간 피부", "모름", False
+
+    outfit = {"rank": 2, "pair_id": "C009",
+              "items": [{"slot": "top", "item": "맨투맨", "display": "맨투맨",
+                         "color": "네이비"}]}
+    body = app.issue_body(FakeRequest(), outfit, situation=7,
+                          note_mode="검수 시트 상황 30개 · 퍼컬 끔", memo="어색하다")
+    for head in ("### 상황", "### 순위", "### 코디", "### 무엇이 어색한지",
+                 "### 고칠 곳", "### 어디서 봤는지"):
+        assert head in body, head
+    assert "상황 7" in body and "2순위" in body and "어색하다" in body
