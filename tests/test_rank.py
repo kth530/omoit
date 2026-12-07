@@ -2,7 +2,8 @@
 
 import pytest
 
-from engine import config, load, outfit as outfit_mod, rank, warmth as warmth_mod, weather
+from engine import (color as color_mod, config, load, outfit as outfit_mod, rank,
+                    warmth as warmth_mod, weather)
 
 
 @pytest.fixture(scope="module")
@@ -56,15 +57,78 @@ def test_basic_beats_possible(t):
 
 
 def test_warmth_is_the_last_rank_key(t):
-    """T-28 · T-30: 따뜻함은 먼저 거르는 조건이고, 정렬에서는 맨 뒤(ID 바로 앞)."""
+    """T-28 · T-30 · T-50: 따뜻함은 먼저 거르는 조건이고, 정렬에서는 맨 뒤(ID 바로 앞)."""
     assert config.RANK_KEYS[0] == "pair_grade"
-    assert config.RANK_KEYS[-2:] == ("warmth", "id")
+    assert config.RANK_KEYS[-3:] == ("warmth", "warmth_fit", "id")
     w_cold = weather.read(t, temp_min=5, temp_max=5)
     cold = rank.score(t, fake(t, "C009", grade="기본"),
                       warmth_mod.judge(t, w_cold, fake(t, "C009")), wet=False)
     warm = scored(t, fake(t, "C999", grade="가능"), temp=18)
     # '기본'이 '가능'보다 앞 — 따뜻함이 순서를 뒤집지 않는다
     assert cold.sort_key < warm.sort_key
+
+
+def test_warmth_fit_breaks_ties_before_table_id(t):
+    """T-50: 다른 기준이 같으면 목표 한가운데에 가까운 쪽이 앞 (표 ID로 정해지지 않게).
+
+    같은 구간 안에서는 '적당'끼리 전부 동률이라 예전에는 조합 ID가 순서를 정했다 —
+    기온이 달라도 같은 코디가 1순위에 올라온 원인 (상황 30개 중 14개).
+    """
+    w = weather.read(t, temp_min=18, temp_max=18)
+    middle = (w.target_clo_min + w.target_clo_max) / 2
+
+    class Fake:
+        indoor = warmth_mod.OK
+        outdoor = warmth_mod.OK
+        heattech_counts = False
+        target = (w.target_clo_min, w.target_clo_max)
+
+        def __init__(self, clo):
+            self.outdoor_clo = clo
+
+    near, far = Fake(middle), Fake(w.target_clo_max)
+    assert warmth_mod.warmth_fit(near) == 0.0
+    assert warmth_mod.warmth_fit(near) < warmth_mod.warmth_fit(far)
+    # 구간을 벗어난 쪽은 어떤 '적당'보다도 멀다
+    assert warmth_mod.warmth_fit(Fake(w.target_clo_max + 0.1)) > warmth_mod.warmth_fit(far)
+
+
+def test_same_color_outer_and_top_goes_back(t):
+    """T-52: 아우터와 상의가 같은 색이면 뒤로, 세 칸이 다 같으면 더 뒤로.
+
+    1차 검수에서 가장 많이 나온 지적("전체적으로 검정" · "스님 느낌")을 순위로 낮춘다.
+    빼지는 않는다 — 한파처럼 쓸 옷이 적은 날에는 같은 색이라도 입어야 한다.
+    """
+    pieces = [("top", "맨투맨"), ("bottom", "데님 팬츠")]
+    mixed = fake(t, "C009", pieces=pieces, colors=("아이보리", "검정"))
+    assert color_mod.same_color_hits(mixed, mixed.colors) == 0
+
+    # 아우터를 같은 색으로 붙인 코디 (색은 조각 순서와 같다 — T-22)
+    with_outer = [("top", "맨투맨"), ("bottom", "데님 팬츠"), ("outer", "카디건")]
+    same_top = fake(t, "C009", pieces=with_outer, colors=("검정", "아이보리", "검정"))
+    all_three = fake(t, "C009", pieces=with_outer, colors=("검정", "검정", "검정"))
+    assert color_mod.same_color_hits(same_top, same_top.colors) == 1
+    assert color_mod.same_color_hits(all_three, all_three.colors) == 2
+
+    a = scored(t, fake(t, "C009", pieces=with_outer,
+                       colors=("아이보리", "검정", "검정")))
+    b = scored(t, same_top)
+    c = scored(t, all_three)
+    assert a.sort_key < b.sort_key < c.sort_key
+    assert any("T-52" in r for r in b.reasons) and any("T-52" in r for r in c.reasons)
+    # 색 판정보다 앞, 조합 등급 · 2순위 아이템보다 뒤에 본다
+    keys = list(config.RANK_KEYS)
+    assert keys.index("tier2") < keys.index("same_color") < keys.index("color_challenge")
+
+
+def test_same_color_counts_top_layers(t):
+    """T-53: 상의를 두 겹 입었는데 속 · 겉이 같은 색이면 1점 더 (겹친 게 안 보인다)."""
+    two_tops = [("top", "셔츠"), ("top", "두꺼운 니트"), ("bottom", "데님 팬츠")]
+    same = fake(t, "C009", pieces=two_tops, colors=("검정", "검정", "진청"))
+    mixed = fake(t, "C009", pieces=two_tops, colors=("흰색", "검정", "진청"))
+    assert color_mod.same_color_hits(same, same.colors) == 1
+    assert color_mod.same_color_hits(mixed, mixed.colors) == 0
+    assert scored(t, mixed).sort_key < scored(t, same).sort_key
 
 
 def test_wearable_filters_not_ranks(t):

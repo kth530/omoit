@@ -98,7 +98,9 @@ def test_item_styles_75(build):
 def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
     assert len(pairs) == 139
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 25, "가능": 102, "빼기": 12}
+    # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 27, "가능": 100, "빼기": 12}
+    assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
     assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 135, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
     assert pairs["C009"]["bottom"] == "데님 팬츠"
@@ -284,6 +286,20 @@ def test_checks_in_meta(build):
     assert codes["B1"] == 0 and codes["B2"] == 0 and codes["B3"] == 0
     # 남은 경고는 03 색조합표의 OPEN_QUESTIONS 항목뿐이다 (OQ-11 ~ OQ-13)
     assert set(codes) == {"C1", "C2", "C3", "C4", "C5"}
+
+
+def test_acc_temp_warning(build):
+    """엔진이 못 읽는 붙이는 기온 문구는 변환이 B4로 경고한다 (지금 표에는 없다)."""
+    from convert.c02 import _check_acc_temp
+
+    assert all(w["code"] != "B4" for w in build["_meta"]["warnings"])
+
+    got = []
+    _check_acc_temp({"볼캡": {"temp_rule": "20℃ 이상"},
+                     "비니": {"temp_rule": "봄 · 가을에만"}},
+                    lambda code, message: got.append((code, message)))
+    assert len(got) == 1 and got[0][0] == "B4"
+    assert "비니" in got[0][1] and "볼캡" not in got[0][1]   # '이상'은 이제 읽는다
 
 
 def test_data_versions_match_decisions(build):

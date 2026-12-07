@@ -54,6 +54,77 @@ streamlit run tools/viewer/app.py     # 뷰어 (브라우저가 자동으로 열
 
 `.venv/bin/streamlit run ...` 처럼 경로로 직접 불러도 된다 (activate 없이).
 
+### PR 올리기 (고친 것을 합치는 방법)
+
+`main` · `develop`에는 직접 커밋하지 않는다. **작업 하나에 브랜치 하나**를 만들고 PR로 합친다.
+아래는 윈도우(명령 프롬프트) 기준이다. **git 명령 자체는 윈도우 · 맥이 같고**,
+`::`로 시작하는 줄은 설명이라 치지 않아도 된다.
+
+```bat
+cd omoit
+
+git checkout develop
+git pull                              :: develop 최신 받기 (작업 시작 전에 꼭)
+
+git checkout -b feature/점퍼-조합      :: 브랜치 만들기 (문서만 고치면 docs/...)
+
+:: ... 파일을 고친다 ...
+
+git add .
+git commit -m "feat(data): 아우터 두 겹에 점퍼 조합 추가"
+git push -u origin feature/점퍼-조합   :: 처음 올릴 때만 -u
+```
+
+push하면 터미널에 `Create a pull request ...` 주소가 뜬다. 그 주소를 열거나,
+GitHub 저장소 화면 위쪽의 **Compare & pull request** 단추를 누른다.
+`base: develop` ← `compare: 내 브랜치`인지 확인하고 **Create pull request**.
+
+**PR을 고칠 때는 PR을 새로 만들지 않는다.** 같은 브랜치에서 고치고 `git add` →
+`git commit` → `git push`만 하면 **열려 있는 PR이 자동으로 갱신된다.**
+
+```bat
+git add .
+git commit -m "fix(data): 등급 오타"
+git push                              :: PR이 알아서 바뀐다
+```
+
+- **머지는 태현이 한다** — 검토하고 'Squash and merge'로 합친다. 직접 머지하지 않는다
+- 하고 싶은 말이나 묻고 싶은 것은 **PR 댓글**로 쓴다 (어느 줄인지 집어서 달 수 있다)
+- 머지된 뒤 다음 작업을 시작할 때는 **다시 `git checkout develop` → `git pull`** 부터
+
+#### 파일을 어디에 둘까
+
+| 넣을 곳 | 무엇을 |
+|---|---|
+| `data/source/` | **엑셀 원본 4개만.** 여기 있는 엑셀이 표의 원본이고, 다른 파일은 넣지 않는다 |
+| `data/build/` | **직접 넣지 않는다.** `python scripts/convert_tables.py`가 엑셀을 읽어 만드는 JSON이다 |
+| `scripts/` | 돌려 쓰는 스크립트(.py) |
+| `docs/` | 초안 · 합의한 내용 · 정리한 문서(.md) |
+| `review/` | 검수 시트 · 메모. 시트는 자동 생성이라 직접 고치지 않는다 |
+
+엑셀을 고쳤으면 `python scripts/convert_tables.py`를 돌려 `data/build/`까지 같이 커밋한다.
+그래야 다른 사람이 받아서 바로 돌릴 수 있다.
+
+#### 코드에 내 컴퓨터 경로를 쓰지 않는다
+
+`C:\Users\...` 같은 경로는 다른 사람 컴퓨터에서 안 돈다. **저장소를 기준으로 한 상대 경로**를 쓴다.
+
+```python
+# 이렇게 쓰지 않는다
+wb = load_workbook(r"C:\Users\jangwon\Desktop\omoit\data\source\03_color_pairs.xlsx")
+
+# 이렇게 쓴다 (이 파일이 어디 있든 저장소 뿌리를 찾아서 연다)
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+wb = load_workbook(ROOT / "data" / "source" / "03_color_pairs.xlsx")
+```
+
+#### AI 도구를 쓸 때
+
+Claude Code · Codex 같은 도구를 쓰면 저장소의 `AGENTS.md`(와 폴더마다 있는 `AGENTS.md`)를
+읽고 이 규칙들에 맞춰 준다 — 브랜치 이름, 커밋 메시지, 파일 위치, 엑셀을 직접 저장하지 않는 것까지.
+따로 설명하지 않아도 되고, 도구가 규칙과 다르게 하면 그게 신호다.
+
 ### 검수 결과 남기기
 
 - **배포된 사이트에서 적으려면** 앱 Settings → Secrets에 `github_token = "..."` 한 줄을 넣는다.
