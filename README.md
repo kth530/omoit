@@ -56,7 +56,13 @@ streamlit run tools/viewer/app.py     # 뷰어 (브라우저가 자동으로 열
 
 ### 검수 결과 남기기
 
-- **로컬**이면 뷰어에서 '이상함' + 메모 → `review/notes.csv`
+- **케이스별로 적어 두려면** 검수 시트(`review/engine_v0_review.xlsx`)의 노란 칸에 적고
+  `python scripts/review_notes.py --from-sheet`를 돌린다 → `review/case_notes.csv`에 모인다.
+  **이 CSV가 메모의 원본이고 커밋한다** — 시트는 자동 생성이라 다시 뽑으면 손으로 적은 것이
+  날아가지만, CSV에 모아 두면 다시 뽑아도 그 줄에 메모가 다시 붙는다 (코디가 바뀐 줄이면
+  "메모를 적을 때의 코디"를 같이 보여 준다). 쌓인 메모는 `--list`로 본다
+- **로컬**이면 뷰어에서 '이상함' + 메모 → `review/notes.csv` →
+  `python scripts/review_notes.py --from-viewer`로 같은 CSV에 모은다
 - **클라우드**(배포된 뷰어)는 파일이 남지 않는다 → 코디마다 **'검수 메모 이슈 열기'**
   단추가 칸이 채워진 GitHub 이슈를 연다
 - 둘이 정해야 하는 것은 **'의논'** 이슈로 (선택지 · 각자 의견 · 관련 결정 번호)

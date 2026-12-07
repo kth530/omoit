@@ -299,6 +299,8 @@ def main() -> None:
                     st.warning("'이상함'을 켜거나 메모를 적은 코디가 없다")
 
         if NOTES.exists():
+            st.caption("케이스별로 남기려면: `python scripts/review_notes.py --from-viewer` "
+                       "→ review/case_notes.csv (커밋하면 검수 시트를 다시 뽑아도 남는다)")
             with st.expander(f"지금까지 쌓인 메모 ({NOTES.name})"):
                 with NOTES.open(encoding="utf-8-sig") as handle:
                     saved = list(csv.DictReader(handle))
