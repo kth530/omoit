@@ -442,10 +442,27 @@ def add_top_layer(tables: Tables, weather: Weather, outfit: Outfit, cands, *,
     seen: set[tuple[str, str]] = set()
     out: list[Outfit] = []
 
+    def inner_ok(item: Item) -> bool:
+        """속 상의로 쓸 수 있나 — **최고 기온 제한은 지키고 최저만 무시한다** (T-45).
+
+        최저를 무시해야 셔츠 + 두꺼운 니트가 코트 아래로 나오고, 최고를 지켜야 긴팔
+        속 상의가 폭염에 나오지 않는다. 폭은 1단계와 같은 2순위 값을 쓴다.
+        """
+        temp = candidates.reference_temp(item, weather)
+        return temp <= item.temp_max + tables.params["tier2_hotter"]
+
     def keep(row, inner_piece: Piece, outer_name: str, pieces: list[Piece]) -> None:
         key = (inner_piece.item.name, outer_name)
         if key in seen:
             return
+        # T-47: 두 겹 합계가 목표 최고를 넘으면 만들지 않는다 (T-31 · T-33과 같은 기준).
+        # 추운 쪽 미달은 아우터가 채우니 **넘침만** 막는다 — 폭염에 두 장을 겹쳐 입는
+        # 코디가 1순위로 올라오던 것을 막는다.
+        if config.TOP_LAYER_SKIP_OVERSHOOT:
+            total = round(sum(x.clo for x in pieces if not x.optional)
+                          + config.BASE_CLO, 4)
+            if total > weather.target_clo_max:
+                return
         seen.add(key)
         worn = f" ({row['worn_as']})" if row["worn_as"] else ""
         out.append(replace(
@@ -465,7 +482,7 @@ def add_top_layer(tables: Tables, weather: Weather, outfit: Outfit, cands, *,
             cand = candidates.inner_layer(
                 tables, row["inner"], sex=sex, wet=weather.wet, tier=top.tier,
                 label="속 상의", follows="겉 상의")
-            if cand is not None:
+            if cand is not None and inner_ok(cand.item):
                 inner = Piece(slot="top", item=cand.item, tier=cand.tier)
                 keep(row, inner, top.item.name, _with_inner_top(outfit, inner))
 

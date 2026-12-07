@@ -228,6 +228,11 @@ COLOR_SIGNATURE_USES_OUTER_TOP = True
 # 추운 날 후보에서 빠지는 쌍도 코트 아래 조합으로 나온다. 따뜻함은 두 장을 더해 판정한다.
 # 코드는 engine/outfit.py의 add_top_layer · candidates.inner_layer를 함께 본다.
 
+# T-47: 두 겹 상의 합계가 목표 최고를 넘으면 만들지 않는다 (T-31 · T-33과 같은 기준).
+# 추운 쪽 미달은 아우터가 채우니 **넘침만** 막는다 — 끄면 폭염(35℃ 이상)에 셔츠 +
+# 반소매 티셔츠가 1순위로 올라온다 (합계 0.48 · 목표 0.20~0.35).
+TOP_LAYER_SKIP_OVERSHOOT = True
+
 # T-46: 상의 두 겹은 가지 예산을 한 장짜리와 따로 쓴다 (T-35와 같은 이유).
 MAX_TOP_LAYERS_PER_PAIR = 2            # 상하의 조합 하나에서 만들 상의 두 겹 가지
 MAX_TOP_LAYER_SHAPES_PER_PAIR = 3      # 그 중 형태로 만들 수

@@ -393,6 +393,56 @@ def test_top_layer_follows_outer_top_temperature(t):
     assert round(one.outdoor_clo() - without.outdoor_clo(), 4) == tops[0].item.clo
 
 
+def test_top_layer_inner_keeps_upper_temp_limit(t):
+    """T-45 보완: 속 상의는 **최저 기온만** 무시한다 — 최고 기온 제한은 지킨다.
+
+    최저를 무시해야 셔츠 + 두꺼운 니트가 코트 아래로 나오고, 최고를 지켜야 긴팔
+    속 상의가 폭염에 나오지 않는다.
+    """
+    # 추운 날: 셔츠(12~22℃)가 속 상의로 들어온다
+    w_cold, c_cold = setup(t, -5, 2, sex="여성")
+    cold = [o for pair in outfit_mod.build_pairs(t, w_cold, c_cold, sex="여성")[:40]
+            for o in outfit_mod.add_top_layer(t, w_cold, pair, c_cold, sex="여성")]
+    assert any(o.by_slot("top")[0].item.name == "셔츠" for o in cold)
+
+    # 폭염: 긴팔 속 상의(셔츠 · 긴소매 티셔츠)는 안 들어온다
+    w_hot, c_hot = setup(t, 36, 40, sex="여성")
+    hot = [o for pair in outfit_mod.build_pairs(t, w_hot, c_hot, sex="여성")[:40]
+           for o in outfit_mod.add_top_layer(t, w_hot, pair, c_hot, sex="여성")]
+    for got in hot:
+        inner = got.by_slot("top")[0].item
+        assert w_hot.temp_max <= inner.temp_max + t.params["tier2_hotter"], inner.name
+
+
+def test_top_layer_skips_overshoot(t):
+    """T-47: 두 겹 합계가 목표 최고를 넘으면 만들지 않는다 (넘침만 막는다).
+
+    끄면 폭염에 셔츠 + 반소매 티셔츠(합계 0.48 · 목표 0.20~0.35)가 만들어진다.
+    추운 쪽 미달은 아우터가 채우므로 막지 않는다 — 추운 날 두 겹은 그대로 나온다.
+    """
+    w, c = setup(t, 36, 40, sex="여성")
+    pairs = outfit_mod.build_pairs(t, w, c, sex="여성")[:40]
+    made = [o for pair in pairs
+            for o in outfit_mod.add_top_layer(t, w, pair, c, sex="여성")]
+    for got in made:
+        assert got.outdoor_clo() <= w.target_clo_max
+
+    try:
+        config.TOP_LAYER_SKIP_OVERSHOOT = False
+        off = [o for pair in pairs
+               for o in outfit_mod.add_top_layer(t, w, pair, c, sex="여성")]
+    finally:
+        config.TOP_LAYER_SKIP_OVERSHOOT = True
+    assert len(off) > len(made), "끄면 넘치는 두 겹이 더 만들어진다"
+    assert any(o.outdoor_clo() > w.target_clo_max for o in off)
+
+    # 추운 날은 영향 없다 (미달은 아우터가 채운다)
+    w_cold, c_cold = setup(t, -5, 2, sex="여성")
+    cold = [o for pair in outfit_mod.build_pairs(t, w_cold, c_cold, sex="여성")[:40]
+            for o in outfit_mod.add_top_layer(t, w_cold, pair, c_cold, sex="여성")]
+    assert cold and all(o.outdoor_clo() < w_cold.target_clo_min for o in cold)
+
+
 def test_top_layer_keeps_single_top_shapes(t):
     """T-46: 상의 두 겹을 켜도 한 장짜리 형태 목록은 그대로다 (가지 예산을 따로 쓴다)."""
     w, c = setup(t, 14, 18, sex="여성")
