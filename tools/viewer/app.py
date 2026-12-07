@@ -105,18 +105,36 @@ def post_issue(title: str, body: str, *, token: str) -> str:
         return json.loads(response.read())["html_url"]
 
 
-def issue_body(request, outfit, *, situation: int | None, note_mode: str,
-               memo: str) -> str:
-    """'검수 메모' 이슈 본문 — 템플릿(.github/ISSUE_TEMPLATE)의 칸 이름을 그대로 쓴다."""
-    where = (f"상황 {situation}" if situation else "직접 입력")
+def issue_title(request, rows, *, situation: int | None) -> str:
+    """이슈 제목 — 어느 상황인지 + 첫 메모 앞머리."""
+    where = f"상황 {situation}" if situation else "직접 입력"
+    ranks = " · ".join(f"{outfit['rank']}" for outfit, _ in rows)
+    first = next((memo for _, memo in rows if memo), "이상함")
+    return f"[검수] {where} {ranks}순위 — {first[:40]}"
+
+
+def issue_body(request, rows, *, situation: int | None, note_mode: str) -> str:
+    """'검수 메모' 이슈 본문 — 템플릿(.github/ISSUE_TEMPLATE)의 칸 이름을 그대로 쓴다.
+
+    `rows`는 `[(코디, 메모)]`다. 코디마다 이슈를 따로 만들면 "이하 동문" 같은 메모가
+    혼자 읽히지 않아서, **상황 하나를 이슈 하나로 묶는다** (2026-12-07 검수에서 정함).
+    """
+    where = f"상황 {situation}" if situation else "직접 입력"
+    ranks = ("세 벌 모두" if len(rows) == 3
+             else " · ".join(f"{outfit['rank']}순위" for outfit, _ in rows))
+    blank = "(뷰어에서 '이상함'만 찍음)"
     return "\n\n".join([
         "### 상황",
         f"{where} · 아침 {request.temp_min}℃ / 낮 {request.temp_max}℃ · "
         f"{request.sex} · {request.skin} · 퍼컬 {request.personal_color}"
         + (" · 비 · 눈" if request.wet else ""),
-        "### 순위", f"{outfit['rank']}순위",
-        "### 코디", f"{outfit['pair_id']} — {adapter.summary(outfit)}",
-        "### 무엇이 어색한지", memo or "(뷰어에서 '이상함'만 찍음)",
+        "### 순위", ranks,
+        "### 코디",
+        "\n".join(f"- **{outfit['rank']}순위** `{outfit['pair_id']}` — "
+                  f"{adapter.summary(outfit)}" for outfit, _ in rows),
+        "### 무엇이 어색한지",
+        "\n\n".join(f"**{outfit['rank']}순위** — {memo or blank}"
+                     for outfit, memo in rows),
         "### 고칠 곳", "모르겠다 — 같이 봐 주세요",
         "### 어디서 봤는지", f"뷰어 · {note_mode}",
     ])
@@ -310,7 +328,8 @@ def main() -> None:
 
         if token:
             # 토큰이 있으면 저장을 누르는 것만으로 GitHub 이슈가 올라간다
-            st.caption("저장을 누르면 '검수' 라벨 이슈로 바로 올라갑니다.")
+            st.caption("이 상황의 1 · 2 · 3순위를 이슈 **하나**로 올립니다 "
+                       "('검수' 라벨). 메모를 적었거나 '이상함'을 켠 코디만 들어갑니다.")
             with st.form(f"issue-{mode}{pc_tag}-{picked}", clear_on_submit=True):
                 rows = []
                 for outfit in result["outfits"]:
@@ -326,26 +345,24 @@ def main() -> None:
                     st.divider()
                 if st.form_submit_button("GitHub 이슈로 올리기", type="primary",
                                          use_container_width=True):
-                    keep = [(o, m) for o, f, m in rows if f or m.strip()]
+                    keep = [(o, m.strip()) for o, f, m in rows if f or m.strip()]
                     if not keep:
                         st.warning("'이상함'을 켜거나 메모를 적은 코디가 없다")
-                    for outfit, memo in keep:
-                        title = (f"[검수] {('상황 ' + str(situation_no)) if situation_no else '직접 입력'} "
-                                 f"{outfit['rank']}순위 — {memo.strip()[:40] or '이상함'}")
+                    else:
                         try:
                             link = post_issue(
-                                title,
-                                issue_body(request, outfit, situation=situation_no,
-                                           note_mode=note_mode, memo=memo.strip()),
+                                issue_title(request, keep, situation=situation_no),
+                                issue_body(request, keep, situation=situation_no,
+                                           note_mode=note_mode),
                                 token=token)
                         except Exception as error:            # noqa: BLE001
                             st.error(f"이슈를 못 올렸다: {error}")
                             st.link_button(
                                 "대신 이슈 작성 화면 열기",
-                                issue_url(request, outfit, situation=situation_no,
+                                issue_url(request, keep[0][0], situation=situation_no,
                                           note_mode=note_mode))
                         else:
-                            st.success(f"올렸다 → {link}")
+                            st.success(f"{len(keep)}개 코디를 이슈 하나로 올렸다 → {link}")
             return
 
         if on_cloud():
