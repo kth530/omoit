@@ -56,6 +56,8 @@ class Outfit:
     style_layered: bool = False
     # T-38: 소품 한 칸에 넣은 포인트 색 (없으면 None). 5단계가 넣고 7단계가 본다.
     point_color: str | None = None
+    # T-48: 상의 두 겹이면 그 줄의 등급 (기본 · 가능). 7단계가 1순위를 가를 때 본다.
+    top_layer_grade: str | None = None
 
     def by_slot(self, slot: str) -> list[Piece]:
         return [p for p in self.pieces if p.slot == slot]
@@ -471,7 +473,8 @@ def add_top_layer(tables: Tables, weather: Weather, outfit: Outfit, cands, *,
                 reasons=(f"상의 두 겹 {row['id']} '{row['grade']}': "
                          f"{row['inner']} 안에 + {row['outer']}{worn} 밖에",)),
             style_caution=outfit.style_caution
-            + (1 if row["style_fit"] == "주의" else 0)))
+            + (1 if row["style_fit"] == "주의" else 0),
+            top_layer_grade=row["grade"]))
 
     for row in tables.top_layer:
         if row["grade"] not in config.TOP_LAYER_GRADES:

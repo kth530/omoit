@@ -212,6 +212,10 @@ OUTER_FIT_ORDER = ("OK", "주의")
 TOP_LAYER_ENABLED = True
 TOP_LAYER_GRADES = ("기본", "가능")       # '빼기'는 쓰지 않는다 (02 '상하의 조합'과 같은 기준)
 
+# T-48: 1순위에는 '기본' 등급 두 겹만 올린다 ('가능'은 2 · 3순위에서). 1순위는 "이대로
+# 입고 나가도 실패 없는" 답이어야 하고(D-01), 레이어드는 T-33 · T-40도 같은 방식이다.
+TOP_LAYER_FIRST_GRADES = ("기본",)
+
 # T-42: 상의 두 겹 위에는 아우터를 한 겹까지만 (상의 2 + 아우터 1 = 세 겹).
 TOP_LAYER_MAX_OUTER_LAYERS = 1
 
