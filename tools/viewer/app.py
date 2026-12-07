@@ -287,12 +287,14 @@ def main() -> None:
                       each.personal_color, tuple(each.styles),
                       f"{point_mode}-{config.POINT_ENABLED}")
             entries.append((index, each, one["result"]))
-        subtitle = ("검수 시트 상황 30개 × 코디 3개"
+        subtitle = (f"상황 {picked} / {len(sits)}"
                     + (" · 퍼스널컬러 있음" if use_pc else " · 퍼스널컬러 끔(모두 '모름')")
                     + f" · 포인트 {point_where}"
-                    + ". 왼쪽에서 상황을 고르거나 페이지 안 ← → 로 넘기고, "
-                      "이상한 코디는 왼쪽에서 메모하세요.")
-        show_nav = show_stats = True
+                    + ". 상황은 **왼쪽 ← 이전 / 다음 →** 으로 넘기세요.")
+        # 그림 안의 ← → 는 iframe 안에서만 돌아서 왼쪽 메모 칸이 따라오지 않는다
+        # (상황 5를 보면서 상황 1에 메모가 달린다) — 넘기는 길을 왼쪽 하나로 둔다.
+        show_nav = False
+        show_stats = True
     else:
         entries = [(1, request, result)]
         subtitle = ("왼쪽 조건으로 엔진이 방금 고른 코디 3개. "
@@ -312,7 +314,8 @@ def main() -> None:
         components.html(html, height=1500, scrolling=True)
 
     with notes:
-        st.markdown("### 검수 메모")
+        st.markdown(f"### 검수 메모 — 상황 {picked}"
+                    if mode == "검수 시트 상황 30개" else "### 검수 메모")
         weather = result["weather"]
         st.caption(f"{request.temp_min}~{request.temp_max}℃ · {weather['band']} · "
                    f"아우터 {weather['outer_need']} · 목표 "
