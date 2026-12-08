@@ -265,6 +265,24 @@ def test_id_is_last_tiebreak(t):
     assert a.sort_key < b.sort_key
 
 
+def test_pick_unique_top(t):
+    """T-57: 세 벌의 겉 상의는 서로 다르게. 못 채우면 겹쳐도 된다 (T-26과 같은 방식)."""
+    pool = []
+    for pid, top, bottom in (("C001", "맨투맨", "데님 팬츠"),
+                             ("C003", "맨투맨", "슬랙스"),
+                             ("C004", "긴소매 티셔츠", "코튼 팬츠 · 치노")):
+        pool.append(scored(t, fake(t, pid, pieces=[("top", top), ("bottom", bottom)],
+                                   colors=("네이비", {"데님 팬츠": "연청",
+                                                      "슬랙스": "검정",
+                                                      "코튼 팬츠 · 치노": "베이지"}[bottom]))))
+    got = rank.pick(pool, count=2)
+    assert len({s.top_key for s in got}) == 2            # 상의가 서로 다르다
+
+    # 상의가 하나뿐이면 제약을 풀어서라도 채운다 (빈칸으로 내보내지 않는다)
+    only = [s for s in pool if s.top_key == "맨투맨"]
+    assert len(rank.pick(only, count=2)) == 2
+
+
 def test_pick_unique_pair(t):
     """T-04: 같은 상하의 조합 ID는 3개 중 한 번만."""
     shapes = {

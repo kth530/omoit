@@ -12,6 +12,7 @@ docs/DECISIONS.md의 T-01을 같이 고친다. 따뜻함은 먼저 거르는 조
 - T-17 색 묶음(아우터 · 상의 · 하의)이 서로 같으면 안 됨
 - T-19 신발은 가능하면 서로 다르게 (못 채우면 겹쳐도 됨)
 - T-26 아우터는 서로 다르게 (아우터가 없는 구간은 상의 기준)
+- T-57 겉 상의도 서로 다르게 (못 채우면 겹쳐도 된다)
 - T-52 아우터와 상의가 같은 색이면 뒤로 (세 칸이 다 같으면 더 뒤로)
 - T-55 02 '아우터 × 상의 · 하의'가 '빼기'인 짝은 모든 순위에서 빼고, '기본'은 앞세운다
 - T-33 '멋 레이어드'(따뜻함이 아니라 멋으로 입는 두 겹)는 1순위에 올리지 않음
@@ -78,6 +79,18 @@ class Scored:
     def top_layer_grade(self) -> str | None:
         """T-48: 상의 두 겹이면 그 줄의 등급 (아니면 None)."""
         return self.outfit.top_layer_grade
+
+    @property
+    def top_key(self) -> str | None:
+        """T-57: 세 벌이 겹치지 않게 보는 '겉 상의' 이름 (원피스는 원피스, 없으면 None).
+
+        상의가 두 겹이면 밖에 보이는 쪽이다 (색 묶음 T-43과 같은 기준).
+        """
+        tops = [p for p in self.outfit.pieces if p.slot in ("top", "dress")]
+        if not tops:
+            return None
+        outer_top = [p for p in tops if p.role == "top2"]
+        return (outer_top or tops)[-1].item.name
 
     @property
     def shoe(self) -> str | None:
@@ -199,7 +212,7 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 아무것도 안 걸려 있어(쓴 것이 없다) 이것만이 그 자리를 막을 수 있다. 1순위를 채운
 # 뒤에는 푸나 마나 결과가 같다 — 2 · 3순위에는 애초에 안 걸리는 제약이다.
 # 아우터를 그다음에 푸는 이유: 한파처럼 쓸 수 있는 아우터가 두세 개뿐인 날이 있다.
-RELAX_ORDER = ("style_layer", "point", "top_layer", "outer", "shoes",
+RELAX_ORDER = ("style_layer", "point", "top_layer", "outer", "top", "shoes",
                "color_signature", "outer_top", "pair")
 
 
@@ -218,6 +231,7 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
     used_shapes: set[tuple] = set()
     used_signatures: set[tuple] = set()
     used_shoes: set[str] = set()
+    used_tops: set[str] = set()
     used_outers: set[tuple] = set()
     relaxed: list[str] = []
 
@@ -249,6 +263,9 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if "outer" not in relaxed and config.PREFER_UNIQUE_OUTER:
             if s.outer_key in used_outers:
                 return False                                # T-26
+        if "top" not in relaxed and config.PREFER_UNIQUE_TOP:
+            if s.top_key is not None and s.top_key in used_tops:
+                return False                                # T-57
         return True
 
     def take(s: Scored) -> None:
@@ -258,6 +275,8 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         used_shapes.add(s.outfit.item_names)
         used_signatures.add(s.color_signature)
         used_outers.add(s.outer_key)
+        if s.top_key:
+            used_tops.add(s.top_key)                        # T-57
         if s.shoe:
             used_shoes.add(s.shoe)
 
@@ -294,8 +313,23 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if best is not None:
             take(best)
             continue
-        # 이 자리를 채울 후보가 없다 → 제약을 하나 더 푼다
-        nxt = next((name for name in RELAX_ORDER if name not in relaxed), None)
+        # 이 자리를 채울 후보가 없다 → **막고 있는 제약**을 하나 푼다.
+        # 순서대로 눈감아 보고 **그것만 풀어도 자리가 채워지는** 첫 번째를 고른다.
+        # 고정 순서로 풀면 안 막고 있던 규칙까지 같이 버린다 — 한파처럼 쓸 아우터가
+        # 하나뿐인 날 상의 다양성(T-57)이 먼저 날아갔다.
+        nxt = None
+        for name in RELAX_ORDER:
+            if name in relaxed:
+                continue
+            relaxed.append(name)
+            try:
+                if any(admissible(s, slot=slot) for s in ordered):
+                    nxt = name
+                    break
+            finally:
+                relaxed.remove(name)
+        if nxt is None:      # 하나만 풀어서는 안 된다 → 순서대로 하나 더 푼다
+            nxt = next((name for name in RELAX_ORDER if name not in relaxed), None)
         if nxt is None:
             break
         relaxed.append(nxt)
