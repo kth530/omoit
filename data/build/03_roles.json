@@ -14,18 +14,27 @@
     {
       "color": "아이보리",
       "snap_main": 6,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 0,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
       "role": "메인",
       "source": null
+    },
+    {
+      "color": "오트밀",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "멜란지 베이지 톤 (후드·맨투맨·니트 필수)"
     },
     {
       "color": "라이트그레이",
       "snap_main": 10,
       "snap_inner": 1,
       "snap_shoes": 3,
-      "snap_hat": 0,
+      "snap_hat": null,
       "role": "메인",
       "source": null
     },
@@ -39,10 +48,19 @@
       "source": null
     },
     {
+      "color": "다크그레이",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "그레이–차콜 중간 톤 (슬랙스·코트)"
+    },
+    {
       "color": "차콜",
       "snap_main": 5,
       "snap_inner": 1,
-      "snap_shoes": 0,
+      "snap_shoes": null,
       "snap_hat": 3,
       "role": "메인",
       "source": null
@@ -57,13 +75,13 @@
       "source": null
     },
     {
-      "color": "네이비",
-      "snap_main": 10,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 2,
+      "color": "크림",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
       "role": "메인",
-      "source": null
+      "source": "아이보리–베이지 중간 (팬츠·가디건)"
     },
     {
       "color": "베이지",
@@ -75,58 +93,247 @@
       "source": null
     },
     {
-      "color": "카키",
-      "snap_main": 11,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 0,
-      "role": "메인 (상의 쪽)",
-      "source": "방향 조건: 연청·브라운·네이비 하의와 쓸 때 카키가 상의 (태현)."
+      "color": "카멜",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인 + 신발",
+      "source": "가을/겨울 코트·니트 핵심색"
+    },
+    {
+      "color": "모카",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인 + 신발",
+      "source": "붉은기 빠진 코코아 브라운 (여름/가을 뮤트)"
     },
     {
       "color": "브라운",
       "snap_main": 9,
-      "snap_inner": 0,
+      "snap_inner": null,
       "snap_shoes": 15,
       "snap_hat": 2,
       "role": "메인 + 신발",
       "source": "스냅 신발 15회(검정 다음). 합의: 라이트그레이와는 다크 브라운 포인트, 네이비·진청과는 짙은 톤일 때."
     },
     {
-      "color": "연청",
-      "snap_main": 4,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 0,
+      "color": "다크브라운",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인 + 신발",
+      "source": "짙은 초코 (코트·슬랙스·가죽 신발)"
+    },
+    {
+      "color": "올리브",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "카키보다 그린기 있는 데일리 톤 (카고·야상)"
+    },
+    {
+      "color": "카키",
+      "snap_main": 11,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인 (상의 쪽)",
+      "source": "방향 조건: 연청·브라운·네이비 하의와 쓸 때 카키가 상의 (태현)."
+    },
+    {
+      "color": "다크그린",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "포레스트/헌터 그린 (겨울 니트·모자·아우터)"
+    },
+    {
+      "color": "네이비",
+      "snap_main": 10,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": 2,
       "role": "메인",
       "source": null
+    },
+    {
+      "color": "더스티블루",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "톤다운 스틸블루 (셔츠·니트·바람막이)"
+    },
+    {
+      "color": "연청",
+      "snap_main": 4,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": null
+    },
+    {
+      "color": "중청",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "가장 흔한 데일리 미디엄 데님"
     },
     {
       "color": "진청",
       "snap_main": 4,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 0,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
       "role": "메인",
       "source": null
     },
     {
-      "color": "버건디",
-      "snap_main": 3,
-      "snap_inner": 0,
-      "snap_shoes": 0,
-      "snap_hat": 0,
-      "role": "메인 (상의 쪽)",
-      "source": "방향 조건 8건이 모두 '버건디 상의일 때' (검정·차콜·네이비·연청·진청·흰색·라이트그레이·브라운). 합의: 라이트그레이와는 톤다운해서 포인트로."
+      "color": "흑청",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "메인",
+      "source": "차콜빛 블랙진 (남녀공용 하의 필수)"
     },
     {
       "color": "하늘",
       "snap_main": 1,
       "snap_inner": 3,
-      "snap_shoes": 0,
-      "snap_hat": 0,
+      "snap_shoes": null,
+      "snap_hat": null,
       "role": "레이어드·포인트 위주",
       "source": "합의: 네이비–하늘 '하늘은 레이어드 포인트로만, 메인 색 X' · 버건디–하늘 '하늘을 이너로'. 장원 메모 4건(흰색·라이트그레이·네이비·버건디와 레이어드로만)."
+    },
+    {
+      "color": "버터옐로우",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "봄웜 파스텔 옐로우 (셔츠·니트·가디건)"
+    },
+    {
+      "color": "골드옐로우",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "선명한 골드 옐로우 포인트 (스니커즈·비니·목도리)"
+    },
+    {
+      "color": "라임그린",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "봄웜·경쾌한 라임 포인트 (소품·니트·스니커즈)"
+    },
+    {
+      "color": "라이트핑크",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "페일 핑크 (셔츠·니트)"
+    },
+    {
+      "color": "로즈핑크",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "차분한 로즈·더스티 핑크 (니트·가디건·소품)"
+    },
+    {
+      "color": "라벤더",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "여름쿨 니트·가디건·소품"
+    },
+    {
+      "color": "머스타드",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "가을웜 톤다운 머스타드 (니트·비니·목도리)"
+    },
+    {
+      "color": "테라코타",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "밝은 주황빛 테라코타 포인트 (가을 니트·맨투맨·소품)"
+    },
+    {
+      "color": "브릭",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "차분한 벽돌색 (가을 니트·맨투맨)"
+    },
+    {
+      "color": "레드",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "클래식 레드 (목도리·비니·가디건 포인트)"
+    },
+    {
+      "color": "세룰리안블루",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "하늘–코발트 사이 선명한 블루 (니트·소품·이너)"
+    },
+    {
+      "color": "코발트블루",
+      "snap_main": null,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "겨울쿨 선명한 코발트 포인트 · 요청 HEX 반영 (니트·소품)"
+    },
+    {
+      "color": "버건디",
+      "snap_main": 3,
+      "snap_inner": null,
+      "snap_shoes": null,
+      "snap_hat": null,
+      "role": "레이어드·포인트 위주",
+      "source": "방향 조건 8건이 모두 '버건디 상의일 때' (검정·차콜·네이비·연청·진청·흰색·라이트그레이·브라운). 합의: 라이트그레이와는 톤다운해서 포인트로."
     }
   ],
   "layering": [

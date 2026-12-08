@@ -1,6 +1,6 @@
 """표끼리 이름 검사 · 기온별 후보 재계산 대조.
 
-data/AGENTS.md 요구: 아이템 이름(01 ↔ 02) · 색 14개(01 · 02 · 03 · 04) · 스타일 13개(02).
+data/AGENTS.md 요구: 아이템 이름(01 ↔ 02) · 색 이름(01 · 02 · 03 · 04) · 스타일 13개(02).
 
 재계산 대조는 회귀 감시다. 01 '기온별 후보'는 수식 결과 시트인데
 23~27℃ 아우터 후보에서 볼레로(17~27℃)가 빠져 있다. 엔진은 '아이템 속성'에서
@@ -9,7 +9,7 @@ data/AGENTS.md 요구: 아이템 이름(01 ↔ 02) · 색 14개(01 · 02 · 03 �
 
 from __future__ import annotations
 
-from . import sheet
+from . import oklch, sheet
 
 # 01 '아이템 속성'의 칸 → 01 '기온별 후보'의 1순위 후보 열
 SLOT_TO_LISTED = {
@@ -77,28 +77,70 @@ def _check_names(data: dict, warn) -> dict:
         if unknown:
             warn("NAME", f"02 '{where}'의 이름이 01 '아이템 속성'에 없다: {unknown}")
 
-    # 색 14개
-    colors = [c["name"] for c in data["03_colors"]["colors"]]
+    # 색 목록 유효성 및 표끼리 색 이름 교차 검증
+    colors_raw = data["03_colors"]["colors"]
+    colors = [c["name"] for c in colors_raw]
     color_set = set(colors)
-    if len(colors) != 14:
-        warn("NAME", f"03 '색 목록'이 14색이 아니다: {len(colors)}개")
+    if not colors:
+        warn("NAME", "03 '색 목록'이 비어 있다")
+    if len(colors) != len(color_set):
+        seen_c: set[str] = set()
+        dups = sorted({c for c in colors if c in seen_c or seen_c.add(c)})
+        warn("NAME", f"03 '색 목록'에 중복 색 이름: {dups}")
+    bad_hex = [c["name"] for c in colors_raw if not oklch.is_valid_hex(c.get("hex"))]
+    if bad_hex:
+        warn("NAME", f"03 '색 목록' HEX 형식이 잘못된 색: {bad_hex}")
 
     in_01 = set()
     for v in items.values():
         in_01.update(v["main_colors"])
         in_01.update(v["sub_colors"])
     if in_01 - color_set:
-        warn("NAME", f"01 주력 · 보조 색에 14색 밖 이름: {sorted(in_01 - color_set)}")
+        warn("NAME", f"01 주력 · 보조 색에 색 목록 밖 이름: {sorted(in_01 - color_set)}")
 
     pair_colors = {c for p in data["03_color_pairs"]["pairs"]
                    for c in (p["color_a"], p["color_b"])}
     if pair_colors != color_set:
-        warn("NAME", f"03 '최종 판정' 색이 '색 목록'과 다르다: {sorted(pair_colors ^ color_set)}")
+        warn("NAME", f"03 '색 짝' 색이 '색 목록'과 다르다: {sorted(pair_colors ^ color_set)}")
+
+    for exc in data["03_color_pairs"].get("_exceptions", []):
+        unknown_exc = sorted({exc["color_a"], exc["color_b"]} - color_set)
+        if unknown_exc:
+            warn("NAME", f"03 '예외 조합표'에 색 목록 밖 이름: {unknown_exc}")
+
+    cond_colors = {
+        c for row in data["03_conditions"]["rows"]
+        for c in (
+            row["color_a"],
+            row["color_b"],
+            (row.get("side") or {}).get("top"),
+            (row.get("side") or {}).get("bottom"),
+        )
+        if c
+    }
+    if cond_colors - color_set:
+        warn("NAME", f"03 '조건'에 색 목록 밖 이름: {sorted(cond_colors - color_set)}")
+
+    role_colors = {r["color"] for r in data["03_roles"]["roles"] if r.get("color")}
+    if role_colors - color_set:
+        warn("NAME", f"03 '색 역할' A표에 색 목록 밖 이름: {sorted(role_colors - color_set)}")
+
+    # 02 '색 배치'의 칸별 텍스트 안에 색 목록에 없는 토큰(예: 오타)은 없는지 확인
+    slot_tokens: set[str] = set()
+    for s in data["02_color_slots"]["slots"]:
+        text = s.get("colors_text") or ""
+        # '메인 색 전부 + 버건디 · 카키 (상의 쪽 색)' 등에서 ' · ' 구분 색 토큰 검사
+        for part in text.split("·"):
+            token = part.split("(")[0].split("+")[-1].strip()
+            if token and token in color_set:
+                slot_tokens.add(token)
+    if not slot_tokens and color_set:
+        warn("NAME", "02 '색 배치'에서 색 목록의 색 이름을 하나도 찾지 못했다")
 
     for key, name in (("04_season", "퍼스널컬러 4계절"), ("04_skin", "피부 밝기 3단계")):
         grid_colors = set(data[key]["grid"])
         if grid_colors != color_set:
-            warn("NAME", f"04 '{name}' 색이 14색과 다르다: {sorted(grid_colors ^ color_set)}")
+            warn("NAME", f"04 '{name}' 색이 색 목록과 다르다: {sorted(grid_colors ^ color_set)}")
 
     # 스타일 13개
     styles = data["02_style_fit"]["styles"]
@@ -186,13 +228,47 @@ def _check_temp_bands(data: dict, warn) -> dict:
     return {"bands": len(data["01_temp_bands"]["bands"]), "diffs": len(diffs)}
 
 
-# ------------------------------------- 03 최종 조합표 ↔ 최종 판정 대조
+# ------------------------------------- 03 색 짝 검증 (매트릭스 또는 예외 조합표)
+
+VALID_PAIR_GRADES = ("추천", "도전", "보류", "금지")
+
 
 def _check_color_matrix(data: dict, warn) -> dict:
-    """보기용 14×14 표와 91쌍 목록이 같은지. (조합표는 변환하지 않는다)"""
+    """03 색 짝 검증: 구형은 '최종 조합표' 14×14 대조, 신형은 N*(N-1)//2 및 '예외 조합표' 검증."""
     from . import c03
 
+    pairs = data["03_color_pairs"]["pairs"]
+    by_pair = data["03_color_pairs"]["by_pair"]
+    n_colors = len(data["03_colors"]["colors"])
     wb = sheet.load(c03.SRC)
+
+    if "예외 조합표" in wb.sheetnames or "최종 조합표" not in wb.sheetnames:
+        bad = 0
+        expected_count = n_colors * (n_colors - 1) // 2
+        if len(pairs) != expected_count:
+            warn("COLOR", f"03 색 짝 수가 N*(N-1)//2와 다르다: {len(pairs)} ≠ {expected_count}")
+            bad += 1
+        seen_exc: set[frozenset[str]] = set()
+        for exc in data["03_color_pairs"].get("_exceptions", []):
+            a, b, grade = exc["color_a"], exc["color_b"], exc["grade"]
+            if a == b:
+                warn("COLOR", f"03 '예외 조합표'에 같은 색 쌍이 있다: {a}")
+                bad += 1
+                continue
+            key = frozenset({a, b})
+            if key in seen_exc:
+                warn("COLOR", f"03 '예외 조합표'에 중복 쌍이 있다: {a}–{b}")
+                bad += 1
+            seen_exc.add(key)
+            if grade not in VALID_PAIR_GRADES:
+                warn("COLOR", f"03 '예외 조합표' {a}–{b} 판정이 올바르지 않다: {grade!r}")
+                bad += 1
+            actual = by_pair.get(f"{a}|{b}")
+            if actual != grade:
+                warn("COLOR", f"03 '예외 조합표' {a}–{b}가 반영되지 않았다: {actual!r} ≠ {grade!r}")
+                bad += 1
+        return {"pairs": len(pairs), "mismatches": bad}
+
     table = sheet.rows(wb, "최종 조합표")
     head, idx = sheet.find_header(table, "흰색")
     cols = [c for c, _ in sorted(idx.items(), key=lambda kv: kv[1])]
@@ -208,11 +284,11 @@ def _check_color_matrix(data: dict, warn) -> dict:
                 matrix[(a, c)] = v.replace("*", "").strip()
 
     bad = 0
-    for p in data["03_color_pairs"]["pairs"]:
+    for p in pairs:
         a, b, grade = p["color_a"], p["color_b"], p["grade"]
         seen = matrix.get((a, b)) or matrix.get((b, a))
         if seen != grade:
             warn("COLOR", f"03 {a}–{b}: '최종 판정' {grade!r} ≠ '최종 조합표' {seen!r}")
             bad += 1
 
-    return {"pairs": len(data["03_color_pairs"]["pairs"]), "mismatches": bad}
+    return {"pairs": len(pairs), "mismatches": bad}

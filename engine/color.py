@@ -272,10 +272,11 @@ def check_outfit_colors(tables: Tables, outfit: Outfit,
     if sum(1 for _, c, _ in main if _is_point(tables, c)) > 1:
         return None
 
-    # R6: 신발 전부 + 이너 흰색을 빼고 3색 이하 (T-15).
+    # R6: 신발 전부 + 밝은 이너(흰색 · 아이보리 · 오트밀)를 빼고 3색 이하 (T-15 → T-55).
     # 포인트 색도 뺀다 (T-41) — 안 빼면 이미 3색인 코디에 포인트를 넣을 수 없다.
     counted = {c for slot, c, _ in worn
-               if slot not in COLOR_COUNT_EXEMPT and not (slot == "inner" and c == "흰색")}
+               if slot not in COLOR_COUNT_EXEMPT
+               and not (slot == "inner" and c in config.INNER_EXEMPT_COLORS)}
     if config.POINT_EXEMPT_FROM_COLOR_COUNT and point_color is not None:
         counted -= {point_color}
     if len(counted) > 3:
@@ -362,9 +363,10 @@ def _can_add(tables: Tables, slot: str, chosen_color: str, item_name: str,
         if any(_is_point(tables, c) for _, c, _ in main):
             return False
 
-    # R6: 신발 전부 + 이너 흰색을 뺀 색 수가 3색 이하 (T-15)
-    counted = {c for s, c, _ in main if not (s == "inner" and c == "흰색")}
-    if not (slot == "inner" and chosen_color == "흰색"):
+    # R6: 신발 전부 + 밝은 이너(흰색 · 아이보리 · 오트밀)를 뺀 색 수가 3색 이하 (T-15 → T-55)
+    counted = {c for s, c, _ in main
+               if not (s == "inner" and c in config.INNER_EXEMPT_COLORS)}
+    if not (slot == "inner" and chosen_color in config.INNER_EXEMPT_COLORS):
         counted.add(chosen_color)
     if len(counted) > 3:
         return False
@@ -524,6 +526,7 @@ def apply(tables: Tables, outfit: Outfit, *, skin: str, personal_color: str,
     results: list[Outfit] = []
     seen_signatures: set[tuple] = set()
     nodes = [0]
+    visits = [0]
 
     avoid_same = [False]      # True면 같은 색이 겹친 변형을 버린다 (T-53 — 1차 시도)
 
@@ -531,10 +534,13 @@ def apply(tables: Tables, outfit: Outfit, *, skin: str, personal_color: str,
         """칸을 하나씩 채워 가며 R1~R9를 다 지키는 색 조합을 모은다 (깊이 우선).
 
         색 묶음(T-17)이 이미 나온 것과 같으면 버린다 — 그러지 않으면 변형 N개가
-        신발 · 모자 색만 다르게 나온다. 가지 수는 MAX_COLOR_NODES_PER_SHAPE로 막는다.
+        신발 · 모자 색만 다르게 나온다. 잎·내부 방문 수는 config 상한으로 막는다.
         """
-        if len(results) >= limit or nodes[0] >= config.MAX_COLOR_NODES_PER_SHAPE:
+        if (len(results) >= limit
+                or nodes[0] >= config.MAX_COLOR_NODES_PER_SHAPE
+                or visits[0] >= config.MAX_COLOR_VISITS_PER_SHAPE):
             return
+        visits[0] += 1
         if step == len(order):
             nodes[0] += 1
             colors = tuple(chosen)
@@ -569,7 +575,9 @@ def apply(tables: Tables, outfit: Outfit, *, skin: str, personal_color: str,
             walk(step + 1)
             placed.pop()
             chosen[index] = None
-            if len(results) >= limit or nodes[0] >= config.MAX_COLOR_NODES_PER_SHAPE:
+            if (len(results) >= limit
+                    or nodes[0] >= config.MAX_COLOR_NODES_PER_SHAPE
+                    or visits[0] >= config.MAX_COLOR_VISITS_PER_SHAPE):
                 return
 
     # T-53: 같은 색이 겹치지 않는 색 조합을 **먼저** 찾는다. 하나도 없으면

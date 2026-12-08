@@ -11,29 +11,29 @@
     {
       "file": "data/source/01_weather_items.xlsx",
       "table": "옷 · 날씨표",
-      "sha256": "df91e4eeb1af05f67b4c0fa56945323e02a882c3bd5281996990c9b1d7e5e469"
+      "sha256": "b4ecc5780da4507c843ca5f2cd8d4a45eb622f02f2b3ca21d7113697d67894a6"
     },
     {
       "file": "data/source/02_outfit_combos.xlsx",
       "table": "옷 조합표",
-      "sha256": "05e9080a5180b8654f5cb4613891d9fb42f26f6072acbccac9d69605b81fc927"
+      "sha256": "41ebf26b0b62d5a3b727976638cb264564676145cfd899f6b405ed812d36ad75"
     },
     {
       "file": "data/source/03_color_pairs.xlsx",
       "table": "색조합표",
-      "sha256": "9a7361a83bb8173c62efbbe94998b8f991dcd8dd2365981578109eb25070f295"
+      "sha256": "64454443758d78116b0a567aaa672d4e0cb3df8b79a361f0a0a475d6b094e6b7"
     },
     {
       "file": "data/source/04_personal_color.xlsx",
       "table": "퍼스널컬러표",
-      "sha256": "e791c41954a3e386b9b48d0db1ed21be82d8638bb7fb5b6a230ed51a0052ee61"
+      "sha256": "3da03cb0863468a73ca964086130e457ab76e28f997a5eee91723a637b38b418"
     }
   ],
   "checks": {
     "names": {
       "items_01": 76,
       "items_02": 75,
-      "colors": 14,
+      "colors": 37,
       "styles": 13
     },
     "temp_bands": {
@@ -41,7 +41,7 @@
       "diffs": 0
     },
     "color_matrix": {
-      "pairs": 91,
+      "pairs": 666,
       "mismatches": 0
     }
   },
@@ -56,11 +56,11 @@
     },
     {
       "code": "C2",
-      "message": "03 '색 역할 · 레이어드' B표 메인 색 5줄이 14색 이름이 아니다: 라이트그레이 ↔ 하늘 · 브라운 ↔ 버건디 · 차콜 + 연청 · 흰색 ↔ 버건디 · 흰색 ↔ 하늘"
+      "message": "03 '색 역할 · 레이어드' B표 메인 색 5줄이 색 목록에 없는 이름이다: 라이트그레이 ↔ 하늘 · 브라운 ↔ 버건디 · 차콜 + 연청 · 흰색 ↔ 버건디 · 흰색 ↔ 하늘"
     },
     {
       "code": "C3",
-      "message": "03 '색 역할 · 레이어드' B표 겹치는 색 2줄이 14색 이름이 아니다: 버건디 (톤다운) · 브라운 (다크)"
+      "message": "03 '색 역할 · 레이어드' B표 겹치는 색 2줄이 색 목록에 없는 이름이다: 버건디 (톤다운) · 브라운 (다크)"
     },
     {
       "code": "C1",
