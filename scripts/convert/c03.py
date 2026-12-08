@@ -1,6 +1,6 @@
 """03_color_pairs.xlsx → 색 목록 · 색 짝 · 조건 · 색 역할 · 레이어드
 
-구 버전(14색 '최종 판정' 전쌍)과 신 버전(37색 '예외 조합표' + OKLCH 공식, T-42)을
+구 버전(14색 '최종 판정' 전쌍)과 신 버전(37색 '예외 조합표' + OKLCH 공식, T-55)을
 모두 지원한다. 어느 쪽이든 동일한 스키마의 03_color_pairs.json을 출력한다.
 """
 
@@ -17,7 +17,7 @@ _ONE_SIDE_CLEAR = ("상의일 때만", "상의 쪽", "상의 +")
 
 
 def convert(warn=None) -> dict[str, dict]:
-    """03 엑셀 → 색 목록 · 색 짝 · 조건 · 색 역할. 시트를 그대로 옮긴다 (D-17 · T-42).
+    """03 엑셀 → 색 목록 · 색 짝 · 조건 · 색 역할. 시트를 그대로 옮긴다 (D-17 · T-55).
 
     v0에서 안 쓰는 조건(진하기 · 레이어드 · 아이템)도 버리지 않고 담고 `warn`으로
     몇 줄인지 알린다 — 나중에 살릴지 정해야 해서다 (T-12 · OQ-11 ~ OQ-13).
@@ -79,7 +79,7 @@ def _colors(wb) -> dict:
 # ---------------------------------------------------------------- 색 짝 전개
 
 def _read_exceptions(wb) -> list[dict]:
-    """신규 '예외 조합표' 시트를 읽는다 (T-42)."""
+    """신규 '예외 조합표' 시트를 읽는다 (T-55)."""
     table = sheet.rows(wb, "예외 조합표")
     head, idx = sheet.find_header(table, "색 1")
     out = []
@@ -103,7 +103,7 @@ def _read_exceptions(wb) -> list[dict]:
 
 
 def _color_pairs_from_formula(wb, colors_data: dict) -> dict:
-    """'색 목록'의 OKLCH 정규화 공식으로 전쌍을 생성하고 '예외 조합표'로 덮어쓴다 (T-42)."""
+    """'색 목록'의 OKLCH 정규화 공식으로 전쌍을 생성하고 '예외 조합표'로 덮어쓴다 (T-55)."""
     exceptions = _read_exceptions(wb)
     exc_map = {frozenset({e["color_a"], e["color_b"]}): e for e in exceptions}
 

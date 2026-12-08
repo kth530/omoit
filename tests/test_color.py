@@ -24,6 +24,25 @@ def build_one(t, temp_min, temp_max, sex="공용", pick=None):
     return built[0]
 
 
+def test_recolor_before_dropping_the_outfit(t):
+    """T-53: 같은 색이 겹치면 **색을 먼저 바꿔 본다** — 코디 자체가 밀려나지 않게.
+
+    색만 바꾼 변형이 하나라도 있으면 그것만 쓰고, 하나도 없을 때만 같은 색인 채로 둔다.
+    끄고 켜서 이 규칙이 실제로 거르는지 본다 (상황 4 · 11 검수에서 나온 요구).
+    """
+    one = build_one(t, 6, 10, pick=lambda o: o.has_outer)
+    got = color.apply(t, one, skin="중간 피부", personal_color="모름")
+    assert got, "색을 하나도 못 입히면 이 테스트가 뜻이 없다"
+    assert all(color.same_color_hits(o, o.colors) == 0 for o in got)
+
+    config.SAME_COLOR_PREFER_RECOLOR = False
+    try:
+        loose = color.apply(t, one, skin="중간 피부", personal_color="모름")
+    finally:
+        config.SAME_COLOR_PREFER_RECOLOR = True
+    assert len(loose) >= len(got)
+
+
 # ------------------------------------------------- 칸별 허용 색 (R9 · T-13)
 
 def test_palettes_follow_sheet(t, palettes):
@@ -37,7 +56,7 @@ def test_palettes_follow_sheet(t, palettes):
     assert {"라이트그레이", "하늘"} <= set(palettes["inner"])
     # 하의는 어두운 쪽 우선 (03 '색 목록' 밝기)
     assert palettes["bottom"][0] in ("검정", "차콜", "네이비")
-    # 신발 · 레그웨어는 D-08 · T-07 → T-42
+    # 신발 · 레그웨어는 D-08 · T-07 → T-55
     assert palettes["shoes"] == tuple(config.SHOE_BASE_COLORS)
     assert palettes["legwear"] == tuple(config.SHOE_BASE_COLORS)
 
@@ -351,7 +370,7 @@ def test_candidate_order_is_main_color_order(t, palettes):
 
 
 def test_denim_blue_grade_bump(t):
-    """T-24 → T-42: 데님 팬츠의 연청 · 중청 · 진청은 색 짝 판정을 한 단계 올려서 본다."""
+    """T-24 → T-55: 데님 팬츠의 연청 · 중청 · 진청은 색 짝 판정을 한 단계 올려서 본다."""
     assert color.is_denim_blue("데님 팬츠", "연청") is True
     assert color.is_denim_blue("기모 데님 팬츠", "진청") is True
     assert color.is_denim_blue("데님 팬츠", "중청") is True
@@ -485,10 +504,10 @@ def test_different_color_pairs_still_add_up(t):
     assert challenges == len(pairs)
 
 
-# ------------------------------------------- T-42 37색 확장 상수 · 이너 예외 · 가드
+# ------------------------------------------- T-55 37색 확장 상수 · 이너 예외 · 가드
 
-def test_t42_expanded_constants(t):
-    """T-42: 신발 기본 색 12개 · 데님 청색(중청 포함, 흑청 제외) · 밝은 이너 3색."""
+def test_t55_expanded_constants(t):
+    """T-55: 신발 기본 색 12개 · 데님 청색(중청 포함, 흑청 제외) · 밝은 이너 3색."""
     from dataclasses import replace
 
     for name in ("크림", "다크브라운", "모카", "차콜"):
@@ -507,8 +526,8 @@ def test_t42_expanded_constants(t):
     assert color.effective_grade(extended, "흑청", "데님 팬츠", "흰색", "셔츠") == "도전"
 
 
-def test_t42_inner_exempt_colors_allow_fourth_color(t):
-    """T-42: 흰색뿐 아니라 아이보리 · 오트밀 이너도 R6(3색 이하) 색 수에서 제외한다."""
+def test_t55_inner_exempt_colors_allow_fourth_color(t):
+    """T-55: 흰색뿐 아니라 아이보리 · 오트밀 이너도 R6(3색 이하) 색 수에서 제외한다."""
     from dataclasses import replace
 
     o = outfit_mod.Outfit(

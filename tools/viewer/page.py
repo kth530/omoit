@@ -41,7 +41,7 @@ def build(data: dict, *, start_no: int, show_nav: bool, show_stats: bool,
     payload = dict(data)
     hex_map = payload.pop("hex", None)
 
-    # 0. tables.colors 기반 원단 톤 HEX 동적 주입 + 소품/통계 미등록 색 폴백 (T-42)
+    # 0. tables.colors 기반 원단 톤 HEX 동적 주입 + 소품/통계 미등록 색 폴백 (T-55)
     if hex_map:
         html = _cut(
             html,

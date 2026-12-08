@@ -98,7 +98,9 @@ def test_item_styles_75(build):
 def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
     assert len(pairs) == 139
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 25, "가능": 102, "빼기": 12}
+    # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 27, "가능": 100, "빼기": 12}
+    assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
     assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 135, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
     assert pairs["C009"]["bottom"] == "데님 팬츠"
@@ -131,12 +133,18 @@ def test_exclusions_only_judged(build):
 
 
 def test_outer_fit(build):
+    """'아우터 붙이기' → 아우터 20 + 이너 1.
+
+    02 v1.3에서 **덧입기(니트 베스트 · 뷔스티에) 2줄이 빠졌다** — '상의 두 겹' 표의
+    겉 상의로 옮겨졌다 (S39~S47). 이너(경량 패딩 베스트)는 여기 남아 있다.
+    """
     entries = build["02_outer_fit"]["entries"]
-    assert len(entries) == 23  # 아우터 20 + 덧입기 2 + 이너 1
+    assert len(entries) == 21  # 아우터 20 + 이너 1
     # '아우터 (속 가능)' 5개 = 01 '아이템 속성'에서 겹쳐 입기가 '안에'인 아우터 5개
     assert Counter(e["slot_kind"] for e in entries.values()) == {
-        "아우터": 15, "아우터 (속 가능)": 5, "덧입기 (위에)": 2, "이너 (안에)": 1,
+        "아우터": 15, "아우터 (속 가능)": 5, "이너 (안에)": 1,
     }
+    assert not any(e["slot_kind"].startswith("덧입기") for e in entries.values())
     inner_outers = {v["name"] for v in build["01_items"]["items"].values()
                     if v["slot"] == "아우터" and v["layer"] == "안에"}
     assert inner_outers == {name for name, e in entries.items()
@@ -280,6 +288,20 @@ def test_checks_in_meta(build):
     assert set(codes) == {"C1", "C2", "C3", "C4", "C5"}
 
 
+def test_acc_temp_warning(build):
+    """엔진이 못 읽는 붙이는 기온 문구는 변환이 B4로 경고한다 (지금 표에는 없다)."""
+    from convert.c02 import _check_acc_temp
+
+    assert all(w["code"] != "B4" for w in build["_meta"]["warnings"])
+
+    got = []
+    _check_acc_temp({"볼캡": {"temp_rule": "20℃ 이상"},
+                     "비니": {"temp_rule": "봄 · 가을에만"}},
+                    lambda code, message: got.append((code, message)))
+    assert len(got) == 1 and got[0][0] == "B4"
+    assert "비니" in got[0][1] and "볼캡" not in got[0][1]   # '이상'은 이제 읽는다
+
+
 def test_data_versions_match_decisions(build):
     versions = build["_meta"]["data_versions"]
     assert set(versions) == {
@@ -303,10 +325,10 @@ def test_source_excel_untouched():
     assert out.stdout.strip() == "", f"엑셀이 바뀌었다:\n{out.stdout}"
 
 
-# ------------------------------------------- T-42 OKLCH 공식 · 예외 조합표 변환
+# ------------------------------------------- T-55 OKLCH 공식 · 예외 조합표 변환
 
 def test_oklch_normalization_and_predict_grade():
-    """T-42: 원단 톤 HEX에서도 L_norm 정규화로 흰색+그레이 추천, 흰색+라이트그레이 보류."""
+    """T-55: 원단 톤 HEX에서도 L_norm 정규화로 흰색+그레이 추천, 흰색+라이트그레이 보류."""
     from convert import oklch
 
     raw = [
@@ -326,13 +348,13 @@ def test_oklch_normalization_and_predict_grade():
     assert oklch.predict_grade(by_name["검정"], by_name["차콜"])[0] == "추천"
     assert oklch.predict_grade(by_name["흰색"], by_name["그레이"])[0] == "추천"
     assert oklch.predict_grade(by_name["흰색"], by_name["라이트그레이"])[0] == "보류"
-    # T-42: 기본 유채색끼리 dL_norm >= 0.40이면 공식상 추천 승격
+    # T-55: 기본 유채색끼리 dL_norm >= 0.40이면 공식상 추천 승격
     assert oklch.predict_grade(by_name["네이비"], by_name["베이지"])[0] == "추천"
     assert oklch.predict_grade(by_name["연청"], by_name["진청"])[0] == "추천"
 
 
 def test_c03_new_format_with_exceptions(tmp_path, monkeypatch):
-    """T-42: '예외 조합표' 기반 03 엑셀을 읽으면 공식 + 예외로 N*(N-1)//2 쌍을 생성한다."""
+    """T-55: '예외 조합표' 기반 03 엑셀을 읽으면 공식 + 예외로 N*(N-1)//2 쌍을 생성한다."""
     from openpyxl import Workbook
     from convert import c03, checks
 

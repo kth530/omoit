@@ -16,17 +16,25 @@
 from __future__ import annotations
 
 import sys
+from datetime import datetime
 from pathlib import Path
+
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.writer.excel import ExcelWriter
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+# 엑셀에 적히는 '만든 시각'. 현재 시각을 쓰면 같은 내용도 매번 바이트가 달라진다.
+STAMP = datetime(2026, 1, 1)
+
 from engine import config, load                      # noqa: E402
 from engine.recommend import Request, recommend      # noqa: E402
+import review_notes                                  # noqa: E402
 
 OUT = ROOT / "review" / "engine_v0_review.xlsx"
 OUT_NO_PC = ROOT / "review" / "engine_v0_review_no_pc.xlsx"
@@ -95,6 +103,42 @@ def situations(*, no_pc: bool = False) -> list[tuple]:
     return [s[:4] + ("모름",) + s[5:] for s in SITUATIONS]
 
 
+class _FixedTimeZip(ZipFile):
+    """항목 시각을 STAMP로 고정한 zip (xlsx는 zip이다)."""
+
+    def _fix(self, name):
+        """이름이든 ZipInfo든 시각이 STAMP인 ZipInfo로 만든다."""
+        when = STAMP.timetuple()[:6]
+        if isinstance(name, str):
+            info = ZipInfo(name, date_time=when)
+            info.compress_type = self.compression
+            info.external_attr = 0o600 << 16
+            return info
+        name.date_time = when
+        return name
+
+    def writestr(self, zinfo_or_arcname, data, *args, **kwargs):
+        """openpyxl이 한 번에 쓰는 파일 (시트 말고 전부)."""
+        return super().writestr(self._fix(zinfo_or_arcname), data, *args, **kwargs)
+
+    def open(self, name, mode="r", *args, **kwargs):
+        """openpyxl이 흘려 쓰는 파일 (시트 xml)."""
+        return super().open(self._fix(name) if mode == "w" else name,
+                            mode, *args, **kwargs)
+
+
+def _save_stable(book: Workbook, out: Path) -> None:
+    """만든 시각을 고정값으로 박아 저장한다 — 같은 내용이면 같은 바이트가 나오게.
+
+    `book.save()`는 저장 직전에 '고친 시각'을 현재 시각으로 덮어쓰고, zip 항목마다
+    현재 시각도 넣는다. 그러면 내용이 같아도 다시 뽑을 때마다 git diff가 생긴다
+    (scripts/AGENTS '같은 엑셀이면 같은 바이트'). 둘 다 STAMP로 고정해 저장한다.
+    """
+    book.properties.created = book.properties.modified = STAMP
+    with _FixedTimeZip(out, "w", ZIP_DEFLATED, allowZip64=True) as archive:
+        ExcelWriter(book, archive).save()
+
+
 def main(out: Path | None = None, *, no_pc: bool = False) -> int:
     """상황 30개를 엔진에 돌려 검수용 엑셀 한 벌(시트 4장)을 쓴다.
 
@@ -113,11 +157,37 @@ def main(out: Path | None = None, *, no_pc: bool = False) -> int:
     _items(book.create_sheet("아이템 · 검색어"), results)
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    book.save(out)
+    _save_stable(book, out)
     rows = sum(len(r["outfits"]) for _, _, r in results)
     where = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
     print(f"{where} — 상황 {len(SITUATIONS)}개 · 코디 {rows}개")
     return 0
+
+
+def _note_cells(notes: dict, number: int, rank: int, by_slot: dict) -> list[str]:
+    """노란 칸 다섯 개 — `review/case_notes.csv`에 적어 둔 케이스 메모를 넣는다.
+
+    메모를 적을 때의 코디가 지금과 다르면 '무엇이 이상한지' 뒤에 그 코디를 붙인다 —
+    그 메모가 지금 코디에 대한 것인지 사람이 판단할 수 있게.
+    """
+    note = notes.get((number, rank))
+    if not note:
+        return ["", "", "", "", ""]
+    what = str(note.get("무엇이 이상한지", "") or "")
+    before = str(note.get("메모를 적을 때의 코디", "") or "").strip()
+    now = " + ".join(" · ".join(by_slot.get(slot, []))
+                     for slot in ("outer", "top", "inner", "dress", "bottom")
+                     if by_slot.get(slot))
+    if before and _plain(before) != _plain(now):
+        what = (what + "\n(메모를 적을 때의 코디: " + before + ")").strip()
+    return [str(note.get("이상함", "") or ""), what,
+            str(note.get("고칠 곳 (엔진 / 표)", "") or ""),
+            str(note.get("태현", "") or ""), str(note.get("장원", "") or "")]
+
+
+def _plain(text: str) -> str:
+    """코디 글자를 느슨하게 비교하려고 띄어쓰기 · 줄바꿈 · 구분자를 지운다."""
+    return "".join(text.split()).replace("·", "").replace("+", "")
 
 
 def _request(situation) -> Request:
@@ -293,6 +363,10 @@ def _outfits(sheet, results) -> None:
 
     맨 오른쪽 노란 칸은 두 사람이 적는 곳이다. '고칠 곳'을 엔진 · 표로 나눠 적게 한
     이유는 섞이면 반영할 때 헷갈려서다 (engine-design 7장).
+
+    **그 노란 칸은 `review/case_notes.csv`에서 채운다** — 이 시트는 자동 생성이라 다시
+    뽑으면 손으로 적은 것이 날아가기 때문이다. 적은 뒤 `python scripts/review_notes.py
+    --from-sheet`로 CSV에 모으면 그다음부터는 다시 뽑아도 남는다.
     """
     slot_cols = [SLOT_LABEL[s] for s in SLOT_ORDER]
     headers = (["번호", "상황", "성별", "피부 · 퍼컬", "선호 스타일", "순위", "조합 ID"]
@@ -303,6 +377,7 @@ def _outfits(sheet, results) -> None:
     check_from = len(headers) - 4
     _write_header(sheet, headers, check_from=check_from)
 
+    notes = review_notes.load_notes(review_notes.NOTES)
     row = 2
     for number, situation, result in results:
         temp_min, temp_max, sex, skin, pc, styles, wet = situation
@@ -331,7 +406,7 @@ def _outfits(sheet, results) -> None:
                    " / ".join(outfit["message_texts"]),
                    "\n".join(outfit["reasons"]),
                    " · ".join(f"{k}={v}" for k, v in outfit["rank_key"].items())]
-                + ["", "", "", "", ""])
+                + _note_cells(notes, number, outfit["rank"], by_slot))
             for col, value in enumerate(values, start=1):
                 cell = sheet.cell(row=row, column=col, value=value)
                 cell.border = BORDER

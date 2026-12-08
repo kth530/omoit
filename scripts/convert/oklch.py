@@ -1,4 +1,4 @@
-"""HEX → OKLCH 변환 및 명도(L) Min-Max 정규화 기반 배색 판정 공식 (T-42).
+"""HEX → OKLCH 변환 및 명도(L) Min-Max 정규화 기반 배색 판정 공식 (T-55).
 
 외부 라이브러리 없이 표준 라이브러리(math · dataclasses)만 사용하는 순수 함수 모듈.
 scripts/convert/c03.py가 색 목록과 예외 조합표를 03_color_pairs.json으로 전개할 때 쓴다.
@@ -23,7 +23,7 @@ class ColorOKLCH:
     L: float           # OKLab 명도 0~1
     C: float           # 채도
     H: float           # 색상각 0~360
-    L_norm: float      # 팔레트 Min-Max 정규화 명도 0~1 (T-42)
+    L_norm: float      # 팔레트 Min-Max 정규화 명도 0~1 (T-55)
 
 
 def is_valid_hex(value: object) -> bool:
@@ -70,7 +70,7 @@ def hex_to_oklch(name: str, hex_code: str, role: str = "") -> ColorOKLCH:
 
 
 def normalize_palette(colors: list[ColorOKLCH] | tuple[ColorOKLCH, ...]) -> list[ColorOKLCH]:
-    """팔레트 내 최소·최대 명도를 기준으로 L을 0.0~1.0으로 Min-Max 정규화한다 (T-42).
+    """팔레트 내 최소·최대 명도를 기준으로 L을 0.0~1.0으로 Min-Max 정규화한다 (T-55).
 
     원단 톤 HEX(#1B1C1E~#F5F5F2)에서는 명도 폭이 좁아져 '검정+차콜' 등이 근접 명도로
     오판될 수 있으므로, 공식 계산 직전에 팔레트 상대 명도로 재매핑한다.
@@ -93,7 +93,7 @@ def hue_diff(h1: float, h2: float) -> float:
 
 
 def predict_grade(c1: ColorOKLCH, c2: ColorOKLCH) -> tuple[str, str]:
-    """정규화된 OKLCH 좌표와 색 역할로 두 색 짝의 등급(추천/도전/보류)과 근거를 계산한다 (T-42)."""
+    """정규화된 OKLCH 좌표와 색 역할로 두 색 짝의 등급(추천/도전/보류)과 근거를 계산한다 (T-55)."""
     dL = abs(c1.L_norm - c2.L_norm)
     dH = hue_diff(c1.H, c2.H)
 
@@ -138,7 +138,7 @@ def predict_grade(c1: ColorOKLCH, c2: ColorOKLCH) -> tuple[str, str]:
             return "추천", f"톤온톤 충분한 대비 (dH={dH:.0f}, dL_norm={dL:.2f})"
         return "도전", f"동일 계열 약한 대비 (dH={dH:.0f}, dL_norm={dL:.2f})"
 
-    # 5. 기본 유채색끼리 — 다른 계열: 강한 명도 대비(dL_norm >= 0.40)면 추천 승격 (T-42)
+    # 5. 기본 유채색끼리 — 다른 계열: 강한 명도 대비(dL_norm >= 0.40)면 추천 승격 (T-55)
     if dL >= 0.40:
         return "추천", f"기본 유채색 명도 대비 (dH={dH:.0f}, dL_norm={dL:.2f})"
     return "도전", f"기본 유채색 조합 (dH={dH:.0f}, dL_norm={dL:.2f})"

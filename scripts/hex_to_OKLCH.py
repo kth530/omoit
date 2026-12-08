@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-BUILD_DIR = Path(r"C:\Users\Arthur\Documents\project\omoit-develop\data\build")
+BUILD_DIR = Path(__file__).resolve().parents[1] / "data" / "build"
 
 
 @dataclass(frozen=True)

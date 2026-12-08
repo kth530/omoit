@@ -106,7 +106,8 @@ def test_item_fields(data):
     for row in rows:
         assert {"n", "rank", "slot", "item", "color", "q"} <= set(row)
         assert row["color"] and row["q"]
-        assert row.get("layer") in (None, "over", "outer2")
+        # top2 = 겉 상의 (02 v1.3 '상의 두 겹') · outer2 = 속 아우터
+        assert row.get("layer") in (None, "top2", "outer2")
     # 칸 이름은 엑셀 · 템플릿 표기 그대로 (영어 코드가 새어 나오면 그림이 안 그려진다)
     slots = {row["slot"] for row in rows}
     assert slots <= {"아우터", "상의", "이너", "하의", "원피스", "신발",
@@ -133,7 +134,7 @@ def test_thirty_situations_fit_the_page(t):
 
 
 def test_dynamic_hex_injected_and_accessory_fallback(data):
-    """T-42: tables.colors HEX가 const HEX에 동적 주입되고 소품 폴백이 들어간다."""
+    """T-55: tables.colors HEX가 const HEX에 동적 주입되고 소품 폴백이 들어간다."""
     payload = dict(data[0])
     payload["hex"] = {**payload["hex"], "오트밀": "#DDD7CA", "코발트블루": "#294CB2"}
     html = page.build(payload, start_no=1, show_nav=False, show_stats=False, subtitle="테스트")
@@ -142,3 +143,44 @@ def test_dynamic_hex_injected_and_accessory_fallback(data):
     assert '"검정": "#000000"' in html or '"검정": "#1B1C1E"' in html
     assert 'SHAPES.scarf(HEX[x.color]||"#888",a)' in html
     assert 'background:${HEX[k]||"#888"}' in html
+
+
+def test_issue_body_uses_template_fields():
+    """토큰이 있으면 올리는 이슈 본문이 '검수 메모' 템플릿의 칸 이름을 쓴다.
+
+    템플릿(.github/ISSUE_TEMPLATE/review-note.yml)과 머리글이 어긋나면 사람이 읽을 때
+    칸이 섞인다 — 이름을 같이 맞춰 둔다. 상황 하나의 여러 순위가 한 본문에 들어간다.
+    """
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "tools" / "viewer"))
+    import app
+
+    class FakeRequest:
+        temp_min, temp_max = 8, 17
+        sex, skin, personal_color, wet = "여성", "중간 피부", "모름", False
+
+    def outfit(rank, pair):
+        return {"rank": rank, "pair_id": pair,
+                "items": [{"slot": "top", "item": "맨투맨", "display": "맨투맨",
+                           "color": "네이비"}]}
+
+    rows = [(outfit(2, "C009"), "어색하다"), (outfit(3, "C012"), "이하 동문")]
+    body = app.issue_body(FakeRequest(), rows, situation=7,
+                          note_mode="검수 시트 상황 30개 · 퍼컬 끔")
+    for head in ("### 상황", "### 순위", "### 코디", "### 무엇이 어색한지",
+                 "### 고칠 곳", "### 어디서 봤는지"):
+        assert head in body, head
+    assert "상황 7" in body
+    # 두 순위가 한 본문에 — "이하 동문"이 혼자 떨어지지 않는다
+    assert "어색하다" in body and "이하 동문" in body
+    assert "C009" in body and "C012" in body
+    assert "2순위" in body and "3순위" in body
+    # '이상함'만 찍은 코디는 메모 자리가 비지 않는다
+    only_flag = app.issue_body(FakeRequest(), [(outfit(1, "C001"), "")], situation=None,
+                               note_mode="직접 입력")
+    assert "직접 입력" in only_flag and "이상함" in only_flag
+    assert app.issue_title(FakeRequest(), rows, situation=7).startswith(
+        "[검수] 상황 7 2 · 3순위 — 어색하다")
