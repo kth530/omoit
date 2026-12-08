@@ -163,6 +163,33 @@ def test_outer_top_block_and_prefer(t):
     assert rank.pick([bad], count=1) == [bad]
 
 
+def test_outer_top_prefers_another_warm_outfit_over_the_blocked_one(t):
+    """T-55: '적당'을 다른 조합으로 낼 수 있으면 막아 둔 짝보다 그것을 먼저 쓴다.
+
+    막아 둔 짝은 **마지막 수단**이다 — 그 자리를 '적당'으로 채울 길이 정말 없을 때만.
+    """
+    from dataclasses import replace
+
+    warm_w = weather.read(t, temp_min=18, temp_max=18)
+    cold_w = weather.read(t, temp_min=5, temp_max=5)
+    def one(pair_id, bottom, w):
+        o = fake(t, pair_id, pieces=[("top", "맨투맨"), ("bottom", bottom)],
+                 colors=("네이비", "검정"))
+        return rank.score(t, o, warmth_mod.judge(t, w, o), wet=False)
+
+    clean_cold = one("C001", "데님 팬츠", cold_w)
+    clean_warm = one("C003", "슬랙스", warm_w)
+    blocked_warm = replace(one("C004", "코튼 팬츠 · 치노", warm_w), outer_top="빼기")
+    assert clean_cold.warmth.outdoor != warmth_mod.OK
+    assert clean_warm.warmth.outdoor == warmth_mod.OK and blocked_warm.outer_top_blocked
+
+    # 막지 않은 '적당'이 있으면 그것 (정렬로는 clean_cold가 앞이라도)
+    got = rank.pick([clean_cold, blocked_warm, clean_warm], count=1)
+    assert got == [clean_warm]
+    # 정말 없으면 그때 막아 둔 짝
+    assert rank.pick([clean_cold, blocked_warm], count=1) == [blocked_warm]
+
+
 def test_wearable_filters_not_ranks(t):
     """적당 · 조금 추움 · 조금 더움은 통과, 많이 벗어나면 제외 (T-28)."""
     w = weather.read(t, temp_min=18, temp_max=18)

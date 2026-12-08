@@ -262,19 +262,27 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
             used_shoes.add(s.shoe)
 
     def warm_rescue(slot: int) -> Scored | None:
-        """T-55: 이 자리에 '적당'이 하나도 없으면, 막아 둔 짝 중 '적당'을 꺼내 쓴다.
+        """T-55: 이 자리를 '적당'으로 채울 길을 따뜻한 쪽부터 찾는다.
 
         한파에서 '아우터 × 상의'를 막으면 겹쳐 입을 길이 사라져 세 벌이 다 '조금 추움'이
-        된다 (상황 1 · 2). 따뜻함이 먼저라, **대안이 추울 때만** 막은 것을 되돌린다.
+        된다 (상황 1 · 2). 따뜻함이 먼저지만, **막아 둔 짝은 마지막 수단**이다. 순서는
+
+        1. 그냥 고른 것이 '적당'이면 그대로 둔다 (여기서는 아무 일도 안 한다)
+        2. **막지 않은 코디 중 '적당'** 이 있으면 그것을 쓴다 (다른 조합으로 따뜻함을 낸다)
+        3. 그것도 없을 때만 **막아 둔 짝 중 '적당'** 을 쓴다
         """
         if not config.OUTER_TOP_ALLOW_WHEN_COLD:
             return None
         strict = next((s for s in ordered if admissible(s, slot=slot)), None)
         if strict is not None and strict.warmth.outdoor == OK:
-            return None
+            return None                                     # 1
+        warm = next((s for s in ordered
+                     if admissible(s, slot=slot) and s.warmth.outdoor == OK), None)
+        if warm is not None:
+            return warm                                     # 2
         relaxed.append("outer_top")
         try:
-            return next((s for s in ordered
+            return next((s for s in ordered                 # 3
                          if admissible(s, slot=slot) and s.warmth.outdoor == OK), None)
         finally:
             relaxed.remove("outer_top")
