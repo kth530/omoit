@@ -153,6 +153,20 @@ def _fleece_swaps(tables: Tables, pair: dict, by_name: dict[str, Candidate]):
     return out
 
 
+def _fleece_stand_in(pair: dict, by_name: dict[str, Candidate], slot: str):
+    """원래 옷이 그 기온 후보가 아닐 때 **대신 설 기모 짝** (T-56).
+
+    02 '안내'의 "기모 아이템은 원래 옷 조합을 따라간다"를 한파까지 넓힌 것이다.
+    그전에는 조합의 상의(예: 맨투맨 9~19℃)가 후보가 아니면 그 줄이 통째로 빠져서,
+    기모 맨투맨(-15~12℃)을 입을 수 있는 날에도 그 조합이 아예 안 나왔다.
+    """
+    for name in pair["fleece_pairs"]:
+        cand = by_name.get(name)
+        if cand is not None and cand.item.slot == slot:
+            return cand
+    return None
+
+
 def build_pairs(tables: Tables, weather: Weather, cands: dict[str, list[Candidate]], *,
                 sex: str) -> list[Outfit]:
     """02 '상하의 조합'에서 등급 기본 · 가능만. 원피스는 하의 없이."""
@@ -165,14 +179,15 @@ def build_pairs(tables: Tables, weather: Weather, cands: dict[str, list[Candidat
         if pair["sex"] != "공용" and pair["sex"] != sex:
             continue
 
-        top = by_name.get(pair["top"])
+        top = by_name.get(pair["top"]) or _fleece_stand_in(pair, by_name, "상의")
         if top is None:
             continue
         if pair["kind"] == "원피스":
             pieces = [Piece(slot="dress", item=top.item, cool=top.cool, tier=top.tier)]
             bottom = None
         else:
-            bottom = by_name.get(pair["bottom"])
+            bottom = (by_name.get(pair["bottom"])
+                      or _fleece_stand_in(pair, by_name, "하의"))
             if bottom is None:
                 continue
             pieces = [Piece(slot="top", item=top.item, cool=top.cool, tier=top.tier),
@@ -189,6 +204,8 @@ def build_pairs(tables: Tables, weather: Weather, cands: dict[str, list[Candidat
 
         # 기모 짝: 같은 조합 ID로 상의 · 하의를 기모 아이템으로 바꾼 변형
         for target, cand in _fleece_swaps(tables, pair, by_name):
+            if any(p.slot == target and p.item.name == cand.item.name for p in pieces):
+                continue                      # 기모 짝이 이미 자리에 서 있다 (T-56)
             swapped = [p for p in pieces if p.slot != target]
             swapped.append(Piece(slot=target, item=cand.item, cool=cand.cool,
                                  tier=cand.tier))
