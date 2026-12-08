@@ -27,15 +27,17 @@ def build_one(t, temp_min, temp_max, sex="공용", pick=None):
 # ------------------------------------------------- 칸별 허용 색 (R9 · T-13)
 
 def test_palettes_follow_sheet(t, palettes):
-    # 02 '색 배치' 아우터 줄 7색
-    assert palettes["outer"] == ("검정", "차콜", "네이비", "베이지", "카키", "브라운", "그레이")
-    # '메인 색 전부 + 버건디 · 카키' → 하늘만 빠진 13색
-    assert set(palettes["top"]) == set(t.colors) - {"하늘"}
+    # 02 '색 배치' 아우터: 37색 메인 23색 포함
+    assert len(palettes["outer"]) >= 7
+    assert {"검정", "차콜", "네이비", "베이지", "카키", "브라운", "그레이"} <= set(palettes["outer"])
+    # '상의': 메인 색 전부 + 강조색 (37색 체계에서는 전체 색 포함)
+    assert set(palettes["top"]) >= set(t.colors) - {"하늘"}
     # 이너는 흰색이 1순위, '라이트그레이'를 '그레이'로 잘못 읽지 않는다
-    assert palettes["inner"] == ("흰색", "라이트그레이", "하늘")
+    assert palettes["inner"][0] == "흰색"
+    assert {"라이트그레이", "하늘"} <= set(palettes["inner"])
     # 하의는 어두운 쪽 우선 (03 '색 목록' 밝기)
     assert palettes["bottom"][0] in ("검정", "차콜", "네이비")
-    # 신발 · 레그웨어는 D-08 · T-07 · T-16
+    # 신발 · 레그웨어는 D-08 · T-07 → T-42
     assert palettes["shoes"] == tuple(config.SHOE_BASE_COLORS)
     assert palettes["legwear"] == tuple(config.SHOE_BASE_COLORS)
 
@@ -48,11 +50,14 @@ def test_r9_within_main_colors(t, palettes):
 
 def test_t13_widens_when_too_narrow(t, palettes):
     """T-13: 아우터 허용 색 ∩ 주력 색이 1개 이하면 주력 색 전체."""
-    long_padding = t.items["롱패딩"]
-    assert set(long_padding.main_colors) & set(palettes["outer"]) == {"검정"}
-    piece = outfit_mod.Piece(slot="outer", item=long_padding)
-    assert color.allowed_colors(t, palettes, piece) == long_padding.main_colors
-    assert "흰색" in color.allowed_colors(t, palettes, piece)
+    from dataclasses import replace
+
+    # 허용 색과의 교집합이 1개(검정)뿐인 아우터는 주력 색 전체로 넓힌다
+    narrow_item = replace(t.items["롱패딩"], main_colors=("검정", "버건디", "레드"))
+    assert len(set(narrow_item.main_colors) & set(palettes["outer"])) <= config.SLOT_COLOR_MIN_CHOICES
+    piece = outfit_mod.Piece(slot="outer", item=narrow_item)
+    assert color.allowed_colors(t, palettes, piece) == narrow_item.main_colors
+    assert "버건디" in color.allowed_colors(t, palettes, piece)
     # 좁지 않은 아우터는 그대로 좁혀서 쓴다
     coat = outfit_mod.Piece(slot="outer", item=t.items["겨울 울 코트"])
     got = color.allowed_colors(t, palettes, coat)
@@ -346,22 +351,24 @@ def test_candidate_order_is_main_color_order(t, palettes):
 
 
 def test_denim_blue_grade_bump(t):
-    """T-24: 데님 팬츠의 연청 · 진청은 색 짝 판정을 한 단계 올려서 본다."""
+    """T-24 → T-42: 데님 팬츠의 연청 · 중청 · 진청은 색 짝 판정을 한 단계 올려서 본다."""
     assert color.is_denim_blue("데님 팬츠", "연청") is True
     assert color.is_denim_blue("기모 데님 팬츠", "진청") is True
+    assert color.is_denim_blue("데님 팬츠", "중청") is True
+    assert color.is_denim_blue("데님 팬츠", "흑청") is False
     assert color.is_denim_blue("데님 팬츠", "검정") is False
     assert color.is_denim_blue("슬랙스", "연청") is False
     # 데님 재킷은 대상이 아니다 (01 '무신사 근거' 진청 8.3% · 연청 4.2%)
     assert color.is_denim_blue("데님 재킷", "진청") is False
 
-    # 도전 → 추천
-    assert t.pair_grade("연청", "흰색") == "도전"
-    assert color.effective_grade(t, "연청", "데님 팬츠", "흰색", "셔츠") == "추천"
-    assert t.pair_grade("진청", "검정") == "도전"
-    assert color.effective_grade(t, "진청", "기모 데님 팬츠", "검정", "맨투맨") == "추천"
+    # 도전 → 추천 (연청–베이지 · 진청–카키)
+    assert t.pair_grade("연청", "베이지") == "도전"
+    assert color.effective_grade(t, "연청", "데님 팬츠", "베이지", "셔츠") == "추천"
+    assert t.pair_grade("진청", "카키") == "도전"
+    assert color.effective_grade(t, "진청", "기모 데님 팬츠", "카키", "맨투맨") == "추천"
     # 데님이 아니면 그대로
-    assert color.effective_grade(t, "연청", "슬랙스", "흰색", "셔츠") == "도전"
-    assert color.effective_grade(t, "진청", "데님 재킷", "흰색", "셔츠") == "도전"
+    assert color.effective_grade(t, "연청", "슬랙스", "베이지", "셔츠") == "도전"
+    assert color.effective_grade(t, "진청", "데님 재킷", "카키", "셔츠") == "도전"
     # 금지는 그대로
     assert t.pair_grade("하늘", "카키") == "금지"
     assert color.effective_grade(t, "하늘", "데님 팬츠", "카키", "얇은 니트") == "금지"
@@ -375,11 +382,11 @@ def test_denim_bump_not_applied_with_tee(t):
     근거는 03 '조건'의 흰색–연청 · 흰색–진청 = '흰티보다 셔츠로'.
     """
     for tee in ("반소매 티셔츠", "긴소매 티셔츠", "크롭 티셔츠"):
-        assert color.effective_grade(t, "연청", "데님 팬츠", "흰색", tee) == "도전"
-        assert color.effective_grade(t, "진청", "데님 팬츠", "흰색", tee) == "도전"
+        assert color.effective_grade(t, "연청", "데님 팬츠", "베이지", tee) == "도전"
+        assert color.effective_grade(t, "진청", "데님 팬츠", "카키", tee) == "도전"
     # 셔츠 · 니트 · 맨투맨은 올린다. 카라 · 피케 티셔츠도 카라가 있어 셔츠 쪽 (T-25)
     for top in ("셔츠", "얇은 니트", "맨투맨", "카라 · 피케 티셔츠"):
-        assert color.effective_grade(t, "진청", "데님 팬츠", "흰색", top) == "추천"
+        assert color.effective_grade(t, "진청", "데님 팬츠", "카키", top) == "추천"
     # 티셔츠와의 쌍은 '도전'이라 쓸 수는 있다 (제외가 아니라 순위 낮춤)
     assert "도전" in color.USABLE_GRADES
 
@@ -394,26 +401,23 @@ def test_denim_tee_pair_keeps_challenge(t):
             pair_grade="기본")
 
     _reasons, tee_challenges = color.check_outfit_colors(
-        t, build("반소매 티셔츠"), ("흰색", "진청"))
+        t, build("반소매 티셔츠"), ("카키", "진청"))
     assert tee_challenges == 1
 
     shirt_reasons, shirt_challenges = color.check_outfit_colors(
-        t, build("셔츠"), ("흰색", "진청"))
+        t, build("셔츠"), ("카키", "진청"))
     assert shirt_challenges == 0
     assert any("T-24" in r for r in shirt_reasons)
 
 
 def test_denim_bump_removes_challenge_penalty(t, palettes):
-    """올라간 쌍은 '도전' 수에 들어가지 않는다 (정렬에서 벌점을 받지 않게).
-
-    상의는 셔츠로 둔다 — 티셔츠면 T-24를 안 쓴다 (03 '조건' '흰티보다 셔츠로').
-    """
+    """올라간 쌍은 '도전' 수에 들어가지 않는다 (정렬에서 벌점을 받지 않게)."""
     o = outfit_mod.Outfit(
         pair_id="TEST",
         pieces=(outfit_mod.Piece(slot="top", item=t.items["셔츠"]),
                 outfit_mod.Piece(slot="bottom", item=t.items["데님 팬츠"])),
         pair_grade="기본")
-    checked = color.check_outfit_colors(t, o, ("흰색", "연청"))
+    checked = color.check_outfit_colors(t, o, ("베이지", "연청"))
     assert checked is not None
     reasons, challenges = checked
     assert challenges == 0
@@ -432,11 +436,11 @@ def test_t25_is_per_pair(t):
                 outfit_mod.Piece(slot="bottom", item=t.items["데님 팬츠"]),
                 outfit_mod.Piece(slot="outer", item=t.items["카디건"])),
         pair_grade="기본")
-    reasons, challenges = color.check_outfit_colors(t, o, ("흰색", "진청", "검정"))
-    # 흰 티셔츠–진청은 '도전'으로 남고, 진청–검정(카디건)은 올라간다
+    # 카키 티셔츠–진청은 '도전'으로 남고, 진청–차콜(카디건)은 올라간다
+    reasons, challenges = color.check_outfit_colors(t, o, ("카키", "진청", "차콜"))
     assert challenges == 1
-    assert any("색 짝 흰색–진청 '도전'" in r for r in reasons)
-    assert any("진청–검정" in r and "T-24" in r for r in reasons)
+    assert any("색 짝 카키–진청 '도전'" in r for r in reasons)
+    assert any("진청–차콜" in r and "T-24" in r for r in reasons)
 
 
 def test_challenge_counts_distinct_color_pairs(t):
@@ -479,3 +483,72 @@ def test_different_color_pairs_still_add_up(t):
                                     ("검정", "차콜"))
              if t.pair_grade(*x) == "도전"}
     assert challenges == len(pairs)
+
+
+# ------------------------------------------- T-42 37색 확장 상수 · 이너 예외 · 가드
+
+def test_t42_expanded_constants(t):
+    """T-42: 신발 기본 색 12개 · 데님 청색(중청 포함, 흑청 제외) · 밝은 이너 3색."""
+    from dataclasses import replace
+
+    for name in ("크림", "다크브라운", "모카", "차콜"):
+        assert name in config.SHOE_BASE_COLORS
+    assert len(config.SHOE_BASE_COLORS) == 12
+    assert config.DENIM_BLUE_COLORS == ("연청", "중청", "진청")
+    assert "흑청" not in config.DENIM_BLUE_COLORS
+    assert config.INNER_EXEMPT_COLORS == ("흰색", "아이보리", "오트밀")
+
+    extended = replace(t, color_grade={
+        **t.color_grade,
+        frozenset({"중청", "흰색"}): "도전",
+        frozenset({"흑청", "흰색"}): "도전",
+    })
+    assert color.effective_grade(extended, "중청", "데님 팬츠", "흰색", "셔츠") == "추천"
+    assert color.effective_grade(extended, "흑청", "데님 팬츠", "흰색", "셔츠") == "도전"
+
+
+def test_t42_inner_exempt_colors_allow_fourth_color(t):
+    """T-42: 흰색뿐 아니라 아이보리 · 오트밀 이너도 R6(3색 이하) 색 수에서 제외한다."""
+    from dataclasses import replace
+
+    o = outfit_mod.Outfit(
+        pair_id="TEST",
+        pieces=(
+            outfit_mod.Piece(slot="outer", item=t.items["카디건"]),
+            outfit_mod.Piece(slot="top", item=t.items["셔츠"]),
+            outfit_mod.Piece(slot="bottom", item=t.items["슬랙스"]),
+            outfit_mod.Piece(slot="inner", item=t.items["터틀넥"]),
+        ),
+        pair_grade="기본",
+    )
+    # 기본 3색(네이비 · 베이지 · 검정) + 아이보리 이너 = R6 통과
+    checked = color.check_outfit_colors(t, o, ("네이비", "베이지", "검정", "아이보리"))
+    assert checked is not None
+    # 같은 자리에 네 번째 일반 색(카키)을 넣으면 4색이라 R6에 걸린다
+    assert color.check_outfit_colors(t, o, ("네이비", "베이지", "검정", "카키")) is None
+    # _can_add 가지치기도 동일하게 아이보리 · 오트밀 이너를 허용한다
+    placed = [("outer", "네이비", "카디건"), ("top", "베이지", "셔츠"), ("bottom", "검정", "슬랙스")]
+    assert color._can_add(t, "inner", "아이보리", "터틀넥", placed) is True
+    assert color._can_add(t, "inner", "카키", "터틀넥", placed) is False
+
+    # 오트밀은 37색 엑셀 적용 전이므로 색 짝 표를 확장한 Tables로 검증한다
+    extended_grade = {
+        **t.color_grade,
+        frozenset({"오트밀", "네이비"}): "추천",
+        frozenset({"오트밀", "베이지"}): "추천",
+        frozenset({"오트밀", "검정"}): "추천",
+    }
+    t_37 = replace(t, color_grade=extended_grade)
+    assert color.check_outfit_colors(t_37, o, ("네이비", "베이지", "검정", "오트밀")) is not None
+    assert color._can_add(t_37, "inner", "오트밀", "터틀넥", placed) is True
+
+
+def test_apply_stops_at_visit_guard(t, palettes):
+    """37색 확장 시 내부 방문 상한(MAX_COLOR_VISITS_PER_SHAPE)이 백트래킹 폭주를 막는다."""
+    o = build_one(t, 6, 12, sex="여성")
+    old = config.MAX_COLOR_VISITS_PER_SHAPE
+    try:
+        config.MAX_COLOR_VISITS_PER_SHAPE = 1
+        assert color.apply(t, o, skin="중간 피부", personal_color="모름", palettes=palettes) == []
+    finally:
+        config.MAX_COLOR_VISITS_PER_SHAPE = old

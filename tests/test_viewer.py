@@ -130,3 +130,15 @@ def test_thirty_situations_fit_the_page(t):
     raw = html[html.index('D={"scen"') + 2:]
     raw = raw[:raw.index(";\n")]
     assert json.loads(raw)["scen"][0]["번호"] == 1
+
+
+def test_dynamic_hex_injected_and_accessory_fallback(data):
+    """T-42: tables.colors HEX가 const HEX에 동적 주입되고 소품 폴백이 들어간다."""
+    payload = dict(data[0])
+    payload["hex"] = {**payload["hex"], "오트밀": "#DDD7CA", "코발트블루": "#294CB2"}
+    html = page.build(payload, start_no=1, show_nav=False, show_stats=False, subtitle="테스트")
+    assert '"오트밀": "#DDD7CA"' in html
+    assert '"코발트블루": "#294CB2"' in html
+    assert '"검정": "#000000"' in html or '"검정": "#1B1C1E"' in html
+    assert 'SHAPES.scarf(HEX[x.color]||"#888",a)' in html
+    assert 'background:${HEX[k]||"#888"}' in html

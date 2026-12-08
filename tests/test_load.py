@@ -110,7 +110,8 @@ def test_config_decision_ids_documented():
     from pathlib import Path
     text = Path("docs/DECISIONS.md").read_text(encoding="utf-8")
     for ident in ("D-08", "D-09", "D-10", "D-11", "D-16", "D-17",
-                  "T-01", "T-05", "T-07", "T-08", "T-09", "T-10", "T-13", "T-14"):
+                  "T-01", "T-05", "T-07", "T-08", "T-09", "T-10", "T-13", "T-14",
+                  "T-42"):
         assert f"| {ident} |" in text, ident
     assert "베이지" in text  # T-07
-    assert len(config.SHOE_BASE_COLORS) == 8
+    assert len(config.SHOE_BASE_COLORS) == 12

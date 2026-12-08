@@ -3,101 +3,558 @@
   "colors": [
     {
       "name": "흰색",
-      "hex": "#FFFFFF",
+      "hex": "#F5F5F2",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "뉴트럴",
+      "role": "메인",
+      "oklch": {
+        "L": 0.9693,
+        "C": 0.004,
+        "H": 106.5,
+        "L_norm": 1.0
+      }
     },
     {
       "name": "아이보리",
-      "hex": "#F5F0E1",
+      "hex": "#EFE9DC",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.9352,
+        "C": 0.0185,
+        "H": 86.1,
+        "L_norm": 0.9541
+      }
+    },
+    {
+      "name": "오트밀",
+      "hex": "#DDD7CA",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "밝음",
+      "warm_cool": "뉴트럴",
+      "role": "메인",
+      "oklch": {
+        "L": 0.8804,
+        "C": 0.0188,
+        "H": 86.2,
+        "L_norm": 0.8803
+      }
     },
     {
       "name": "라이트그레이",
-      "hex": "#C8C8C8",
+      "hex": "#C4C6C9",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.8259,
+        "C": 0.0047,
+        "H": 258.3,
+        "L_norm": 0.807
+      }
     },
     {
       "name": "그레이",
-      "hex": "#8C8C8C",
+      "hex": "#8E9196",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "중간"
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.6557,
+        "C": 0.0082,
+        "H": 260.7,
+        "L_norm": 0.578
+      }
+    },
+    {
+      "name": "다크그레이",
+      "hex": "#63666A",
+      "group": "무채색",
+      "family": "무채색",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.509,
+        "C": 0.0073,
+        "H": 255.5,
+        "L_norm": 0.3805
+      }
     },
     {
       "name": "차콜",
-      "hex": "#3C3C3C",
+      "hex": "#45474A",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "어두움"
+      "lightness": "어두움",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.3971,
+        "C": 0.0057,
+        "H": 258.3,
+        "L_norm": 0.23
+      }
     },
     {
       "name": "검정",
-      "hex": "#000000",
+      "hex": "#1B1C1E",
       "group": "무채색",
       "family": "무채색",
-      "lightness": "어두움"
+      "lightness": "어두움",
+      "warm_cool": "뉴트럴",
+      "role": "메인",
+      "oklch": {
+        "L": 0.2262,
+        "C": 0.0041,
+        "H": 264.5,
+        "L_norm": 0.0
+      }
     },
     {
-      "name": "네이비",
-      "hex": "#1F2A44",
+      "name": "크림",
+      "hex": "#E7DAC2",
       "group": "기본색",
-      "family": "파랑 계열",
-      "lightness": "어두움"
+      "family": "브라운 계열",
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.8925,
+        "C": 0.0351,
+        "H": 82.9,
+        "L_norm": 0.8966
+      }
     },
     {
       "name": "베이지",
-      "hex": "#D8C3A5",
+      "hex": "#D2BC9E",
       "group": "기본색",
       "family": "브라운 계열",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.8061,
+        "C": 0.0478,
+        "H": 75.5,
+        "L_norm": 0.7803
+      }
     },
     {
-      "name": "카키",
-      "hex": "#5E5B3C",
+      "name": "카멜",
+      "hex": "#B07D4B",
       "group": "기본색",
-      "family": "그린 계열",
-      "lightness": "중간"
+      "family": "브라운 계열",
+      "lightness": "중간",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.6302,
+        "C": 0.0918,
+        "H": 64.3,
+        "L_norm": 0.5437
+      }
+    },
+    {
+      "name": "모카",
+      "hex": "#7F685A",
+      "group": "기본색",
+      "family": "브라운 계열",
+      "lightness": "중간",
+      "warm_cool": "뉴트럴",
+      "role": "메인",
+      "oklch": {
+        "L": 0.5357,
+        "C": 0.0364,
+        "H": 53.0,
+        "L_norm": 0.4165
+      }
     },
     {
       "name": "브라운",
-      "hex": "#6B4423",
+      "hex": "#6B472B",
       "group": "기본색",
       "family": "브라운 계열",
-      "lightness": "중간"
+      "lightness": "어두움",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.4319,
+        "C": 0.0646,
+        "H": 57.8,
+        "L_norm": 0.2768
+      }
+    },
+    {
+      "name": "다크브라운",
+      "hex": "#3E2B22",
+      "group": "기본색",
+      "family": "브라운 계열",
+      "lightness": "어두움",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.3089,
+        "C": 0.0325,
+        "H": 46.4,
+        "L_norm": 0.1112
+      }
+    },
+    {
+      "name": "올리브",
+      "hex": "#6F7346",
+      "group": "기본색",
+      "family": "그린 계열",
+      "lightness": "중간",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.5406,
+        "C": 0.0649,
+        "H": 112.7,
+        "L_norm": 0.4231
+      }
+    },
+    {
+      "name": "카키",
+      "hex": "#55563E",
+      "group": "기본색",
+      "family": "그린 계열",
+      "lightness": "어두움",
+      "warm_cool": "웜",
+      "role": "메인",
+      "oklch": {
+        "L": 0.4453,
+        "C": 0.0372,
+        "H": 109.8,
+        "L_norm": 0.2949
+      }
+    },
+    {
+      "name": "다크그린",
+      "hex": "#2C4338",
+      "group": "기본색",
+      "family": "그린 계열",
+      "lightness": "어두움",
+      "warm_cool": "뉴트럴",
+      "role": "메인",
+      "oklch": {
+        "L": 0.36,
+        "C": 0.0346,
+        "H": 163.4,
+        "L_norm": 0.1801
+      }
+    },
+    {
+      "name": "네이비",
+      "hex": "#222E46",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "어두움",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.3022,
+        "C": 0.0468,
+        "H": 263.5,
+        "L_norm": 0.1022
+      }
+    },
+    {
+      "name": "더스티블루",
+      "hex": "#5C738A",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.5459,
+        "C": 0.0452,
+        "H": 248.7,
+        "L_norm": 0.4302
+      }
     },
     {
       "name": "연청",
-      "hex": "#8FAACC",
+      "hex": "#8BA8C6",
       "group": "기본색",
       "family": "파랑 계열",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.7203,
+        "C": 0.0544,
+        "H": 249.5,
+        "L_norm": 0.6648
+      }
+    },
+    {
+      "name": "중청",
+      "hex": "#4F729A",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.5425,
+        "C": 0.0747,
+        "H": 252.5,
+        "L_norm": 0.4256
+      }
     },
     {
       "name": "진청",
-      "hex": "#2E4A7A",
+      "hex": "#2B4166",
       "group": "기본색",
       "family": "파랑 계열",
-      "lightness": "중간"
+      "lightness": "어두움",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.3755,
+        "C": 0.0697,
+        "H": 260.3,
+        "L_norm": 0.2009
+      }
     },
     {
-      "name": "버건디",
-      "hex": "#6D1A2B",
-      "group": "강조색",
-      "family": "빨강 계열",
-      "lightness": "어두움"
+      "name": "흑청",
+      "hex": "#2B303A",
+      "group": "기본색",
+      "family": "파랑 계열",
+      "lightness": "어두움",
+      "warm_cool": "쿨",
+      "role": "메인",
+      "oklch": {
+        "L": 0.3085,
+        "C": 0.0193,
+        "H": 264.2,
+        "L_norm": 0.1108
+      }
     },
     {
       "name": "하늘",
-      "hex": "#9CCBEA",
+      "hex": "#79B8D0",
       "group": "강조색",
       "family": "파랑 계열",
-      "lightness": "밝음"
+      "lightness": "밝음",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.7486,
+        "C": 0.0731,
+        "H": 224.0,
+        "L_norm": 0.703
+      }
+    },
+    {
+      "name": "버터옐로우",
+      "hex": "#E8D48B",
+      "group": "강조색",
+      "family": "옐로우 계열",
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.8701,
+        "C": 0.095,
+        "H": 94.6,
+        "L_norm": 0.8665
+      }
+    },
+    {
+      "name": "골드옐로우",
+      "hex": "#F0BB36",
+      "group": "강조색",
+      "family": "옐로우 계열",
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.8186,
+        "C": 0.1522,
+        "H": 85.4,
+        "L_norm": 0.7972
+      }
+    },
+    {
+      "name": "라임그린",
+      "hex": "#AAB33A",
+      "group": "강조색",
+      "family": "그린 계열",
+      "lightness": "밝음",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.737,
+        "C": 0.1419,
+        "H": 113.5,
+        "L_norm": 0.6874
+      }
+    },
+    {
+      "name": "라이트핑크",
+      "hex": "#E3C2C9",
+      "group": "강조색",
+      "family": "핑크 · 퍼플 계열",
+      "lightness": "밝음",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.8442,
+        "C": 0.0385,
+        "H": 3.6,
+        "L_norm": 0.8317
+      }
+    },
+    {
+      "name": "로즈핑크",
+      "hex": "#D68AA6",
+      "group": "강조색",
+      "family": "핑크 · 퍼플 계열",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.719,
+        "C": 0.0987,
+        "H": 356.2,
+        "L_norm": 0.6632
+      }
+    },
+    {
+      "name": "라벤더",
+      "hex": "#B5A6C9",
+      "group": "강조색",
+      "family": "핑크 · 퍼플 계열",
+      "lightness": "밝음",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.7494,
+        "C": 0.0521,
+        "H": 304.6,
+        "L_norm": 0.7041
+      }
+    },
+    {
+      "name": "머스타드",
+      "hex": "#C49438",
+      "group": "강조색",
+      "family": "옐로우 계열",
+      "lightness": "중간",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.6958,
+        "C": 0.1213,
+        "H": 80.3,
+        "L_norm": 0.6319
+      }
+    },
+    {
+      "name": "테라코타",
+      "hex": "#D56E3F",
+      "group": "강조색",
+      "family": "오렌지 · 레드 계열",
+      "lightness": "중간",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.6493,
+        "C": 0.1434,
+        "H": 43.9,
+        "L_norm": 0.5693
+      }
+    },
+    {
+      "name": "브릭",
+      "hex": "#A64B38",
+      "group": "강조색",
+      "family": "오렌지 · 레드 계열",
+      "lightness": "중간",
+      "warm_cool": "웜",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.5257,
+        "C": 0.1247,
+        "H": 33.3,
+        "L_norm": 0.4031
+      }
+    },
+    {
+      "name": "레드",
+      "hex": "#A8282E",
+      "group": "강조색",
+      "family": "빨강 계열",
+      "lightness": "중간",
+      "warm_cool": "뉴트럴",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.4848,
+        "C": 0.164,
+        "H": 23.6,
+        "L_norm": 0.3479
+      }
+    },
+    {
+      "name": "세룰리안블루",
+      "hex": "#2E7DAA",
+      "group": "강조색",
+      "family": "파랑 계열",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.5621,
+        "C": 0.1028,
+        "H": 237.8,
+        "L_norm": 0.452
+      }
+    },
+    {
+      "name": "코발트블루",
+      "hex": "#294CB2",
+      "group": "강조색",
+      "family": "파랑 계열",
+      "lightness": "중간",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.4548,
+        "C": 0.1674,
+        "H": 265.6,
+        "L_norm": 0.3076
+      }
+    },
+    {
+      "name": "버건디",
+      "hex": "#6C0715",
+      "group": "강조색",
+      "family": "빨강 계열",
+      "lightness": "어두움",
+      "warm_cool": "쿨",
+      "role": "레이어드·포인트",
+      "oklch": {
+        "L": 0.34,
+        "C": 0.1307,
+        "H": 22.4,
+        "L_norm": 0.1531
+      }
     }
   ]
 }
