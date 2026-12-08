@@ -212,8 +212,10 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 아무것도 안 걸려 있어(쓴 것이 없다) 이것만이 그 자리를 막을 수 있다. 1순위를 채운
 # 뒤에는 푸나 마나 결과가 같다 — 2 · 3순위에는 애초에 안 걸리는 제약이다.
 # 아우터를 그다음에 푸는 이유: 한파처럼 쓸 수 있는 아우터가 두세 개뿐인 날이 있다.
+# '빼기'(T-55)는 **맨 마지막**에 푼다 — 사람이 "이 조합은 아니다"라고 적어 둔 것이라
+# 다양성 규칙(상의 · 아우터 · 색 묶음 · 조합 ID)을 다 포기한 뒤에야 쓴다.
 RELAX_ORDER = ("style_layer", "point", "top_layer", "outer", "top", "shoes",
-               "color_signature", "outer_top", "pair")
+               "color_signature", "pair", "outer_top")
 
 
 def pick(scored: list[Scored], weather: Weather | None = None, *,
@@ -288,10 +290,14 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
 
         1. 그냥 고른 것이 '적당'이면 그대로 둔다 (여기서는 아무 일도 안 한다)
         2. **막지 않은 코디 중 '적당'** 이 있으면 그것을 쓴다 (다른 조합으로 따뜻함을 낸다)
+        2-b. 그래도 없으면 **다양성 규칙을 하나씩 풀어** 막지 않은 '적당'을 찾는다
+             (세 벌이 조금 비슷해지는 쪽이 '빼기' 조합을 보여 주는 것보다 낫다)
         3. 그것도 없을 때만 **막아 둔 짝 중 '적당'** 을 쓴다
         """
         if not config.OUTER_TOP_ALLOW_WHEN_COLD:
             return None
+        if not any(s.outer_top_blocked and s.warmth.outdoor == OK for s in ordered):
+            return None            # 막아 둔 '적당'이 아예 없다 — 이 길은 쓸 일이 없다
         strict = next((s for s in ordered if admissible(s, slot=slot)), None)
         if strict is not None and strict.warmth.outdoor == OK:
             return None                                     # 1
@@ -299,6 +305,23 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
                      if admissible(s, slot=slot) and s.warmth.outdoor == OK), None)
         if warm is not None:
             return warm                                     # 2
+        # 2-b. 다양성 규칙(상의 · 아우터 · 색 묶음 · 조합 ID)을 하나씩 풀어 가며
+        #      **막지 않은** '적당'을 찾는다. 사람이 "이 조합은 아니다"라고 적어 둔 것보다
+        #      세 벌이 조금 비슷해지는 쪽이 낫다.
+        loosened: list[str] = []
+        try:
+            for name in RELAX_ORDER:
+                if name in relaxed or name == "outer_top":
+                    continue
+                relaxed.append(name)
+                loosened.append(name)
+                warm = next((s for s in ordered
+                             if admissible(s, slot=slot) and s.warmth.outdoor == OK), None)
+                if warm is not None:
+                    return warm
+        finally:
+            for name in loosened:
+                relaxed.remove(name)
         relaxed.append("outer_top")
         try:
             return next((s for s in ordered                 # 3
