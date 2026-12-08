@@ -13,6 +13,7 @@ docs/DECISIONS.md의 T-01을 같이 고친다. 따뜻함은 먼저 거르는 조
 - T-19 신발은 가능하면 서로 다르게 (못 채우면 겹쳐도 됨)
 - T-26 아우터는 서로 다르게 (아우터가 없는 구간은 상의 기준)
 - T-52 아우터와 상의가 같은 색이면 뒤로 (세 칸이 다 같으면 더 뒤로)
+- T-55 02 '아우터 × 상의 · 하의'가 '빼기'인 짝은 모든 순위에서 빼고, '기본'은 앞세운다
 - T-33 '멋 레이어드'(따뜻함이 아니라 멋으로 입는 두 겹)는 1순위에 올리지 않음
 - T-40 포인트 색이 든 코디는 1순위에 올리지 않음 (config.POINT_WHERE = "tail"일 때)
 - T-48 상의 두 겹은 1순위에 '기본' 등급만 ('가능'은 2 · 3순위에서)
@@ -26,6 +27,7 @@ from dataclasses import dataclass
 from . import color as color_mod
 from . import config
 from .load import Tables
+from . import outfit as outfit_mod
 from .outfit import Outfit
 from .warmth import OK, Warmth, warmth_fit, warmth_rank
 from .weather import Weather
@@ -39,6 +41,8 @@ class Scored:
     warmth: Warmth
     key: dict
     reasons: tuple[str, ...]
+    # T-55: 02 '아우터 × 상의 · 하의' 등급 (없으면 None). 정렬 키가 아니라 pick이 보는 값이다
+    outer_top: str | None = None
 
     @property
     def sort_key(self) -> tuple:
@@ -64,6 +68,11 @@ class Scored:
     def point_color(self) -> str | None:
         """T-38: 소품 한 칸에 넣은 포인트 색 (5단계가 값으로 표시해 둔다)."""
         return self.outfit.point_color
+
+    @property
+    def outer_top_blocked(self) -> bool:
+        """T-55: 02 '아우터 × 상의 · 하의'가 '빼기'로 적어 둔 짝인가."""
+        return self.outer_top == "빼기"
 
     @property
     def top_layer_grade(self) -> str | None:
@@ -127,8 +136,11 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
     점수를 더하지 않고 기준을 순서대로 비교한다 (T-01). 값은 모두 **작을수록 앞**이라
     '많을수록 좋은' 기준(퍼스널컬러 '추천' 수 · 기본템 수 · 선호 스타일)은 음수로 넣는다.
     """
+    outer_top = outfit_mod.outer_top_grade(tables, outfit)
     key = {
         "pair_grade": 0 if outfit.pair_grade == "기본" else 1,
+        # T-55: 02 '아우터 × 상의' · '아우터 × 하의' — '기본'이 앞 ('빼기'는 pick이 막는다)
+        "outer_top": 0 if outer_top == "기본" else 1,
         "tier2": outfit.tier2_count,          # T-01: 2순위 아이템이 적은 쪽
         "style_caution": outfit.style_caution,
         "wet_light_bottom": _light_bottom(tables, outfit) if wet else 0,
@@ -156,6 +168,8 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
                        f"({warmth.outdoor}) → 같은 조건이면 뒤로 (T-30)")
     if key["pair_grade"] == 0:
         reasons.append("상하의가 '기본' 조합")
+    if outer_top:
+        reasons.append(f"아우터 × 상의 · 하의가 '{outer_top}' 조합 (T-55)")
     reasons.append(f"따뜻함이 목표 한가운데에서 {key['warmth_fit']:.2f} 떨어짐 "
                    f"→ 같은 조건이면 가까운 쪽이 앞 (T-50)")
     if key["tier2"]:
@@ -175,7 +189,7 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
     if outfit.top_layer_grade == "가능":
         reasons.append("상의 두 겹이 '가능' 등급 → 1순위에는 올리지 않는다 (T-48)")
 
-    return Scored(outfit=outfit, warmth=warmth, key=key,
+    return Scored(outfit=outfit, warmth=warmth, key=key, outer_top=outer_top,
                   reasons=tuple(dict.fromkeys(reasons)))
 
 
@@ -186,7 +200,7 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 뒤에는 푸나 마나 결과가 같다 — 2 · 3순위에는 애초에 안 걸리는 제약이다.
 # 아우터를 그다음에 푸는 이유: 한파처럼 쓸 수 있는 아우터가 두세 개뿐인 날이 있다.
 RELAX_ORDER = ("style_layer", "point", "top_layer", "outer", "shoes",
-               "color_signature", "pair")
+               "color_signature", "outer_top", "pair")
 
 
 def pick(scored: list[Scored], weather: Weather | None = None, *,
@@ -220,6 +234,9 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if slot == 0 and "top_layer" not in relaxed and s.top_layer_grade is not None:
             if s.top_layer_grade not in config.TOP_LAYER_FIRST_GRADES:
                 return False                                # T-48
+        if "outer_top" not in relaxed and config.OUTER_TOP_BLOCK_ALL_RANKS:
+            if s.outer_top_blocked:
+                return False                                # T-55: 모든 순위에서
         if "pair" not in relaxed and config.UNIQUE_PAIR_PER_RESULT:
             if s.outfit.pair_id in used_pairs:
                 return False                                # T-04
@@ -244,9 +261,28 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if s.shoe:
             used_shoes.add(s.shoe)
 
+    def warm_rescue(slot: int) -> Scored | None:
+        """T-55: 이 자리에 '적당'이 하나도 없으면, 막아 둔 짝 중 '적당'을 꺼내 쓴다.
+
+        한파에서 '아우터 × 상의'를 막으면 겹쳐 입을 길이 사라져 세 벌이 다 '조금 추움'이
+        된다 (상황 1 · 2). 따뜻함이 먼저라, **대안이 추울 때만** 막은 것을 되돌린다.
+        """
+        if not config.OUTER_TOP_ALLOW_WHEN_COLD:
+            return None
+        strict = next((s for s in ordered if admissible(s, slot=slot)), None)
+        if strict is not None and strict.warmth.outdoor == OK:
+            return None
+        relaxed.append("outer_top")
+        try:
+            return next((s for s in ordered
+                         if admissible(s, slot=slot) and s.warmth.outdoor == OK), None)
+        finally:
+            relaxed.remove("outer_top")
+
     while len(chosen) < count:
         slot = len(chosen)
-        best = next((s for s in ordered if admissible(s, slot=slot)), None)
+        best = warm_rescue(slot) or next(
+            (s for s in ordered if admissible(s, slot=slot)), None)
         if best is not None:
             take(best)
             continue

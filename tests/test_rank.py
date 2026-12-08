@@ -131,6 +131,38 @@ def test_same_color_counts_top_layers(t):
     assert scored(t, mixed).sort_key < scored(t, same).sort_key
 
 
+def test_outer_top_block_and_prefer(t):
+    """T-55: 02 '아우터 × 상의 · 하의' — '빼기'는 모든 순위에서 막고 '기본'은 앞세운다.
+
+    기대값은 표에서 읽는다 (코드에 짝을 적지 않는다). '빼기'라도 그 자리에 '적당'한
+    대안이 하나도 없으면 쓴다 — 한파에서 겹쳐 입을 길이 사라지기 때문이다.
+    """
+    blocked = next(r for r in t.outer_top if r["grade"] == "빼기")
+    basic = next(r for r in t.outer_top if r["grade"] == "기본")
+    assert t.outer_top_grade(blocked["outer"], blocked["partner"]) == "빼기"
+    assert t.outer_top_grade("없는 아우터", "없는 상의") is None     # 표에 없으면 판정 없음
+
+    def made(outer, partner, slot):
+        o = fake(t, "C009", pieces=[(slot, partner), ("outer", outer)],
+                 colors=("검정", "아이보리"))
+        return scored(t, o, temp=8)
+
+    bad = made(blocked["outer"], blocked["partner"],
+               "bottom" if blocked["slot"] == "하의" else "top")
+    good = made(basic["outer"], basic["partner"],
+                "bottom" if basic["slot"] == "하의" else "top")
+    assert bad.outer_top == "빼기" and bad.outer_top_blocked
+    assert good.key["outer_top"] == 0 and not good.outer_top_blocked
+    assert any("T-55" in r for r in bad.reasons)
+
+    # '빼기'는 고를 때 빠진다 — 다른 후보가 있으면
+    plain = scored(t, fake(t, "C009", colors=("네이비", "연청")), temp=8)
+    got = rank.pick([bad, plain], count=1)
+    assert got and got[0] is plain
+    # 혼자뿐이면 제약을 풀어 그것이라도 내보낸다 (빈칸으로 두지 않는다)
+    assert rank.pick([bad], count=1) == [bad]
+
+
 def test_wearable_filters_not_ranks(t):
     """적당 · 조금 추움 · 조금 더움은 통과, 많이 벗어나면 제외 (T-28)."""
     w = weather.read(t, temp_min=18, temp_max=18)
@@ -247,8 +279,13 @@ def test_pick_falls_back_when_not_enough_pairs(t):
 
 
 def test_tier2_is_a_rank_key(t):
-    """T-01: 2순위 아이템이 적은 쪽이 앞. 상하의 등급 다음이다 (T-28로 따뜻함이 빠짐)."""
-    assert config.RANK_KEYS.index("tier2") == 1
+    """T-01: 2순위 아이템이 적은 쪽이 앞. 등급 다음이다 (T-28로 따뜻함이 빠짐).
+
+    T-55로 '아우터 × 상의 · 하의' 등급이 상하의 등급 바로 뒤에 들어와 자리가 한 칸 밀렸다.
+    """
+    keys = list(config.RANK_KEYS)
+    assert keys.index("pair_grade") < keys.index("outer_top") < keys.index("tier2")
+    assert keys.index("tier2") < keys.index("style_caution")
     main = scored(t, fake(t, "C009", tiers=[1, 1]))
     second = scored(t, fake(t, "C009", tiers=[1, 2]))
     assert main.key["tier2"] == 0 and second.key["tier2"] == 1

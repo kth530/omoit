@@ -584,6 +584,30 @@ def acc_temp_readable(rule: str | None) -> bool:
     return False
 
 
+def outer_top_grade(tables: Tables, outfit: Outfit) -> str | None:
+    """이 코디의 아우터 × 상의 · 하의 등급 중 **가장 나쁜 것** (T-55).
+
+    02 '아우터 × 상의' · '아우터 × 하의'를 본다. 아우터가 두 겹이면 두 아우터 다 보고,
+    상의가 두 겹이면 두 상의 다 본다 — 1차 검수 #30('후드 집업 + 두꺼운 니트')의 후드 집업이
+    속 아우터였기 때문이다. 표에 없는 짝은 **판정 없음**(None)이라 지금까지처럼 따뜻함과
+    스타일 궁합만 보고 붙인다.
+    """
+    outers = [p.item.name for p in outfit.pieces if p.slot == "outer"]
+    partners = [p.item.name for p in outfit.pieces
+                if p.slot in ("top", "dress", "bottom")]
+    worst = None
+    for one in outers:
+        for other in partners:
+            grade = tables.outer_top_grade(one, other)
+            if grade == "빼기":
+                return "빼기"
+            if grade and worst is None:
+                worst = grade
+            elif grade == "가능":
+                worst = "가능"
+    return worst
+
+
 def add_accessories(tables: Tables, weather: Weather, outfit: Outfit, cands, *,
                     sex: str) -> Outfit:
     """소품 · 모자 · 레그웨어를 규칙대로 붙인다 (D-10 · D-11 · T-05 · T-06)."""

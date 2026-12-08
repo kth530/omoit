@@ -24,6 +24,7 @@ LibreOffice는 문서를 그대로 들고 있다가 `calculateAll()` 뒤 원래 
           {"op": "set",  "sheet": "기온별 후보", "cell": "F18",
            "kind": "f", "value": "=계산.CS77"},
           {"op": "insert_rows", "sheet": "아우터 두 겹", "at": 28, "count": 1},
+          {"op": "delete_rows", "sheet": "아우터 두 겹", "at": 28, "count": 1},
           {"op": "copy_row",    "sheet": "아우터 두 겹", "src": 27, "dst": 28,
            "last_col": 10}
         ]
@@ -113,6 +114,8 @@ Sub ApplyEdits
         End If
       Case "INSROW"
         oSheet.Rows.insertByIndex(CInt(parts(1)) - 1, CInt(parts(2)))
+      Case "DELROW"
+        oSheet.Rows.removeByIndex(CInt(parts(1)) - 1, CInt(parts(2)))
       Case "COPYROW"
         srcAddr.Sheet = oSheet.RangeAddress.Sheet
         srcAddr.StartRow = CInt(parts(1)) - 1
@@ -183,6 +186,8 @@ def plan_lines(jobs: list[dict]) -> list[str]:
                 sheet = object()
             elif kind == "insert_rows":
                 lines.append(f"INSROW\t{op['at']}\t{op.get('count', 1)}")
+            elif kind == "delete_rows":
+                lines.append(f"DELROW\t{op['at']}\t{op.get('count', 1)}")
             elif kind == "copy_row":
                 lines.append(f"COPYROW\t{op['src']}\t{op['dst']}\t{op.get('last_col', 30)}")
             else:
