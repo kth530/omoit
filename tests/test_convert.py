@@ -17,9 +17,9 @@ BUILD = ROOT / "data" / "build"
 
 def test_items_76(build):
     items = build["01_items"]["items"]
-    assert len(items) == 76
+    assert len(items) == 77        # 반팔 니트 추가 (12/09)
     assert build["01_items"]["order"][0] == "I01"
-    assert build["01_items"]["order"][-1] == "I76"
+    assert build["01_items"]["order"][-1] == "I77"
     # 이름은 엑셀 표기 그대로 ( ' · ' 까지)
     assert items["I47"]["name"] == "코튼 팬츠 · 치노"
     assert items["I76"]["slot"] == "내의"  # 히트텍은 코디에 안 넣는다
@@ -28,7 +28,7 @@ def test_items_76(build):
 def test_item_slots(build):
     counts = Counter(v["slot"] for v in build["01_items"]["items"].values())
     assert counts == {
-        "아우터": 20, "상의": 18, "하의": 15, "신발": 10, "원피스": 4,
+        "아우터": 20, "상의": 19, "하의": 15, "신발": 10, "원피스": 4,
         "레그웨어": 3, "모자": 2, "소품": 2, "이너": 1, "내의": 1,
     }
 
@@ -90,18 +90,18 @@ def test_style_fit_13x13(build):
 
 def test_item_styles_75(build):
     items = build["02_item_styles"]["items"]
-    assert len(items) == 75  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다
+    assert len(items) == 76  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다
     assert "I76" not in items
     assert items["I27"]["styles"] == ["캐주얼", "미니멀", "스트릿", "스포티"]
 
 
 def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
-    assert len(pairs) == 139
+    assert len(pairs) == 147       # 반팔 니트 × 하의 8줄 추가 (12/09)
     # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 27, "가능": 100, "빼기": 12}
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 98, "빼기": 13}
     assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
-    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 135, "원피스": 4}
+    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 143, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
     assert pairs["C009"]["bottom"] == "데님 팬츠"
     assert pairs["C009"]["grade"] == "기본"
@@ -276,16 +276,18 @@ def test_personal_color_rules(build):
 def test_checks_in_meta(build):
     meta = build["_meta"]
     assert meta["checks"]["names"] == {
-        "items_01": 76, "items_02": 75, "colors": 14, "styles": 13,
+        "items_01": 77, "items_02": 76, "colors": 14, "styles": 13,
     }
     assert meta["checks"]["color_matrix"]["mismatches"] == 0
-    # 01 v1.3에서 23~27℃ 아우터 후보 수식을 고쳐 재계산 대조 차이가 0이 됐다 (B3이 사라짐)
-    assert meta["checks"]["temp_bands"]["diffs"] == 0
+    # 01 v1.5에서 '반팔 니트'(I77)를 맨 끝에 붙였는데 '계산' 시트는 아이템 76개 기준이라
+    # '기온별 후보'에 그 줄이 안 들어간다 → B3 4건. 엔진은 '아이템 속성'을 직접 읽어 영향 없다.
+    assert meta["checks"]["temp_bands"]["diffs"] == 4
     codes = Counter(w["code"] for w in meta["warnings"])
     # 02 v1.1에서 이름이 01과 맞아 임시 정규화 경고 B1 · B2도 사라졌다
-    assert codes["B1"] == 0 and codes["B2"] == 0 and codes["B3"] == 0
+    assert codes["B1"] == 0 and codes["B2"] == 0
+    assert codes["B3"] == 4
     # 남은 경고는 03 색조합표의 OPEN_QUESTIONS 항목뿐이다 (OQ-11 ~ OQ-13)
-    assert set(codes) == {"C1", "C2", "C3", "C4", "C5"}
+    assert set(codes) == {"B3", "C1", "C2", "C3", "C4", "C5"}
 
 
 def test_acc_temp_warning(build):
@@ -305,8 +307,8 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 140
-    assert Counter(r["slot"] for r in rows) == {"상의": 128, "하의": 12}
+    assert len(rows) == 155        # 반팔 니트 × 아우터 3줄 추가 (12/09)
+    assert Counter(r["slot"] for r in rows) == {"상의": 143, "하의": 12}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음

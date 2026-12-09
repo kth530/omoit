@@ -11,12 +11,12 @@ def t():
 
 
 def test_items_merged(t):
-    assert len(t.items) == 76
-    assert len(t.items_by_id) == 76
+    assert len(t.items) == 77
+    assert len(t.items_by_id) == 77
     mm = t.items["맨투맨"]
     assert mm.id == "I27"
     assert mm.slot == "상의" and mm.slot_code == "top"
-    assert (mm.temp_min, mm.temp_max, mm.clo) == (9, 19, 0.3)
+    assert (mm.temp_min, mm.temp_max, mm.clo) == (-15, 19, 0.3)   # 01 v1.5
     assert mm.basic is True
     assert mm.styles == ("캐주얼", "미니멀", "스트릿", "스포티")  # 02에서 합쳐짐
     # 히트텍은 스타일이 없다 (코디에 안 넣는다)

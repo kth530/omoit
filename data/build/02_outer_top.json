@@ -1282,6 +1282,156 @@
       "reason": "밀리터리 야상과 여성스러운 상의가 안 맞음"
     },
     {
+      "id": "O141",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O142",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O143",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O144",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O145",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O146",
+      "sheet": "아우터 × 상의",
+      "outer": "겨울 울 코트",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O147",
+      "sheet": "아우터 × 상의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O148",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O149",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O150",
+      "sheet": "아우터 × 상의",
+      "outer": "겨울 울 코트",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O151",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O152",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "태현: 봄 덧입기 레이어드 (12/09)"
+    },
+    {
+      "id": "O153",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "반팔 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    {
+      "id": "O154",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "반팔 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    {
+      "id": "O155",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "반팔 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    {
       "id": "O129",
       "sheet": "아우터 × 하의",
       "outer": "카디건",

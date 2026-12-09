@@ -193,6 +193,11 @@ OUTER_TOP_BLOCK_ALL_RANKS = True
 # 겹칠 길이 사라져서다. 켜 두면 그 6줄만 '빼기'를 쓰고 나머지는 다 막힌다.
 OUTER_TOP_ALLOW_WHEN_COLD = True
 
+# T-58: 덧입는 겉 상의(01 '겹쳐 입기'가 '위에')는 기온을 **속 상의 기준**으로 본다.
+# 최저는 속 상의를 따르고 최고는 둘 중 낮은 쪽. 끄면 T-45 그대로(겉 상의 기준)라
+# 뷔스티에 · 니트 베스트가 봄 · 겨울에 덧입기로 안 나온다.
+OVERLAY_FOLLOWS_INNER_TEMP = True
+
 # T-53: 상의 두 겹의 속 · 겉이 같은 색이면 같은 색 점수를 1 더한다
 # (겹쳐 입은 것이 안 보인다 — 상황 24 · 27 검수).
 SAME_COLOR_COUNTS_TOP_LAYERS = True

@@ -139,7 +139,15 @@
     "C136",
     "C137",
     "C138",
-    "C139"
+    "C139",
+    "C140",
+    "C141",
+    "C142",
+    "C143",
+    "C144",
+    "C145",
+    "C146",
+    "C147"
   ],
   "pairs": {
     "C001": {
@@ -1150,8 +1158,8 @@
       "style_fit": "OK",
       "clo_ref": 0.5,
       "fleece_pairs": [],
-      "grade": "가능",
-      "reason": null
+      "grade": "기본",
+      "reason": "태현: 여름 여성 코디 · 남녀 차이 (2차 검수, 12/09)"
     },
     "C065": {
       "id": "C065",
@@ -1181,8 +1189,8 @@
       "style_fit": "OK",
       "clo_ref": 0.41,
       "fleece_pairs": [],
-      "grade": "가능",
-      "reason": null
+      "grade": "기본",
+      "reason": "태현: 여름 여성 코디 · 남녀 차이 (2차 검수, 12/09)"
     },
     "C067": {
       "id": "C067",
@@ -1297,8 +1305,8 @@
       "style_fit": "OK",
       "clo_ref": 0.4,
       "fleece_pairs": [],
-      "grade": "가능",
-      "reason": null
+      "grade": "기본",
+      "reason": "태현: 여름 여성 코디 · 남녀 차이 (2차 검수, 12/09)"
     },
     "C074": {
       "id": "C074",
@@ -1329,8 +1337,8 @@
       "style_fit": "OK",
       "clo_ref": 0.31,
       "fleece_pairs": [],
-      "grade": "가능",
-      "reason": null
+      "grade": "기본",
+      "reason": "태현: 여름 여성 코디 · 남녀 차이 (2차 검수, 12/09)"
     },
     "C076": {
       "id": "C076",
@@ -2494,6 +2502,130 @@
       "fleece_pairs": [],
       "grade": "가능",
       "reason": "추울 땐 스타킹 · 타이츠 (엔진이 기온 보고 붙임)"
+    },
+    "C140": {
+      "id": "C140",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "슬랙스",
+      "sex": "공용",
+      "styles": [
+        "미니멀"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C141": {
+      "id": "C141",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "코튼 팬츠 · 치노",
+      "sex": "공용",
+      "styles": [
+        "미니멀",
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C142": {
+      "id": "C142",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "데님 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.42,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C143": {
+      "id": "C143",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "미디 · 플리츠 스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "캐주얼",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.31,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C144": {
+      "id": "C144",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "롱스커트",
+      "sex": "여성",
+      "styles": [
+        "미니멀",
+        "페미닌"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.4,
+      "fleece_pairs": [],
+      "grade": "기본",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C145": {
+      "id": "C145",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "반바지",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.25,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C146": {
+      "id": "C146",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "미니 스커트",
+      "sex": "여성",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.27,
+      "fleece_pairs": [],
+      "grade": "가능",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
+    },
+    "C147": {
+      "id": "C147",
+      "kind": "상하의",
+      "top": "반팔 니트",
+      "bottom": "트레이닝 · 조거 팬츠",
+      "sex": "공용",
+      "styles": [
+        "캐주얼"
+      ],
+      "style_fit": "OK",
+      "clo_ref": 0.45,
+      "fleece_pairs": [],
+      "grade": "빼기",
+      "reason": "태현: 반팔 니트 추가 (2차 검수 #96, 12/09)"
     }
   }
 }
