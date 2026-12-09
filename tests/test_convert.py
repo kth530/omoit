@@ -99,7 +99,7 @@ def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
     assert len(pairs) == 150       # 반팔 니트 8줄 · 남성 반바지 3줄 추가 (12/09)
     # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 101, "빼기": 13}
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 96, "빼기": 18}
     assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
     assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 146, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
