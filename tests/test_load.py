@@ -29,14 +29,16 @@ def test_display_name_and_search(t):
     stocking = t.items["스타킹 · 타이츠"]
     assert stocking.name == "스타킹 · 타이츠"
     assert stocking.display_name == "스타킹"
-    assert stocking.search_text("검정") == "검정 스타킹"
+    # T-58 ⑬: 검색할 때만 색 이름을 바꾼다 (표의 이름은 그대로 '검정')
+    assert stocking.search_text("검정") == "블랙 스타킹"
+    assert stocking.search_text("네이비") == "네이비 스타킹"   # 사전에 없으면 그대로
     # T-10: 린넨 · 쿨은 앞에 '린넨'
     shirt = t.items["셔츠"]
     assert shirt.has_cool is True
     assert shirt.search_text("흰색") == "흰색 셔츠"
     assert shirt.search_text("흰색", cool=True) == "흰색 린넨 셔츠"
     # 기모는 별도 아이템이라 자기 검색어를 쓴다
-    assert t.items["기모 맨투맨"].search_text("검정") == "검정 기모 맨투맨"
+    assert t.items["기모 맨투맨"].search_text("검정") == "블랙 기모 맨투맨"
 
 
 def test_bands_and_params(t):

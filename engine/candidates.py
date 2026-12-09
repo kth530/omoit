@@ -82,6 +82,8 @@ def wearable(item: Item, *, sex: str, wet: bool) -> str | None:
     """성별 · 비 · 눈 · 생존템으로 빼야 하면 그 이유를, 쓸 수 있으면 None."""
     if item.slot in NOT_WORN:
         return "코디에 넣지 않는 칸 (D-11)"
+    if not item.use:
+        return "01 '추천에 쓰기'가 X — 표에는 두고 추천에서만 뺀다 (T-58 ⑫)"
     if item.name in config.SURVIVAL_OUTERS:
         return "생존템 — 코디 추천 대상이 아니다 (T-27)"
     if item.sex != "공용" and item.sex != sex:

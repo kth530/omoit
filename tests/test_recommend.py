@@ -38,7 +38,9 @@ def test_every_item_has_color_and_search(result):
         for item in outfit["items"]:
             assert item["color"], item
             assert item["search"], item
-            assert item["search"].startswith(item["color"])
+            # 검색어는 색 이름을 바꿔 쓸 수 있다 (T-58 ⑬)
+            head = config.SEARCH_COLOR_NAME.get(item["color"], item["color"])
+            assert item["search"].startswith(head)
             assert item["clo"] is not None
 
 
