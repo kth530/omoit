@@ -97,11 +97,11 @@ def test_item_styles_75(build):
 
 def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
-    assert len(pairs) == 147       # 반팔 니트 × 하의 8줄 추가 (12/09)
+    assert len(pairs) == 150       # 반팔 니트 8줄 · 남성 반바지 3줄 추가 (12/09)
     # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 98, "빼기": 13}
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 101, "빼기": 13}
     assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
-    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 143, "원피스": 4}
+    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 146, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
     assert pairs["C009"]["bottom"] == "데님 팬츠"
     assert pairs["C009"]["grade"] == "기본"
@@ -281,11 +281,11 @@ def test_checks_in_meta(build):
     assert meta["checks"]["color_matrix"]["mismatches"] == 0
     # 01 v1.5에서 '반팔 니트'(I77)를 맨 끝에 붙였는데 '계산' 시트는 아이템 76개 기준이라
     # '기온별 후보'에 그 줄이 안 들어간다 → B3 4건. 엔진은 '아이템 속성'을 직접 읽어 영향 없다.
-    assert meta["checks"]["temp_bands"]["diffs"] == 4
+    assert meta["checks"]["temp_bands"]["diffs"] == 3
     codes = Counter(w["code"] for w in meta["warnings"])
     # 02 v1.1에서 이름이 01과 맞아 임시 정규화 경고 B1 · B2도 사라졌다
     assert codes["B1"] == 0 and codes["B2"] == 0
-    assert codes["B3"] == 4
+    assert codes["B3"] == 3
     # 남은 경고는 03 색조합표의 OPEN_QUESTIONS 항목뿐이다 (OQ-11 ~ OQ-13)
     assert set(codes) == {"B3", "C1", "C2", "C3", "C4", "C5"}
 
@@ -307,15 +307,15 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 155        # 반팔 니트 × 아우터 3줄 추가 (12/09)
-    assert Counter(r["slot"] for r in rows) == {"상의": 143, "하의": 12}
+    assert len(rows) == 159        # 셔츠 재킷 규칙 4줄 추가 (12/09)
+    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 15}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음
     # 아이템 이름이 01과 맞는지 (틀리면 엔진이 조용히 못 찾는다)
     names = set(build["01_items"]["items"]) if isinstance(build["01_items"], dict) else set()
     bottoms = {r["partner"] for r in rows if r["slot"] == "하의"}
-    assert bottoms == {"반바지"}
+    assert bottoms == {"반바지", "미디 · 플리츠 스커트", "롱스커트", "미니 스커트"}
 
 
 def test_data_versions_match_decisions(build):

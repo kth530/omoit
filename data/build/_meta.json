@@ -11,12 +11,12 @@
     {
       "file": "data/source/01_weather_items.xlsx",
       "table": "옷 · 날씨표",
-      "sha256": "10906acd08ecb1db305bb0db5e47627effad2e249ce599aaa83a4782dede2677"
+      "sha256": "c5bbef29eda9126307bde7e0a94c1dcac477e1ef7408d33f9d3cb994f7037c92"
     },
     {
       "file": "data/source/02_outfit_combos.xlsx",
       "table": "옷 조합표",
-      "sha256": "602b72742612fa561cb7628fa06f4667115aca3c82e024790d5ae621105930fc"
+      "sha256": "9712a405ba4a2002da75dc62603948b95127a9b741b9f27ff861c1a27eae4bbb"
     },
     {
       "file": "data/source/03_color_pairs.xlsx",
@@ -38,7 +38,7 @@
     },
     "temp_bands": {
       "bands": 11,
-      "diffs": 4
+      "diffs": 3
     },
     "color_matrix": {
       "pairs": 91,
@@ -68,11 +68,7 @@
     },
     {
       "code": "B3",
-      "message": "01 '기온별 후보' 재계산 대조: 17~19℃ 2순위: 시트에 없음 — 반팔 니트"
-    },
-    {
-      "code": "B3",
-      "message": "01 '기온별 후보' 재계산 대조: 20~22℃ 1순위: 시트에 없음 — 반팔 니트"
+      "message": "01 '기온별 후보' 재계산 대조: 20~22℃ 2순위: 시트에 없음 — 반팔 니트"
     },
     {
       "code": "B3",

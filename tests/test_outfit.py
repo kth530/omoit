@@ -587,10 +587,12 @@ def test_cap_not_on_formal(t):
     done = outfit_mod.add_accessories(t, w, formal, c, sex="공용")
     assert "볼캡" not in done.item_names                # D-11: 포멀 · 댄디 제외
 
-    casual = next(p for p in pairs
+    # 반팔 × 반바지는 12/09에 성별로 나뉘었다 (남성 '가능' · 여성 '기본' — T-58 ⑥)
+    women = outfit_mod.build_pairs(t, w, c, sex="여성")
+    casual = next(p for p in women
                   if p.first("top") and p.first("top").item.name == "반소매 티셔츠"
                   and p.first("bottom") and p.first("bottom").item.name == "반바지")
-    assert "볼캡" in outfit_mod.add_accessories(t, w, casual, c, sex="공용").item_names
+    assert "볼캡" in outfit_mod.add_accessories(t, w, casual, c, sex="여성").item_names
 
     # T-54: 그 기온 밖에서는 붙지 않는다 (추울 때는 비니가 맡는다)
     cold_w, cold_c = setup(t, 14, 18)
