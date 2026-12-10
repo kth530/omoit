@@ -18,7 +18,9 @@ docs/DECISIONS.md의 T-01을 같이 고친다. 따뜻함은 먼저 거르는 조
 - T-26 아우터는 서로 다르게 (아우터가 없는 구간은 상의 기준)
 - T-57 겉 상의도 서로 다르게 (못 채우면 겹쳐도 된다)
 - T-52 아우터와 상의가 같은 색이면 뒤로 (세 칸이 다 같으면 더 뒤로)
-- T-59 자리마다 스타일 하나 (그 스타일 가점으로 다시 줄 세운다)
+- T-59 카드마다 스타일 하나 (그 스타일 가점으로 다시 줄 세운다)
+- T-63 카드 스타일에 맞는 아우터 · 신발이 있으면 안 맞는 것은 그 카드에서 쓰지 않는다
+- T-63 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로
 - T-55 02 '아우터 × 상의 · 하의'가 '빼기'인 짝은 모든 순위에서 빼고, '기본'은 앞세운다
 - T-33 '멋 레이어드'(따뜻함이 아니라 멋으로 입는 두 겹)는 1순위에 올리지 않음
 - T-40 포인트 색이 든 코디는 첫 자리에 올리지 않음 (config.POINT_WHERE = "tail"일 때)
@@ -59,11 +61,22 @@ class Scored:
         만들지 않고 정렬 키만 갈아 끼우려는 것이다 (한 상황에 코디가 수천 개다).
         """
         hits = _pref_style_count(self.outfit, (style,))
-        key = dict(self.key, pref_style=-hits)
+        key = dict(self.key, pref_style=-hits,
+                   style_slot=_style_slot_miss(self.outfit, style))
         reason = (f"이 자리는 '{style}' — 그 스타일이 {hits}칸에 붙음 (T-59)" if hits
                   else f"이 자리는 '{style}' — 그 스타일이 붙은 칸은 없음 (T-59)")
         reasons = tuple(r for r in self.reasons if "(T-02)" not in r) + (reason,)
         return replace(self, key=key, reasons=reasons, slot_style=style)
+
+    def slot_fits(self, style: str, slot: str) -> bool:
+        """그 칸(아우터 · 신발)이 이 스타일에 붙어 있나 (OQ-21 ①-d).
+
+        아우터는 **겉에 보이는 것**만 본다 (속 아우터까지 요구하면 겹쳐 입을 길이 막힌다).
+        그 칸이 아예 없으면 True — 막을 이유가 없다.
+        """
+        pieces = [p for p in self.outfit.pieces
+                  if p.slot == slot and not (slot == "outer" and p.role == "outer2")]
+        return all(style in p.item.styles for p in pieces)
 
     @property
     def style_hits(self) -> int:
@@ -167,9 +180,24 @@ def _pref_style_count(outfit: Outfit, styles) -> int:
     return sum(1 for p in outfit.pieces if wanted & set(p.item.styles))
 
 
+def _style_slot_miss(outfit: Outfit, style: str) -> int:
+    """OQ-21: 자리 스타일이 **안 붙은** 아우터 · 신발 칸 수 (작을수록 앞).
+
+    02 '아이템 스타일'을 그대로 쓴다 — 표를 새로 만들지 않는 ① 안이다.
+    포멀 자리에 후드 집업이 오는 것은 스타일이 **정렬 가점으로만** 걸려서다 (2차 검수 #121).
+    """
+    if not config.STYLE_SLOT_FIT:
+        return 0
+    return sum(1 for p in outfit.pieces
+               if p.slot in config.STYLE_SLOT_FIT_SLOTS and style not in p.item.styles)
+
+
 def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
-          wet: bool, pref_styles=()) -> Scored:
+          wet: bool, pref_styles=(), outer_need: str | None = None) -> Scored:
     """색까지 입힌 코디 + 따뜻함 판정 → 정렬 값과 이유를 붙인 Scored.
+
+    outer_need는 01 '기온별 후보'의 아우터 필요도다 (T-63) — '필수 · 권장'이면
+    아우터 없는 코디를 뒤로 보낸다. 안 주면 그 기준을 쓰지 않는다.
 
     점수를 더하지 않고 기준을 순서대로 비교한다 (T-01). 값은 모두 **작을수록 앞**이라
     '많을수록 좋은' 기준(퍼스널컬러 '추천' 수 · 기본템 수 · 선호 스타일)은 음수로 넣는다.
@@ -181,6 +209,11 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
         "outer_top": 0 if outer_top == "기본" else 1,
         # T-59(A-1b): 자리 스타일 가점은 등급 바로 뒤 (순서의 원본은 config.RANK_KEYS)
         "pref_style": -_pref_style_count(outfit, pref_styles),
+        # T-63: 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로
+        "no_outer": int(not outfit.has_outer
+                        and outer_need in config.OUTER_NEED_WANTS_OUTER),
+        # OQ-21: 자리 스타일이 정해진 뒤에 with_style()이 채운다 (여기서는 0)
+        "style_slot": 0,
         "tier2": outfit.tier2_count,          # T-01: 2순위 아이템이 적은 쪽
         "style_caution": outfit.style_caution,
         "wet_light_bottom": _light_bottom(tables, outfit) if wet else 0,
@@ -240,20 +273,23 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 아우터를 그다음에 푸는 이유: 한파처럼 쓸 수 있는 아우터가 두세 개뿐인 날이 있다.
 # '빼기'(T-55)는 **맨 마지막**에 푼다 — 사람이 "이 조합은 아니다"라고 적어 둔 것이라
 # 다양성 규칙(상의 · 아우터 · 색 묶음 · 조합 ID)을 다 포기한 뒤에야 쓴다.
-RELAX_ORDER = ("style_layer", "point", "top_layer", "outer", "top", "shoes",
-               "color_signature", "pair", "outer_top")
+RELAX_ORDER = ("style_layer", "point", "top_layer", "style_shoe", "style_outer",
+               "outer", "top", "shoes", "color_signature", "pair", "outer_top")
 
 
 def pick(scored: list[Scored], weather: Weather | None = None, *,
          count: int | None = None,
-         slot_styles: tuple[str, ...] | None = None) -> list[Scored]:
+         slot_styles: tuple[str, ...] | None = None,
+         claim_order: tuple[int, ...] | None = None) -> list[Scored]:
     """줄 세우고 자리 N개. 자리마다 후보 전체를 다시 훑는다.
 
     한 번만 훑으면 '막힌 후보'가 목록에서 어디 있었는지에 따라 결과가 달라진다.
     제약을 다 지켜 못 채우면 RELAX_ORDER 순서로 하나씩 풀어 채운다.
 
-    slot_styles를 받으면 **자리마다 그 스타일로 다시 줄 세운다** (T-59). 자리 수는
-    스타일 수가 된다. 다양성 규칙은 자리가 달라도 그대로 지킨다 (12/09 결정).
+    slot_styles를 받으면 **카드마다 그 스타일로 다시 줄 세운다** (T-59). 카드 수는
+    스타일 수가 된다. 다양성 규칙은 카드가 달라도 그대로 지킨다 (12/09 결정).
+    claim_order는 **고르는 순서**다 (T-63) — 화면 순서는 그대로 두고, 쓸 아우터가 적은
+    카드가 먼저 고르게 한다.
     """
     count = (config.OUTFIT_COUNT if count is None else count) if not slot_styles \
         else len(slot_styles)
@@ -264,10 +300,25 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
                if slot_styles else None)
 
     def pool(slot: int) -> list[Scored]:
-        """이 자리에서 훑을 목록 (자리 스타일이 있으면 그 스타일로 줄 세운 것)."""
+        """이 카드에서 훑을 목록 (카드 스타일이 있으면 그 스타일로 줄 세운 것)."""
         if by_slot is None:
             return ordered
         return by_slot[min(slot, len(by_slot) - 1)]
+
+    fit_cache: dict[tuple[int, str], bool] = {}
+
+    def has_fit(slot: int, piece_slot: str) -> bool:
+        """이 카드 스타일에 맞는 아우터 · 신발이 후보에 **있나** (OQ-21 ①-d).
+
+        없으면 거르지 않는다 — 그 기온에 그 스타일 아우터가 아예 없는 날이 있다
+        (스포티 8℃ 이하 · 프레피 12℃ 이하 · 걸리시 16℃ 이하).
+        """
+        key = (slot, piece_slot)
+        if key not in fit_cache:
+            style = slot_styles[slot] if slot_styles else None
+            fit_cache[key] = bool(style) and any(
+                s.slot_fits(style, piece_slot) for s in pool(slot))
+        return fit_cache[key]
 
     chosen: list[Scored] = []
     used_pairs: set[str] = set()
@@ -309,10 +360,18 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if "top" not in relaxed and config.PREFER_UNIQUE_TOP:
             if s.top_key is not None and s.top_key in used_tops:
                 return False                                # T-57
+        # OQ-21 ①-d: 그 카드 스타일에 맞는 아우터 · 신발이 풀에 있을 때만 거른다
+        if s.slot_style is not None:
+            if ("style_outer" not in relaxed and config.STYLE_SLOT_OUTER_FILTER
+                    and has_fit(slot, "outer") and not s.slot_fits(s.slot_style, "outer")):
+                return False
+            if ("style_shoe" not in relaxed and config.STYLE_SLOT_SHOE_FILTER
+                    and has_fit(slot, "shoes") and not s.slot_fits(s.slot_style, "shoes")):
+                return False
         return True
 
     def take(s: Scored) -> None:
-        """고른 코디를 결과에 넣고, 다음 자리에서 겹치지 않게 쓴 값들을 기록한다."""
+        """고른 코디를 기록하고, 다음 카드에서 겹치지 않게 쓴 값들을 남긴다."""
         chosen.append(s)
         used_pairs.add(s.outfit.pair_id)
         used_shapes.add(s.outfit.item_names)
@@ -370,34 +429,39 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         finally:
             relaxed.remove("outer_top")
 
-    while len(chosen) < count:
-        slot = len(chosen)
-        best = warm_rescue(slot) or next(
-            (s for s in pool(slot) if admissible(s, slot=slot)), None)
-        if best is not None:
-            take(best)
-            continue
-        # 이 자리를 채울 후보가 없다 → **막고 있는 제약**을 하나 푼다.
-        # 순서대로 눈감아 보고 **그것만 풀어도 자리가 채워지는** 첫 번째를 고른다.
-        # 고정 순서로 풀면 안 막고 있던 규칙까지 같이 버린다 — 한파처럼 쓸 아우터가
-        # 하나뿐인 날 상의 다양성(T-57)이 먼저 날아갔다.
-        nxt = None
-        for name in RELAX_ORDER:
-            if name in relaxed:
-                continue
-            relaxed.append(name)
-            try:
-                if any(admissible(s, slot=slot) for s in pool(slot)):
-                    nxt = name
-                    break
-            finally:
-                relaxed.remove(name)
-        if nxt is None:      # 하나만 풀어서는 안 된다 → 순서대로 하나 더 푼다
-            nxt = next((name for name in RELAX_ORDER if name not in relaxed), None)
-        if nxt is None:
-            break
-        relaxed.append(nxt)
-    return chosen
+    # T-63: 고르는 **순서**는 claim_order가 정하고, 화면 순서는 그대로다 (카드 번호 유지).
+    # 쓸 아우터가 적은 스타일 카드가 먼저 고르지 않으면, 앞 카드가 그 아우터를 먼저 가져가
+    # 아우터 다양성(T-26) 때문에 포멀 카드에 후드 집업이 남는다 (2차 검수 #121).
+    picked: dict[int, Scored] = {}
+    for slot in (list(claim_order) if claim_order else list(range(count))):
+        while True:
+            best = warm_rescue(slot) or next(
+                (s for s in pool(slot) if admissible(s, slot=slot)), None)
+            if best is not None:
+                take(best)
+                picked[slot] = best
+                break
+            # 이 카드를 채울 후보가 없다 → **막고 있는 제약**을 하나 푼다.
+            # 순서대로 눈감아 보고 **그것만 풀어도 카드가 채워지는** 첫 번째를 고른다.
+            # 고정 순서로 풀면 안 막고 있던 규칙까지 같이 버린다 — 한파처럼 쓸 아우터가
+            # 하나뿐인 날 상의 다양성(T-57)이 먼저 날아갔다.
+            nxt = None
+            for name in RELAX_ORDER:
+                if name in relaxed:
+                    continue
+                relaxed.append(name)
+                try:
+                    if any(admissible(s, slot=slot) for s in pool(slot)):
+                        nxt = name
+                        break
+                finally:
+                    relaxed.remove(name)
+            if nxt is None:  # 하나만 풀어서는 안 된다 → 순서대로 하나 더 푼다
+                nxt = next((name for name in RELAX_ORDER if name not in relaxed), None)
+            if nxt is None:
+                break
+            relaxed.append(nxt)
+    return [picked[slot] for slot in sorted(picked)]
 
 
 # ------------------------------------------- T-59: 자리에 넣을 스타일 고르기
@@ -468,3 +532,20 @@ def choose_slot_styles(tables: Tables, cands: dict, *, sex: str,
             -supply.get(style, 0),
             order[style])))
     return tuple(chosen)
+
+
+def claim_order(tables: Tables, cands: dict, styles: tuple[str, ...]) -> tuple[int, ...]:
+    """스타일 카드가 **고를 순서** (T-63) — 쓸 아우터 · 신발이 적은 카드부터.
+
+    화면 순서는 바꾸지 않는다. 늦게 고르는 카드는 앞 카드가 쓴 아우터를 못 쓰므로
+    (T-26), 선택지가 적은 스타일(포멀 · 걸리시 · 프레피)이 먼저 골라야 한다.
+    """
+    if not config.STYLE_SCARCE_FIRST:
+        return tuple(range(len(styles)))
+
+    def supply(style: str, slot: str) -> int:
+        return sum(1 for c in cands.get(slot, []) if style in c.item.styles)
+
+    return tuple(sorted(range(len(styles)),
+                        key=lambda i: (supply(styles[i], "outer"),
+                                       supply(styles[i], "shoes"), i)))

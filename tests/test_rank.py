@@ -424,13 +424,15 @@ def test_outer_key_falls_back_to_top(t):
 
 
 def test_relax_order_starts_with_first_slot_rules(t):
-    """1순위 자리만 막는 제약(T-33 멋 레이어드 · T-40 포인트 · T-48 두 겹 등급)을 먼저 푼다.
+    """첫 카드만 막는 제약(T-33 멋 레이어드 · T-40 포인트 · T-48 두 겹 등급)을 먼저 푼다.
 
-    1순위 자리는 다른 제약이 아직 아무것도 안 걸려 있어(쓴 것이 없다) 이 둘만이
-    그 자리를 막을 수 있다. 아우터가 그다음인 이유: 한파엔 쓸 수 있는 아우터가
-    두셋뿐인 날이 있다.
+    첫 카드는 다른 제약이 아직 아무것도 안 걸려 있어(쓴 것이 없다) 이 셋만이
+    그 카드를 막을 수 있다. 그다음은 **스타일에 맞는 신발 · 아우터**(T-63)다 —
+    선택지가 적어서(스포티 신발 1개 · 걸리시 1개) 가장 먼저 막힌다.
+    아우터 다양성(T-26)이 그다음인 이유: 한파엔 쓸 수 있는 아우터가 두셋뿐인 날이 있다.
     """
-    assert rank.RELAX_ORDER[:4] == ("style_layer", "point", "top_layer", "outer")
+    assert rank.RELAX_ORDER[:6] == ("style_layer", "point", "top_layer",
+                                    "style_shoe", "style_outer", "outer")
     assert "practical" not in rank.RELAX_ORDER
 
 
@@ -636,3 +638,46 @@ def test_slot_styles_change_what_each_slot_shows(t):
     # 자리마다 그 스타일 가점이 매겨져 있다
     for s in picked:
         assert s.key["pref_style"] == -rank._pref_style_count(s.outfit, (s.slot_style,))
+
+
+def test_style_filter_keeps_only_matching_outer(t):
+    """T-63: 카드 스타일에 맞는 아우터가 있으면 안 맞는 것은 그 카드에서 안 쓴다.
+
+    02 '아이템 스타일'을 그대로 쓴다 — 표를 새로 만들지 않는다. 포멀 카드에 후드 집업이
+    오는 것은 스타일이 **정렬 가점으로만** 걸려서였다 (2차 검수 #121).
+    """
+    assert config.STYLE_SLOT_OUTER_FILTER and config.STYLE_SLOT_SHOE_FILTER
+    s = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
+                                          ("outer", "후드 집업")]))
+    assert "포멀" not in t.items["후드 집업"].styles
+    assert not s.with_style("포멀").slot_fits("포멀", "outer")
+    assert s.with_style("캐주얼").slot_fits("캐주얼", "outer")
+    # 속 아우터는 보지 않는다 (겹쳐 입을 길을 막지 않는다)
+    two = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
+                                            ("outer", "겨울 울 코트")]))
+    assert two.with_style("포멀").slot_fits("포멀", "outer")
+
+
+def test_claim_order_lets_scarce_styles_pick_first(t):
+    """T-63: 쓸 아우터가 적은 카드가 먼저 고른다 (화면 순서는 그대로)."""
+    from engine import candidates
+    w = weather.read(t, temp_min=14, temp_max=18)
+    cands = candidates.collect_with_legwear(t, w, sex="여성")
+    styles = ("캐주얼", "포멀")                      # 캐주얼이 아우터가 훨씬 많다
+    assert rank.claim_order(t, cands, styles) == (1, 0)
+    # 끄면 화면 순서대로 고른다
+    config.STYLE_SCARCE_FIRST = False
+    try:
+        assert rank.claim_order(t, cands, styles) == (0, 1)
+    finally:
+        config.STYLE_SCARCE_FIRST = True
+
+
+def test_no_outer_goes_back_when_outer_is_wanted(t):
+    """T-63: 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로."""
+    o = fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스")])
+    w = weather.read(t, temp_min=14, temp_max=18)
+    warm = warmth_mod.judge(t, w, o)
+    assert rank.score(t, o, warm, wet=False, outer_need="권장").key["no_outer"] == 1
+    assert rank.score(t, o, warm, wet=False, outer_need="없음").key["no_outer"] == 0
+    assert rank.score(t, o, warm, wet=False).key["no_outer"] == 0     # 안 주면 안 본다
