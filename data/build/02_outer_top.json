@@ -1,0 +1,1405 @@
+{
+  "_sheet": "아우터 × 상의 · 아우터 × 하의",
+  "rows": [
+    {
+      "id": "O01",
+      "sheet": "아우터 × 상의",
+      "outer": "숏패딩",
+      "partner": "기모 맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "겨울 데일리 정석 (기모 상의 · 두꺼운 니트)"
+    },
+    {
+      "id": "O02",
+      "sheet": "아우터 × 상의",
+      "outer": "숏패딩",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "겨울 데일리 정석 (기모 상의 · 두꺼운 니트)"
+    },
+    {
+      "id": "O03",
+      "sheet": "아우터 × 상의",
+      "outer": "숏패딩",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "겨울 데일리 정석 (기모 상의 · 두꺼운 니트)"
+    },
+    {
+      "id": "O04",
+      "sheet": "아우터 × 상의",
+      "outer": "무스탕",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.11): 모피의 과감함도 후디가 부드럽게 연결 · 니트 · 터틀넥은 무스탕 정석"
+    },
+    {
+      "id": "O05",
+      "sheet": "아우터 × 상의",
+      "outer": "무스탕",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.11): 모피의 과감함도 후디가 부드럽게 연결 · 니트 · 터틀넥은 무스탕 정석"
+    },
+    {
+      "id": "O06",
+      "sheet": "아우터 × 상의",
+      "outer": "무스탕",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.11): 모피의 과감함도 후디가 부드럽게 연결 · 니트 · 터틀넥은 무스탕 정석"
+    },
+    {
+      "id": "O07",
+      "sheet": "아우터 × 상의",
+      "outer": "겨울 울 코트",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "코트 안 니트 · 터틀넥 = 겨울 코트 정석"
+    },
+    {
+      "id": "O08",
+      "sheet": "아우터 × 상의",
+      "outer": "겨울 울 코트",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "코트 안 니트 · 터틀넥 = 겨울 코트 정석"
+    },
+    {
+      "id": "O09",
+      "sheet": "아우터 × 상의",
+      "outer": "겨울 울 코트",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "엘르(25.11.30): 코트 · 후디 · 볼캡 = 겨울 스트리트 기본 구조 · 엘르(12/02) · 보그(25.11) — 유행이 강해 기본으로 올릴지 검토"
+    },
+    {
+      "id": "O10",
+      "sheet": "아우터 × 상의",
+      "outer": "경량 패딩",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "데일리 · 스포티한 패딩과 여성스러운 상의가 안 맞음"
+    },
+    {
+      "id": "O11",
+      "sheet": "아우터 × 상의",
+      "outer": "경량 패딩",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "데일리 · 스포티한 패딩과 여성스러운 상의가 안 맞음"
+    },
+    {
+      "id": "O12",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O13",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O14",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O15",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O16",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O17",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O18",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#47): 플리스는 데일리, 니트 · 셔츠는 꾸민 캐주얼이라 결이 다름"
+    },
+    {
+      "id": "O19",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "디에디트: 플리스 안에는 아무 티셔츠를 입어도 좋다 — 티 · 맨투맨 · 후드"
+    },
+    {
+      "id": "O20",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "디에디트: 플리스 안에는 아무 티셔츠를 입어도 좋다 — 티 · 맨투맨 · 후드"
+    },
+    {
+      "id": "O21",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "기모 맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "디에디트: 플리스 안에는 아무 티셔츠를 입어도 좋다 — 티 · 맨투맨 · 후드"
+    },
+    {
+      "id": "O22",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "디에디트: 플리스 안에는 아무 티셔츠를 입어도 좋다 — 티 · 맨투맨 · 후드"
+    },
+    {
+      "id": "O23",
+      "sheet": "아우터 × 상의",
+      "outer": "플리스",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "디에디트: 플리스 안에는 아무 티셔츠를 입어도 좋다 — 티 · 맨투맨 · 후드"
+    },
+    {
+      "id": "O24",
+      "sheet": "아우터 × 상의",
+      "outer": "가죽 재킷",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "엘르(10/13): 후드 티에 가죽 재킷 · 얼루어(12/03): 가죽 재킷 아래 후드 · 터틀넥은 가죽 재킷 정석"
+    },
+    {
+      "id": "O25",
+      "sheet": "아우터 × 상의",
+      "outer": "가죽 재킷",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "엘르(10/13): 후드 티에 가죽 재킷 · 얼루어(12/03): 가죽 재킷 아래 후드 · 터틀넥은 가죽 재킷 정석"
+    },
+    {
+      "id": "O26",
+      "sheet": "아우터 × 상의",
+      "outer": "가죽 재킷",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "엘르(10/13): 후드 티에 가죽 재킷 · 얼루어(12/03): 가죽 재킷 아래 후드 · 터틀넥은 가죽 재킷 정석"
+    },
+    {
+      "id": "O27",
+      "sheet": "아우터 × 상의",
+      "outer": "가죽 재킷",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "엘르(10/13): 후드 티에 가죽 재킷 · 얼루어(12/03): 가죽 재킷 아래 후드 · 터틀넥은 가죽 재킷 정석"
+    },
+    {
+      "id": "O28",
+      "sheet": "아우터 × 상의",
+      "outer": "가죽 재킷",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "엘르(10/13): 후드 티에 가죽 재킷 · 얼루어(12/03): 가죽 재킷 아래 후드 · 터틀넥은 가죽 재킷 정석"
+    },
+    {
+      "id": "O29",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#52): 트렌치를 벗었는데 반팔이면 별로"
+    },
+    {
+      "id": "O30",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "카라 · 피케 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#52): 트렌치를 벗었는데 반팔이면 별로"
+    },
+    {
+      "id": "O31",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "반소매 셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#52): 트렌치를 벗었는데 반팔이면 별로"
+    },
+    {
+      "id": "O32",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "민소매 · 나시 (여성)",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#52): 트렌치를 벗었는데 반팔이면 별로"
+    },
+    {
+      "id": "O33",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "크롭 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#52): 트렌치를 벗었는데 반팔이면 별로"
+    },
+    {
+      "id": "O34",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트렌치 안 셔츠 · 니트 · 긴팔 티 = 봄가을 정석"
+    },
+    {
+      "id": "O35",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트렌치 안 셔츠 · 니트 · 긴팔 티 = 봄가을 정석"
+    },
+    {
+      "id": "O36",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트렌치 안 셔츠 · 니트 · 긴팔 티 = 봄가을 정석"
+    },
+    {
+      "id": "O37",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트렌치 안 셔츠 · 니트 · 긴팔 티 = 봄가을 정석"
+    },
+    {
+      "id": "O38",
+      "sheet": "아우터 × 상의",
+      "outer": "트렌치코트",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "하퍼스(11/12): 트렌치코트에 후디 레이어드 — 기본으로 올릴지 검토"
+    },
+    {
+      "id": "O39",
+      "sheet": "아우터 × 상의",
+      "outer": "블루종 · MA-1",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "태현(#52): 블루종(MA-1) + 반팔은 괜찮다"
+    },
+    {
+      "id": "O40",
+      "sheet": "아우터 × 상의",
+      "outer": "블루종 · MA-1",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "얼루어(12/03): 봄버 재킷 아래 후드 · 하퍼스(11/12): 항공 재킷과 후디 · 엘르(10/13): 봄버와 후드 티 궁합"
+    },
+    {
+      "id": "O41",
+      "sheet": "아우터 × 상의",
+      "outer": "블루종 · MA-1",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "얼루어(12/03): 봄버 재킷 아래 후드 · 하퍼스(11/12): 항공 재킷과 후디 · 엘르(10/13): 봄버와 후드 티 궁합"
+    },
+    {
+      "id": "O42",
+      "sheet": "아우터 × 상의",
+      "outer": "블루종 · MA-1",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "얼루어(12/03): 봄버 재킷 아래 후드 · 하퍼스(11/12): 항공 재킷과 후디 · 엘르(10/13): 봄버와 후드 티 궁합"
+    },
+    {
+      "id": "O43",
+      "sheet": "아우터 × 상의",
+      "outer": "블루종 · MA-1",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "얼루어(12/03): 봄버 재킷 아래 후드 · 하퍼스(11/12): 항공 재킷과 후디 · 엘르(10/13): 봄버와 후드 티 궁합"
+    },
+    {
+      "id": "O44",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#51): 후드 집업 + 셔츠는 아무리 봐도 어색"
+    },
+    {
+      "id": "O45",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#30): 후드 집업 + 두꺼운 니트 매칭이 너무 별로"
+    },
+    {
+      "id": "O46",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O47",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O48",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O49",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O50",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드가 두 개 겹침"
+    },
+    {
+      "id": "O51",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드가 두 개 겹침"
+    },
+    {
+      "id": "O52",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "두꺼운 니트(#30)보다는 덜 어색 — 빼기로 내릴지 검토"
+    },
+    {
+      "id": "O53",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O54",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O55",
+      "sheet": "아우터 × 상의",
+      "outer": "후드 집업",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O56",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#51): 후드 집업 + 셔츠는 아무리 봐도 어색"
+    },
+    {
+      "id": "O57",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#30): 후드 집업 + 두꺼운 니트 매칭이 너무 별로"
+    },
+    {
+      "id": "O58",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O59",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O60",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O61",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티한 집업과 단정한 상의가 안 맞음 (#30 · #51과 같은 결) · 터틀넥은 후드와 목이 겹침"
+    },
+    {
+      "id": "O62",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드가 두 개 겹침"
+    },
+    {
+      "id": "O63",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드가 두 개 겹침"
+    },
+    {
+      "id": "O64",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "가능",
+      "reason": "두꺼운 니트(#30)보다는 덜 어색 — 빼기로 내릴지 검토"
+    },
+    {
+      "id": "O65",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O66",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O67",
+      "sheet": "아우터 × 상의",
+      "outer": "기모 후드 집업",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "후드 집업 + 티 · 맨투맨 = 데일리 정석"
+    },
+    {
+      "id": "O68",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.09): 흰 티 + 얇은 환절기 재킷 · 데님 재킷 데일리 정석"
+    },
+    {
+      "id": "O69",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.09): 흰 티 + 얇은 환절기 재킷 · 데님 재킷 데일리 정석"
+    },
+    {
+      "id": "O70",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.09): 흰 티 + 얇은 환절기 재킷 · 데님 재킷 데일리 정석"
+    },
+    {
+      "id": "O71",
+      "sheet": "아우터 × 상의",
+      "outer": "데님 재킷",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(25.09): 흰 티 + 얇은 환절기 재킷 · 데님 재킷 데일리 정석"
+    },
+    {
+      "id": "O72",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(24.04): 단추 달린 셔츠와 매치가 가장 클래식"
+    },
+    {
+      "id": "O73",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(26.01): 블레이저 안 니트 · 티 · 셔츠 · 보그(24.04): 칼라 블라우스"
+    },
+    {
+      "id": "O74",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(26.01): 블레이저 안 니트 · 티 · 셔츠 · 보그(24.04): 칼라 블라우스"
+    },
+    {
+      "id": "O75",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(26.01): 블레이저 안 니트 · 티 · 셔츠 · 보그(24.04): 칼라 블라우스"
+    },
+    {
+      "id": "O76",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(26.01): 블레이저 + 화이트 티셔츠 = 기본 중의 기본 · 엘르(25.08) — 트렌치(#52)와 달리 기사 근거가 강해 기본, 다르게 보면 고칠 내용에"
+    },
+    {
+      "id": "O77",
+      "sheet": "아우터 × 상의",
+      "outer": "블레이저",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "보그(26.01): 블레이저 + 화이트 티셔츠 = 기본 중의 기본 · 엘르(25.08) — 트렌치(#52)와 달리 기사 근거가 강해 기본, 다르게 보면 고칠 내용에"
+    },
+    {
+      "id": "O78",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O79",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O80",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O81",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O82",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "터틀넥",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O83",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O84",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "스포티 아우터 + 단정한 상의 (#47 플리스와 같은 결)"
+    },
+    {
+      "id": "O85",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "바람막이 + 티 · 맨투맨 · 후드 = 데일리 정석"
+    },
+    {
+      "id": "O86",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "바람막이 + 티 · 맨투맨 · 후드 = 데일리 정석"
+    },
+    {
+      "id": "O87",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "바람막이 + 티 · 맨투맨 · 후드 = 데일리 정석"
+    },
+    {
+      "id": "O88",
+      "sheet": "아우터 × 상의",
+      "outer": "바람막이 · 아노락",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "바람막이 + 티 · 맨투맨 · 후드 = 데일리 정석"
+    },
+    {
+      "id": "O89",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "카디건을 열고 걸칠 때 정석 이너"
+    },
+    {
+      "id": "O90",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "카디건을 열고 걸칠 때 정석 이너"
+    },
+    {
+      "id": "O91",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "카디건을 열고 걸칠 때 정석 이너"
+    },
+    {
+      "id": "O92",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "카디건을 열고 걸칠 때 정석 이너"
+    },
+    {
+      "id": "O93",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드는 카디건 목선과 안 맞음 · 니트 위 니트는 둔해 보임"
+    },
+    {
+      "id": "O94",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "두꺼운 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드는 카디건 목선과 안 맞음 · 니트 위 니트는 둔해 보임"
+    },
+    {
+      "id": "O95",
+      "sheet": "아우터 × 상의",
+      "outer": "카디건",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "후드는 카디건 목선과 안 맞음 · 니트 위 니트는 둔해 보임"
+    },
+    {
+      "id": "O96",
+      "sheet": "아우터 × 상의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "셔츠 재킷을 티 위에 걸치기 = 정석"
+    },
+    {
+      "id": "O97",
+      "sheet": "아우터 × 상의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "셔츠 재킷을 티 위에 걸치기 = 정석"
+    },
+    {
+      "id": "O98",
+      "sheet": "아우터 × 상의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "셔츠 위에 셔츠 재킷 — 칼라가 두 겹"
+    },
+    {
+      "id": "O99",
+      "sheet": "아우터 × 상의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "셔츠 위에 셔츠 재킷 — 칼라가 두 겹"
+    },
+    {
+      "id": "O100",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "반소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O101",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "카라 · 피케 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O102",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "반소매 셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O103",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "민소매 · 나시 (여성)",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O104",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "크롭 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O105",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O106",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "보온 조끼 아래 반팔 · 여성스러운 상의는 어색"
+    },
+    {
+      "id": "O107",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "패딩 베스트 + 맨투맨 · 후드 · 긴팔 티 = 데일리 정석"
+    },
+    {
+      "id": "O108",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "패딩 베스트 + 맨투맨 · 후드 · 긴팔 티 = 데일리 정석"
+    },
+    {
+      "id": "O109",
+      "sheet": "아우터 × 상의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "패딩 베스트 + 맨투맨 · 후드 · 긴팔 티 = 데일리 정석"
+    },
+    {
+      "id": "O110",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트위드 재킷 + 블라우스 · 니트 · 셔츠 = 정석"
+    },
+    {
+      "id": "O111",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "얇은 니트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트위드 재킷 + 블라우스 · 니트 · 셔츠 = 정석"
+    },
+    {
+      "id": "O112",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "트위드 재킷 + 블라우스 · 니트 · 셔츠 = 정석"
+    },
+    {
+      "id": "O113",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "포멀한 트위드와 후드가 안 맞음"
+    },
+    {
+      "id": "O114",
+      "sheet": "아우터 × 상의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "포멀한 트위드와 후드가 안 맞음"
+    },
+    {
+      "id": "O115",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "민소매 · 나시 (여성)",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "볼레로는 민소매 위에 걸치는 아이템"
+    },
+    {
+      "id": "O116",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O117",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O118",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O119",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O120",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "카라 · 피케 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O121",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "반소매 셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O122",
+      "sheet": "아우터 × 상의",
+      "outer": "볼레로",
+      "partner": "니트 베스트",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "볼레로는 짧은 기장 · 얇은 소재라 소매 있는 두꺼운 상의 · 칼라 상의와 안 맞음"
+    },
+    {
+      "id": "O123",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "야상 + 후드 · 맨투맨 = 캐주얼 정석"
+    },
+    {
+      "id": "O124",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "기모 후드 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "야상 + 후드 · 맨투맨 = 캐주얼 정석"
+    },
+    {
+      "id": "O125",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "맨투맨",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "야상 + 후드 · 맨투맨 = 캐주얼 정석"
+    },
+    {
+      "id": "O126",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "긴소매 티셔츠",
+      "slot": "상의",
+      "condition": null,
+      "grade": "기본",
+      "reason": "야상 + 후드 · 맨투맨 = 캐주얼 정석"
+    },
+    {
+      "id": "O127",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "블라우스",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "밀리터리 야상과 여성스러운 상의가 안 맞음"
+    },
+    {
+      "id": "O128",
+      "sheet": "아우터 × 상의",
+      "outer": "야상",
+      "partner": "뷔스티에",
+      "slot": "상의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "밀리터리 야상과 여성스러운 상의가 안 맞음"
+    },
+    {
+      "id": "O129",
+      "sheet": "아우터 × 하의",
+      "outer": "카디건",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O130",
+      "sheet": "아우터 × 하의",
+      "outer": "오버셔츠 · 셔츠 재킷",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O131",
+      "sheet": "아우터 × 하의",
+      "outer": "볼레로",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O132",
+      "sheet": "아우터 × 하의",
+      "outer": "후드 집업",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O133",
+      "sheet": "아우터 × 하의",
+      "outer": "데님 재킷",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O134",
+      "sheet": "아우터 × 하의",
+      "outer": "블레이저",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O135",
+      "sheet": "아우터 × 하의",
+      "outer": "바람막이 · 아노락",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O136",
+      "sheet": "아우터 × 하의",
+      "outer": "트위드 · 숏 재킷",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O137",
+      "sheet": "아우터 × 하의",
+      "outer": "트렌치코트",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O138",
+      "sheet": "아우터 × 하의",
+      "outer": "블루종 · MA-1",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O139",
+      "sheet": "아우터 × 하의",
+      "outer": "야상",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    },
+    {
+      "id": "O140",
+      "sheet": "아우터 × 하의",
+      "outer": "패딩 베스트 (아우터)",
+      "partner": "반바지",
+      "slot": "하의",
+      "condition": null,
+      "grade": "빼기",
+      "reason": "태현(#54): 아우터 + 반바지는 추천 안 하는 쪽으로"
+    }
+  ]
+}
