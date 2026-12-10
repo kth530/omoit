@@ -323,8 +323,17 @@ def main() -> None:
         st.error(str(error))
         return
 
+    # 한파 안내는 자리 위쪽에 띄운다 (T-59 ⑦) — 롱패딩을 코디에 넣지 않는 대신
+    # "이 위에 걸쳐도 좋아요"를 알리는 줄이라, 오른쪽 메모 칸에 섞이면 안 읽힌다.
+    # 어느 메시지가 한파 안내인지는 01 '안내 메시지'의 '상황' 칸에서 읽는다 (코드를 박지 않는다).
+    cold = [code for code in result["messages"]
+            if str((t.messages.get(code) or {}).get("case", "")).startswith("한파")]
+    other = [code for code in result["messages"] if code not in cold]
+
     view, notes = st.columns([3, 1], gap="medium")
     with view:
+        if cold:
+            st.warning("**" + " ".join(t.messages[code]["text"] for code in cold) + "**")
         components.html(html, height=1500, scrolling=True)
 
     with notes:
@@ -334,9 +343,11 @@ def main() -> None:
         st.caption(f"{request.temp_min}~{request.temp_max}℃ · {weather['band']} · "
                    f"아우터 {weather['outer_need']} · 목표 "
                    f"{weather['target_clo'][0]:.2f}~{weather['target_clo'][1]:.2f}")
-        if result["messages"]:
-            st.info(" / ".join(t.messages[code]["text"] for code in result["messages"]
+        if other:
+            st.info(" / ".join(t.messages[code]["text"] for code in other
                                if code in t.messages))
+        if cold:
+            st.caption("한파 안내는 위쪽 노란 줄에 띄웠다 (M8 · M9)")
 
         note_mode = mode + (("" if mode != "검수 시트 상황 30개"
                              else (" · 퍼컬 켬" if use_pc else " · 퍼컬 끔")))
