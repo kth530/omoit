@@ -118,11 +118,14 @@ def test_exclusions_only_judged(build):
     """
     excl = build["02_exclusions"]
     assert all(p["verdict"] in ("X", "주의") for p in excl["pairs"])
-    assert len(excl["pairs"]) == 14          # 확정 9 + T-36으로 들어온 5
+    assert len(excl["pairs"]) == 15          # 확정 9 + T-36으로 들어온 5 + 기모 조거 1 (12/10)
     assert len(excl["_skipped"]) == 5        # 비우기로 정한 줄 (아이템이 없거나 해석이 과함)
     pairs = {frozenset({p["item_a"], p["item_b"]}): p["verdict"] for p in excl["pairs"]}
+    # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 판정을 그대로 통과한다 (OQ-20) —
+    # 그래서 기모 조거 × 더비 · 구두를 한 줄 더 적었다 (12/10)
     for a, b in [("블레이저", "러닝화"), ("롱패딩", "반바지"), ("셔츠", "부츠"),
-                 ("셔츠", "더비 · 구두"), ("셔츠", "숏패딩")]:
+                 ("셔츠", "더비 · 구두"), ("셔츠", "숏패딩"),
+                 ("기모 트레이닝 · 조거 팬츠", "더비 · 구두")]:
         assert pairs.get(frozenset({a, b})) == "X", (a, b)
     skipped = {frozenset({p["item_a"], p["item_b"]}) for p in excl["_skipped"]}
     assert frozenset({"스키니진", "어글리슈즈"}) in skipped      # 해석이 과해서 비움
@@ -307,8 +310,8 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 161        # 후드 집업 × 슬랙스 · 기모 슬랙스 (12/10 · #91)
-    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 17}
+    assert len(rows) == 163        # 후드 집업 · 기모 후드 집업 × 슬랙스류 4줄 (12/10)
+    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 19}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음
@@ -320,8 +323,9 @@ def test_outer_top_sheets(build):
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 '빼기'를 그대로 통과한다 (OQ-20).
     # 지금은 표에 줄을 같이 적어 막는다 — 짝이 빠지면 같은 코디가 기모로 바뀌어 나온다.
     blocked = {(r["outer"], r["partner"]) for r in rows if r["grade"] == "빼기"}
-    assert ("후드 집업", "슬랙스") in blocked
-    assert ("후드 집업", "기모 슬랙스") in blocked
+    for outer in ("후드 집업", "기모 후드 집업"):
+        for bottom in ("슬랙스", "기모 슬랙스"):
+            assert (outer, bottom) in blocked, (outer, bottom)
 
 
 def test_data_versions_match_decisions(build):
