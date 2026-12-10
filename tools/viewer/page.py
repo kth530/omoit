@@ -68,6 +68,13 @@ def build(data: dict, *, start_no: int, show_nav: bool, show_stats: bool,
     html = _cut(html, '<span class="rank">${o["순위"]}순위 · ',
                 '<span class="rank">${esc(o["스타일"]||o["순위"]+"순위")} · ',
                 what="자리 이름")
+    # 겹쳐 입는 자리를 글자로 분명히 (2차 검수 #122 — "셔츠가 밖인건가?").
+    # 템플릿은 속 아우터만 적어 줬고 상의 두 겹 · 덧입기는 표시가 없었다.
+    html = _cut(html, '${i.layer==="outer2"?" · 속 아우터":""}',
+                '${LAYER[i.layer]||""}', what="겹쳐 입기 표시")
+    html = _cut(html, 'const ORDER=',
+                'const LAYER={outer2:" · 안에 입는 아우터",top2:" · 겉(밖)",'
+                'over:" · 덧입기(위에)"};\nconst ORDER=', what="겹쳐 입기 이름표")
     html = _cut(html, 'const nt=notes[key]||{};', what="메모 읽기")
     html = _cut(html, '<article class="look${nt.f?" flagged":""}" data-k="${key}">',
                 '<article class="look">', what="카드 여는 태그")

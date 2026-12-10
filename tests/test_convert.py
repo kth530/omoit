@@ -118,14 +118,17 @@ def test_exclusions_only_judged(build):
     """
     excl = build["02_exclusions"]
     assert all(p["verdict"] in ("X", "주의") for p in excl["pairs"])
-    assert len(excl["pairs"]) == 15          # 확정 9 + T-36으로 들어온 5 + 기모 조거 1 (12/10)
+    assert len(excl["pairs"]) == 19          # 확정 9 + T-36의 5 + 기모 조거 1 + 조거 × 부츠류 4 (T-61)
     assert len(excl["_skipped"]) == 5        # 비우기로 정한 줄 (아이템이 없거나 해석이 과함)
     pairs = {frozenset({p["item_a"], p["item_b"]}): p["verdict"] for p in excl["pairs"]}
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 판정을 그대로 통과한다 (OQ-20) —
     # 그래서 기모 조거 × 더비 · 구두를 한 줄 더 적었다 (12/10)
     for a, b in [("블레이저", "러닝화"), ("롱패딩", "반바지"), ("셔츠", "부츠"),
                  ("셔츠", "더비 · 구두"), ("셔츠", "숏패딩"),
-                 ("기모 트레이닝 · 조거 팬츠", "더비 · 구두")]:
+                 ("트레이닝 · 조거 팬츠", "부츠"), ("트레이닝 · 조거 팬츠", "롱부츠"),
+                 ("기모 트레이닝 · 조거 팬츠", "더비 · 구두"),
+                 ("기모 트레이닝 · 조거 팬츠", "부츠"),
+                 ("기모 트레이닝 · 조거 팬츠", "롱부츠")]:
         assert pairs.get(frozenset({a, b})) == "X", (a, b)
     skipped = {frozenset({p["item_a"], p["item_b"]}) for p in excl["_skipped"]}
     assert frozenset({"스키니진", "어글리슈즈"}) in skipped      # 해석이 과해서 비움
@@ -310,8 +313,8 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 163        # 후드 집업 · 기모 후드 집업 × 슬랙스류 4줄 (12/10)
-    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 19}
+    assert len(rows) == 166        # T-61: 볼레로 · 코트 · 데님 재킷 줄 추가 (12/10)
+    assert Counter(r["slot"] for r in rows) == {"상의": 146, "하의": 20}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음
@@ -320,6 +323,13 @@ def test_outer_top_sheets(build):
     bottoms = {r["partner"] for r in rows if r["slot"] == "하의"}
     assert bottoms == {"반바지", "미디 · 플리츠 스커트", "롱스커트", "미니 스커트",
                        "슬랙스", "기모 슬랙스"}
+    # T-61: 코트에는 코트에 맞는 하의를 앞세운다 (#116 — 치노는 막지 않는다)
+    by_pair = {(r["outer"], r["partner"]): r["grade"] for r in rows}
+    assert by_pair[("겨울 울 코트", "슬랙스")] == "기본"
+    assert ("겨울 울 코트", "코튼 팬츠 · 치노") not in by_pair
+    assert by_pair[("볼레로", "반팔 니트")] == "빼기"
+    assert by_pair[("카디건", "반팔 니트")] == "가능"
+    assert by_pair[("데님 재킷", "셔츠")] == "기본"
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 '빼기'를 그대로 통과한다 (OQ-20).
     # 지금은 표에 줄을 같이 적어 막는다 — 짝이 빠지면 같은 코디가 기모로 바뀌어 나온다.
     blocked = {(r["outer"], r["partner"]) for r in rows if r["grade"] == "빼기"}
