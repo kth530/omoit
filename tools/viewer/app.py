@@ -357,7 +357,8 @@ def main() -> None:
         if token:
             # 토큰이 있으면 저장을 누르는 것만으로 GitHub 이슈가 올라간다
             st.caption("이 상황의 자리 세 개를 이슈 **하나**로 올립니다 "
-                       "('검수' 라벨). 메모를 적었거나 '이상함'을 켠 코디만 들어갑니다.")
+                       "('검수' 라벨). 메모를 적었거나 '이상함'을 켠 자리만 들어갑니다. "
+                       "**세 칸을 다 적고 한 번에 올리세요** — 올린 뒤 칸이 비워집니다.")
             with st.form(f"issue-{mode}{pc_tag}-{picked}", clear_on_submit=True):
                 rows = []
                 for outfit in result["outfits"]:
@@ -390,7 +391,16 @@ def main() -> None:
                                 issue_url(request, keep[0][0], situation=situation_no,
                                           note_mode=note_mode))
                         else:
-                            st.success(f"{len(keep)}개 코디를 이슈 하나로 올렸다 → {link}")
+                            went = " · ".join(slot_name(o) for o, _m in keep)
+                            missed = [slot_name(o) for o, f, m in rows
+                                      if not (f or m.strip())]
+                            st.success(f"**{went}** {len(keep)}개 자리를 이슈 하나로 "
+                                       f"올렸다 → {link}")
+                            if missed:
+                                st.warning("이 자리는 **안 들어갔다** (칸이 비어 있었다): "
+                                           + " · ".join(missed)
+                                           + "  — 빠진 게 있으면 다시 적어 올리면 "
+                                             "같은 상황에 이슈가 하나 더 생긴다.")
             return
 
         if on_cloud():
