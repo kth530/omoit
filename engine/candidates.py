@@ -149,6 +149,11 @@ def collect_with_legwear(tables: Tables, weather: Weather, *,
     out = collect(tables, weather, sex=sex)
     if weather.temp_min > 16 or sex != "여성":
         return out
+    # T-62: 한파에는 쓰지 않는다 — 보정값(-10℃)과 '하의는 낮 최고로 거른다'(T-03)가 겹쳐
+    # 아침 -15℃에 롱스커트가 들어왔다. 스타킹은 '선택' 칸이라 안 신으면 맨다리가 된다.
+    if (config.LEGWEAR_EXTENDS_SKIP_COLD_WAVE
+            and weather.temp_min <= config.COLD_WAVE_TEMP):
+        return out
 
     present = {c.item.name for group in out.values() for c in group}
     for name, floor_temp in config.LEGWEAR_EXTENDS_MIN_TEMP.items():

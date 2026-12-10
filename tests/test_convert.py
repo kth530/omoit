@@ -313,8 +313,8 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 166        # T-61: 볼레로 · 코트 · 데님 재킷 줄 추가 (12/10)
-    assert Counter(r["slot"] for r in rows) == {"상의": 146, "하의": 20}
+    assert len(rows) == 167        # T-62: 볼레로 × 반소매 티셔츠 (12/10)
+    assert Counter(r["slot"] for r in rows) == {"상의": 147, "하의": 20}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음
@@ -328,6 +328,8 @@ def test_outer_top_sheets(build):
     assert by_pair[("겨울 울 코트", "슬랙스")] == "기본"
     assert ("겨울 울 코트", "코튼 팬츠 · 치노") not in by_pair
     assert by_pair[("볼레로", "반팔 니트")] == "빼기"
+    # T-62: 볼레로는 살리고 안쪽 상의를 바꾼다 (#130)
+    assert by_pair[("볼레로", "반소매 티셔츠")] == "기본"
     assert by_pair[("카디건", "반팔 니트")] == "가능"
     assert by_pair[("데님 재킷", "셔츠")] == "기본"
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 '빼기'를 그대로 통과한다 (OQ-20).
