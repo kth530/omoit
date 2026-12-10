@@ -23,13 +23,18 @@ def result(t):
 def test_output_shape(result):
     assert result["algo_version"] == config.ALGO_VERSION
     assert set(result["input"]) == {"temp_min", "temp_max", "precip", "sex", "skin",
-                                    "personal_color", "styles"}
+                                    "personal_color", "styles", "wear_hat",
+                                    "wear_scarf"}
     assert set(result["weather"]) == {"band", "target_clo", "indoor_clo_max", "outer_need"}
     assert len(result["outfits"]) == config.OUTFIT_COUNT
     first = result["outfits"][0]
-    assert set(first) == {"rank", "pair_id", "items", "warmth", "messages",
-                          "message_texts", "reasons", "rank_key"}
+    assert set(first) == {"rank", "style", "style_hits", "pair_id", "items", "warmth",
+                          "messages", "message_texts", "reasons", "rank_key"}
     assert [o["rank"] for o in result["outfits"]] == [1, 2, 3]
+    # T-59: 자리마다 스타일 하나 — 셋이 서로 다르다
+    assert len(result["slot_styles"]) == config.OUTFIT_COUNT
+    assert len(set(result["slot_styles"])) == len(result["slot_styles"])
+    assert [o["style"] for o in result["outfits"]] == result["slot_styles"]
 
 
 def test_every_item_has_color_and_search(result):

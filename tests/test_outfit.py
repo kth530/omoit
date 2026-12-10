@@ -636,3 +636,27 @@ def test_build_is_deterministic(t):
     w2, c2 = setup(t, 8, 14, sex="여성")
     b = [(o.pair_id, o.item_names) for o in outfit_mod.build(t, w2, c2, sex="여성")]
     assert a == b
+
+
+def test_hat_and_scarf_can_be_turned_off(t):
+    """T-59: 모자 · 목도리는 사용자가 끈다 (뷰어 체크박스 · 12/08 회의).
+
+    기온 조건(T-54)과는 별개다 — 기온이 맞아도 끄면 안 붙는다.
+    """
+    from engine import candidates
+    w = weather.read(t, temp_min=-5, temp_max=2)
+    cands = candidates.collect_with_legwear(t, w, sex="여성")
+
+    def slots(**flags):
+        got = outfit_mod.build(t, w, cands, sex="여성", **flags)
+        names = {p.item.name for o in got for p in o.pieces}
+        return names
+
+    both = slots()
+    assert "비니" in both and "목도리" in both, "이 기온에서는 둘 다 붙어야 한다"
+    assert "비니" not in slots(wear_hat=False)
+    assert "목도리" in slots(wear_hat=False)          # 목도리는 그대로
+    assert "목도리" not in slots(wear_scarf=False)
+    assert "비니" in slots(wear_scarf=False)
+    off = slots(wear_hat=False, wear_scarf=False)
+    assert "비니" not in off and "목도리" not in off
