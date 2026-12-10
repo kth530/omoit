@@ -307,8 +307,8 @@ def test_acc_temp_warning(build):
 def test_outer_top_sheets(build):
     """02 '아우터 × 상의' + '아우터 × 하의'를 한 묶음으로 읽는다 (02 v1.6 · v1.7 · T-55)."""
     rows = build["02_outer_top"]["rows"]
-    assert len(rows) == 160        # 후드 집업 × 슬랙스 O160 (12/10 · #91)
-    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 16}
+    assert len(rows) == 161        # 후드 집업 × 슬랙스 · 기모 슬랙스 (12/10 · #91)
+    assert Counter(r["slot"] for r in rows) == {"상의": 144, "하의": 17}
     assert set(Counter(r["grade"] for r in rows)) == {"기본", "가능", "빼기"}
     assert all(r["id"].startswith("O") for r in rows)
     assert len({r["id"] for r in rows}) == len(rows)          # ID 중복 없음
@@ -316,7 +316,12 @@ def test_outer_top_sheets(build):
     names = set(build["01_items"]["items"]) if isinstance(build["01_items"], dict) else set()
     bottoms = {r["partner"] for r in rows if r["slot"] == "하의"}
     assert bottoms == {"반바지", "미디 · 플리츠 스커트", "롱스커트", "미니 스커트",
-                       "슬랙스"}
+                       "슬랙스", "기모 슬랙스"}
+    # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 '빼기'를 그대로 통과한다 (OQ-20).
+    # 지금은 표에 줄을 같이 적어 막는다 — 짝이 빠지면 같은 코디가 기모로 바뀌어 나온다.
+    blocked = {(r["outer"], r["partner"]) for r in rows if r["grade"] == "빼기"}
+    assert ("후드 집업", "슬랙스") in blocked
+    assert ("후드 집업", "기모 슬랙스") in blocked
 
 
 def test_data_versions_match_decisions(build):
