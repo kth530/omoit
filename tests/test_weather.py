@@ -55,8 +55,10 @@ def test_extremes_clamp(t):
 def test_weather_messages(t):
     # 한파면 M8 + M9 (M9 = 롱패딩은 코디에서 뺐다는 안내, T-27)
     # M10 = 경계 기온 밖 (추운 쪽) · M12 = 일교차 (M5 대신, D-19 ②)
+    # 경계 밖이면 M8 대신 M10 (둘이 비슷한 말이라 줄만 길어진다 — 12/11)
     assert weather.messages(t, weather.read(t, temp_min=-15, temp_max=-5)) == [
-        "M8", "M9", "M10", "M12"]
+        "M10", "M9", "M12"]
+    assert weather.messages(t, weather.read(t, temp_min=-12, temp_max=-8)) == ["M8", "M9"]
     assert weather.messages(t, weather.read(t, temp_min=8, temp_max=17)) == []   # 일교차 9℃
     assert weather.messages(t, weather.read(t, temp_min=8, temp_max=18)) == ["M12"]
     # M11 = 경계 기온 밖 (더운 쪽)

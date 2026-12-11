@@ -94,10 +94,9 @@ def messages(tables: Tables, weather: Weather) -> list[str]:
     """
     codes = []
     if weather.raw_min <= config.COLD_WAVE_TEMP:
-        codes.append("M8")                        # 한파
+        # M10(경계 밖)이 뜨는 날은 M8 대신 M10을 쓴다 — 둘이 비슷한 말이라 줄만 길어진다
+        codes.append("M10" if weather.below_floor else "M8")
         codes.append("M9")                        # 롱패딩은 코디에서 뺐다는 안내 (T-27)
-    if weather.below_floor:
-        codes.append("M10")                       # D-19 ①: 경계 밖 (추운 쪽)
     if weather.above_ceiling:
         codes.append("M11")                       # D-19 ①: 경계 밖 (더운 쪽)
     if weather.temp_gap >= 10:
