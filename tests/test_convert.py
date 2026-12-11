@@ -17,9 +17,9 @@ BUILD = ROOT / "data" / "build"
 
 def test_items_76(build):
     items = build["01_items"]["items"]
-    assert len(items) == 77        # 반팔 니트 추가 (12/09)
+    assert len(items) == 80        # T-68: 반바지 넷 (데님 · 치노 · 버뮤다 추가, 12/11)
     assert build["01_items"]["order"][0] == "I01"
-    assert build["01_items"]["order"][-1] == "I77"
+    assert build["01_items"]["order"][-1] == "I80"
     # 이름은 엑셀 표기 그대로 ( ' · ' 까지)
     assert items["I47"]["name"] == "코튼 팬츠 · 치노"
     assert items["I76"]["slot"] == "내의"  # 히트텍은 코디에 안 넣는다
@@ -28,7 +28,7 @@ def test_items_76(build):
 def test_item_slots(build):
     counts = Counter(v["slot"] for v in build["01_items"]["items"].values())
     assert counts == {
-        "아우터": 20, "상의": 19, "하의": 15, "신발": 10, "원피스": 4,
+        "아우터": 20, "상의": 19, "하의": 18, "신발": 10, "원피스": 4,
         "레그웨어": 3, "모자": 2, "소품": 2, "이너": 1, "내의": 1,
     }
 
@@ -90,18 +90,19 @@ def test_style_fit_13x13(build):
 
 def test_item_styles_75(build):
     items = build["02_item_styles"]["items"]
-    assert len(items) == 76  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다
+    assert len(items) == 79  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다
     assert "I76" not in items
     assert items["I27"]["styles"] == ["캐주얼", "미니멀", "스트릿", "스포티"]
 
 
 def test_pairs_139(build):
     pairs = build["02_pairs"]["pairs"]
-    assert len(pairs) == 150       # 반팔 니트 8줄 · 남성 반바지 3줄 추가 (12/09)
+    assert len(pairs) == 170       # T-68: 반바지 넷으로 20줄 추가 (12/11)
     # 02 v1.4에서 C067 · C101을 '기본'으로 올렸다 (T-51) — 기본 25 → 27
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 36, "가능": 96, "빼기": 18}
+    # T-68: 반바지 넷 — 여성 기본 · 남성 가능 (T-58 ⑥을 따랐다)
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 47, "가능": 105, "빼기": 18}
     assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
-    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 146, "원피스": 4}
+    assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 166, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"
     assert pairs["C009"]["bottom"] == "데님 팬츠"
     assert pairs["C009"]["grade"] == "기본"
@@ -118,12 +119,12 @@ def test_exclusions_only_judged(build):
     """
     excl = build["02_exclusions"]
     assert all(p["verdict"] in ("X", "주의") for p in excl["pairs"])
-    assert len(excl["pairs"]) == 19          # 확정 9 + T-36의 5 + 기모 조거 1 + 조거 × 부츠류 4 (T-61)
+    assert len(excl["pairs"]) == 19          # 확정 9 + T-36의 5 + 조거 × 부츠류 5 (T-61)
     assert len(excl["_skipped"]) == 5        # 비우기로 정한 줄 (아이템이 없거나 해석이 과함)
     pairs = {frozenset({p["item_a"], p["item_b"]}): p["verdict"] for p in excl["pairs"]}
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 판정을 그대로 통과한다 (OQ-20) —
     # 그래서 기모 조거 × 더비 · 구두를 한 줄 더 적었다 (12/10)
-    for a, b in [("블레이저", "러닝화"), ("롱패딩", "반바지"), ("셔츠", "부츠"),
+    for a, b in [("블레이저", "러닝화"), ("롱패딩", "반바지류"), ("셔츠", "부츠"),
                  ("셔츠", "더비 · 구두"), ("셔츠", "숏패딩"),
                  ("트레이닝 · 조거 팬츠", "부츠"), ("트레이닝 · 조거 팬츠", "롱부츠"),
                  ("기모 트레이닝 · 조거 팬츠", "더비 · 구두"),
@@ -134,8 +135,9 @@ def test_exclusions_only_judged(build):
     assert frozenset({"스키니진", "어글리슈즈"}) in skipped      # 해석이 과해서 비움
     assert frozenset({"반팔", "목도리"}) in skipped              # 소품 칸은 이 표를 안 본다
     # D-09는 엔진에서 적용한다 — 변환은 이 줄을 지우지 않는다
-    assert {"item_a": "반바지", "item_b": "부츠", "verdict": "주의"}.items() <= next(
-        p for p in excl["pairs"] if p["item_a"] == "반바지").items()
+    # T-68: 02는 묶음 이름으로 적는다 (반바지류 = 트레이닝 · 데님 · 치노 · 버뮤다)
+    assert {"item_a": "반바지류", "item_b": "부츠", "verdict": "주의"}.items() <= next(
+        p for p in excl["pairs"] if p["item_a"] == "반바지류").items()
 
 
 def test_outer_fit(build):
@@ -282,16 +284,17 @@ def test_personal_color_rules(build):
 def test_checks_in_meta(build):
     meta = build["_meta"]
     assert meta["checks"]["names"] == {
-        "items_01": 77, "items_02": 76, "colors": 14, "styles": 13,
+        "items_01": 80, "items_02": 79, "colors": 14, "styles": 13,
     }
     assert meta["checks"]["color_matrix"]["mismatches"] == 0
     # 01 v1.5에서 '반팔 니트'(I77)를 맨 끝에 붙였는데 '계산' 시트는 아이템 76개 기준이라
     # '기온별 후보'에 그 줄이 안 들어간다 → B3 4건. 엔진은 '아이템 속성'을 직접 읽어 영향 없다.
-    assert meta["checks"]["temp_bands"]["diffs"] == 3
+    # T-68: 새 아이템(반바지 셋)은 01 "기온별 후보" 시트 수식에 아직 없다 → B3 경고
+    assert meta["checks"]["temp_bands"]["diffs"] == 15
     codes = Counter(w["code"] for w in meta["warnings"])
     # 02 v1.1에서 이름이 01과 맞아 임시 정규화 경고 B1 · B2도 사라졌다
     assert codes["B1"] == 0 and codes["B2"] == 0
-    assert codes["B3"] == 3
+    assert codes["B3"] == 15
     # 남은 경고는 03 색조합표의 OPEN_QUESTIONS 항목뿐이다 (OQ-11 ~ OQ-13)
     assert set(codes) == {"B3", "C1", "C2", "C3", "C4", "C5"}
 
@@ -321,7 +324,7 @@ def test_outer_top_sheets(build):
     # 아이템 이름이 01과 맞는지 (틀리면 엔진이 조용히 못 찾는다)
     names = set(build["01_items"]["items"]) if isinstance(build["01_items"], dict) else set()
     bottoms = {r["partner"] for r in rows if r["slot"] == "하의"}
-    assert bottoms == {"반바지", "미디 · 플리츠 스커트", "롱스커트", "미니 스커트",
+    assert bottoms == {"반바지류", "미디 · 플리츠 스커트", "롱스커트", "미니 스커트",
                        "슬랙스", "기모 슬랙스"}
     # T-61: 코트에는 코트에 맞는 하의를 앞세운다 (#116 — 치노는 막지 않는다)
     by_pair = {(r["outer"], r["partner"]): r["grade"] for r in rows}

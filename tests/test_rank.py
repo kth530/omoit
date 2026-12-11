@@ -417,7 +417,7 @@ def test_unique_outer(t):
 def test_outer_key_falls_back_to_top(t):
     """아우터가 없는 구간은 상의 기준으로 센다 (T-26)."""
     tee = scored(t, fake(t, "C014", pieces=[("top", "반소매 티셔츠"),
-                                            ("bottom", "반바지")]), temp=25)
+                                            ("bottom", "트레이닝 반바지")]), temp=25)
     assert tee.outer_key == ("top", "반소매 티셔츠")
     coat = scored(t, fake(t, "C005", pieces=[("top", "두꺼운 니트"),
                                              ("bottom", "기모 슬랙스"),
@@ -543,7 +543,7 @@ def test_warmth_breaks_ties_only(t):
     """T-30: 다른 기준이 다 같을 때만 따뜻함으로 가른다."""
     w = weather.read(t, temp_min=18, temp_max=18)
     warm_fit = fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
-    chilly = fake(t, "C009", pieces=[("top", "반소매 티셔츠"), ("bottom", "반바지")])
+    chilly = fake(t, "C009", pieces=[("top", "반소매 티셔츠"), ("bottom", "트레이닝 반바지")])
     a = rank.score(t, warm_fit, warmth_mod.judge(t, w, warm_fit), wet=False)
     b = rank.score(t, chilly, warmth_mod.judge(t, w, chilly), wet=False)
     assert a.key["warmth"] < b.key["warmth"]
@@ -551,7 +551,7 @@ def test_warmth_breaks_ties_only(t):
 
     # 앞 기준이 다르면 따뜻함은 못 뒤집는다 ('기본'이 '가능'보다 앞)
     basic_cold = rank.score(t, fake(t, "C009", grade="기본",
-                                    pieces=[("top", "반소매 티셔츠"), ("bottom", "반바지")]),
+                                    pieces=[("top", "반소매 티셔츠"), ("bottom", "트레이닝 반바지")]),
                             warmth_mod.judge(t, w, chilly), wet=False)
     possible_warm = rank.score(t, fake(t, "C033", grade="가능",
                                        pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")]),

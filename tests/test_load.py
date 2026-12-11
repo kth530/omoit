@@ -11,8 +11,9 @@ def t():
 
 
 def test_items_merged(t):
-    assert len(t.items) == 77
-    assert len(t.items_by_id) == 77
+    # T-68: 반바지를 넷으로 쪼개 80개 (데님 · 치노 · 버뮤다 추가)
+    assert len(t.items) == 80
+    assert len(t.items_by_id) == 80
     mm = t.items["맨투맨"]
     assert mm.id == "I27"
     assert mm.slot == "상의" and mm.slot_code == "top"
@@ -74,7 +75,7 @@ def test_exclusions_ignore_d09(t):
     assert t.excluded_together(["블레이저", "롱패딩"]) == "X"
     assert t.excluded_together(["슬랙스", "롱패딩"]) == "주의"
     # D-09: 반바지 + 부츠는 쓰지 않는다
-    assert t.excluded_together(["반바지", "부츠"]) is None
+    assert t.excluded_together(["트레이닝 반바지", "부츠"]) is None   # D-09 (묶음으로도)
     assert t.excluded_together(["맨투맨", "데님 팬츠"]) is None
 
 

@@ -135,7 +135,7 @@ def test_heattech_message_not_item(t):
     assert got["outfits"]
     for outfit in got["outfits"]:
         assert all(not i["item"].startswith("히트텍") for i in outfit["items"])
-    assert "M8" in got["messages"]            # 한파
+    assert "M10" in got["messages"]           # 경계 밖 한파 (M8 대신 — T-67)
 
 
 def test_message_texts_resolve(t):

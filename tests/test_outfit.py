@@ -510,8 +510,8 @@ def test_shoes_match_style(t):
 
 def test_shorts_boots_allowed_by_d09(t):
     """D-09: 반바지 + 부츠 줄은 쓰지 않는다 → 기온이 겹치면 막지 않는다."""
-    assert t.excluded_together(["반바지", "부츠"]) is None
-    assert frozenset({"반바지", "부츠"}) in config.IGNORED_EXCLUSION_PAIRS
+    assert t.excluded_together(["트레이닝 반바지", "부츠"]) is None
+    assert frozenset({"반바지류", "부츠"}) in config.IGNORED_EXCLUSION_PAIRS
 
 
 def test_scarf_only_with_outer_and_cold(t):
@@ -598,7 +598,7 @@ def test_cap_not_on_formal(t):
     women = outfit_mod.build_pairs(t, w, c, sex="여성")
     casual = next(p for p in women
                   if p.first("top") and p.first("top").item.name == "반소매 티셔츠"
-                  and p.first("bottom") and p.first("bottom").item.name == "반바지")
+                  and p.first("bottom") and p.first("bottom").item.name == "트레이닝 반바지")
     assert "볼캡" in outfit_mod.add_accessories(t, w, casual, c, sex="여성").item_names
 
     # T-54: 그 기온 밖에서는 붙지 않는다 (추울 때는 비니가 맡는다)

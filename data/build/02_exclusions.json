@@ -69,7 +69,7 @@
       "reason": null
     },
     {
-      "item_a": "반바지",
+      "item_a": "반바지류",
       "item_b": "부츠",
       "verdict": "주의",
       "reason": "v7: X → 주의 (태현: 워커 · 바이커 부츠 + 반바지 가능 / 장원: 레인부츠 + 반바지 많이 입음)"
@@ -94,7 +94,7 @@
     },
     {
       "item_a": "롱패딩",
-      "item_b": "반바지",
+      "item_b": "반바지류",
       "verdict": "X",
       "reason": null
     },

@@ -58,6 +58,8 @@ def _check_names(data: dict, warn) -> dict:
                 warn("NAME", f"{item_id} {label}이 01 {a[field]!r} ≠ 02 {b[field]!r}")
 
     names = {v["name"] for v in items.values()}
+    # T-66: 02는 **묶음 이름**으로도 짝을 적을 수 있다 (01 '아이템 속성'의 '묶음' 칸)
+    names |= {v["bundle"] for v in items.values() if v.get("bundle")}
 
     # 02의 다른 시트가 쓰는 아이템 이름이 01에 다 있나
     used: dict[str, set[str]] = {}
