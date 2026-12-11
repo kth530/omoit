@@ -295,8 +295,12 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 아우터를 그다음에 푸는 이유: 한파처럼 쓸 수 있는 아우터가 두세 개뿐인 날이 있다.
 # '빼기'(T-55)는 **맨 마지막**에 푼다 — 사람이 "이 조합은 아니다"라고 적어 둔 것이라
 # 다양성 규칙(상의 · 아우터 · 색 묶음 · 조합 ID)을 다 포기한 뒤에야 쓴다.
-RELAX_ORDER = ("style_layer", "point", "top_layer", "style_shoe", "style_outer",
-               "outer", "top", "shoes", "color_signature", "pair", "outer_top")
+# T-71: **카드 스타일에 맞는 아우터 · 신발(style_outer · style_shoe)은 거의 맨 뒤에서 푼다.**
+# 전에는 네 · 다섯 번째라 색 · 상의 다양성 · 조합보다 먼저 버려졌고, 맞는 아우터가 후보에
+# 아홉 개나 있는데도 카디건이 스트릿 카드에 들어갔다 (D-19: 룩이 스타일다운 것이 먼저다).
+RELAX_ORDER = ("style_layer", "point", "top_layer",
+               "outer", "top", "shoes", "color_signature", "pair",
+               "style_shoe", "style_outer", "outer_top")
 
 
 def pick(scored: list[Scored], weather: Weather | None = None, *,
