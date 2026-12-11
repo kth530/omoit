@@ -142,7 +142,7 @@ def test_style_groups_map_13_to_7(t):
             got = t.card_fit(a, b)
             assert got in ("OK", "주의", "X", "—", None), (a, b, got)
     # '묶음 궁합'은 **가장 나쁜 판정**으로 채웠다 — 서로 먼 카드를 찾는 표라서 (12/11)
-    assert t.card_fit("깔끔", "스트릿 · 레트로") == "X"
+    assert t.card_fit("깔끔", "스트릿") == "X"      # 12/11: 카드 이름에서 레트로를 뺐다
     # 캐주얼에 아메카지가 들어와 '깔끔 ↔ 캐주얼'도 X가 됐다 (아메카지 ↔ 포멀이 X)
     assert t.card_fit("깔끔", t.card_of("캐주얼")) == "X"
 
