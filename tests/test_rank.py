@@ -233,8 +233,10 @@ def test_pref_style_is_a_bonus_not_a_filter(t):
     o = fake(t, "C009")
     w = weather.read(t, temp_min=18, temp_max=18)
     warmth = warmth_mod.judge(t, w, o)
-    hit = rank.score(t, o, warmth, wet=False, pref_styles=("캐주얼",))
-    miss = rank.score(t, o, warmth, wet=False, pref_styles=("포멀",))
+    hit = rank.score(t, o, warmth, wet=False, pref_styles=(t.card_of("캐주얼"),))
+    # T-66: 묶은 뒤에는 맨투맨이 '깔끔'에도 든다 (미니멀이 깔끔으로 들어가서) —
+    # 둘 다 안 붙은 카드로 비교한다
+    miss = rank.score(t, o, warmth, wet=False, pref_styles=(t.card_of("걸리시"),))
     assert hit.sort_key < miss.sort_key
     assert hit.key["pref_style"] == -2      # 맨투맨 · 데님 둘 다 캐주얼
     assert miss.key["pref_style"] == 0
@@ -571,15 +573,15 @@ def test_pref_style_is_third_rank_key():
 def test_with_style_rekeys_only_the_bonus(t):
     """with_style은 코디를 그대로 두고 가점만 갈아 끼운다 (T-59)."""
     s = scored(t, fake(t, "C009"))
-    styles = t.items["맨투맨"].styles
-    assert styles, "맨투맨에 스타일이 붙어 있어야 이 시험이 뜻을 가진다"
+    styles = sorted(t.cards_of_item(t.items["맨투맨"]))
+    assert styles, "맨투맨에 카드가 붙어 있어야 이 시험이 뜻을 가진다"
     hit = s.with_style(styles[0])
     assert hit.outfit is s.outfit and hit.warmth == s.warmth
     assert hit.slot_style == styles[0]
     assert hit.key["pref_style"] < 0 and hit.style_hits >= 1
     assert tuple(hit.key) == config.RANK_KEYS        # 순서가 흐트러지지 않는다
     # 그 코디에 없는 스타일이면 가점이 0이고, 자리 이름은 그대로 남는다
-    miss = s.with_style(next(x for x in t.styles if x not in styles))
+    miss = s.with_style(next(x for x in t.card_styles if x not in styles))
     assert miss.key["pref_style"] == 0
     assert any("이 자리는" in r for r in miss.reasons)
     # 같은 코디를 두 번 다시 매겨도 가점이 쌓이지 않는다
@@ -655,7 +657,7 @@ def test_style_filter_keeps_only_matching_outer(t):
                                           ("outer", "후드 집업")]))
     assert "깔끔" not in t.cards_of_item(t.items["후드 집업"])
     assert not s.slot_fits("깔끔", "outer")
-    assert s.slot_fits("캐주얼", "outer")
+    assert s.slot_fits(t.card_of("캐주얼"), "outer")
     # 코트는 '깔끔'이라 통과한다
     two = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
                                             ("outer", "겨울 울 코트")]))
@@ -667,7 +669,7 @@ def test_claim_order_lets_scarce_styles_pick_first(t):
     from engine import candidates
     w = weather.read(t, temp_min=14, temp_max=18)
     cands = candidates.collect_with_legwear(t, w, sex="여성")
-    styles = ("캐주얼", "깔끔")                      # 캐주얼이 아우터가 훨씬 많다
+    styles = (t.card_of("캐주얼"), "깔끔")           # 캐주얼이 아우터가 훨씬 많다
     assert rank.claim_order(t, cands, styles) == (1, 0)
     # 끄면 화면 순서대로 고른다
     config.STYLE_SCARCE_FIRST = False

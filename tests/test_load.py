@@ -124,14 +124,14 @@ def test_style_groups_map_13_to_7(t):
     아이템에 붙은 스타일은 13개 그대로다 — 아이템끼리의 궁합은 '스타일 궁합'
     13 × 13으로 본다 (D-02 · D-03). 묶음은 **카드**에만 쓴다.
     """
-    assert len(t.card_styles) == 7
+    assert len(t.card_styles) == 6                      # 12/11: 아메카지를 캐주얼로
     assert len(t.styles) == 13
     assert set(t.group_of) == set(t.styles)             # 13개 모두 묶음이 있다
     assert set(t.group_of.values()) == set(t.card_styles)
     assert t.card_of("미니멀") == t.card_of("포멀") == "깔끔"
     assert t.card_of("스포티") == t.card_of("고프코어")
+    assert t.card_of("아메카지") == t.card_of("캐주얼")   # 12/11: 아이템 15/15가 캐주얼이다
     # 성별 전용 묶음 (D-03)
-    assert "아메카지" not in t.cards_for_sex("여성")
     assert "러블리" not in t.cards_for_sex("남성")
     assert set(t.cards_for_sex("여성")) <= set(t.card_styles)
     # 7 × 7 궁합은 아이템 궁합과 같은 기준으로 채웠다 (멤버 중 가장 좋은 판정)
@@ -139,7 +139,10 @@ def test_style_groups_map_13_to_7(t):
         for b in t.card_styles:
             got = t.card_fit(a, b)
             assert got in ("OK", "주의", "X", "—", None), (a, b, got)
-    assert t.card_fit("캐주얼", "캐주얼") == "OK"
+    # '묶음 궁합'은 **가장 나쁜 판정**으로 채웠다 — 서로 먼 카드를 찾는 표라서 (12/11)
+    assert t.card_fit("깔끔", "스트릿 · 레트로") == "X"
+    # 캐주얼에 아메카지가 들어와 '깔끔 ↔ 캐주얼'도 X가 됐다 (아메카지 ↔ 포멀이 X)
+    assert t.card_fit("깔끔", t.card_of("캐주얼")) == "X"
 
 
 def test_bundle_blocks_similar_items(t):
