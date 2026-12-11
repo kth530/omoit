@@ -48,7 +48,8 @@ def test_bands_and_params(t):
     assert t.band_for(40)["label"] == "35℃ 이상"
     assert t.params["tier2_colder"] == 2
     assert t.very_cold_gap_clo == 0.2
-    assert set(t.messages) == {f"M{i}" for i in range(1, 10)}   # M9 = 한파 롱패딩 안내
+    # M10 · M11 = 경계 기온 밖 · M12 = 일교차 (D-19 · T-67)
+    assert set(t.messages) == {f"M{i}" for i in range(1, 13)}
 
 
 def test_style_ok_uses_any_ok(t):

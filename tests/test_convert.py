@@ -62,8 +62,8 @@ def test_params_from_sheet(build):
 
 def test_messages(build):
     messages = build["01_messages"]
-    # M9 = 한파 롱패딩 안내 (옷 · 날씨표 v1.3에서 표에 들어왔다 — T-27)
-    assert [m["code"] for m in messages["messages"]] == [f"M{i}" for i in range(1, 10)]
+    # M9 = 한파 롱패딩 안내 (T-27) · M10 ~ M12 = 경계 기온 · 일교차 (T-67)
+    assert [m["code"] for m in messages["messages"]] == [f"M{i}" for i in range(1, 13)]
     assert messages["very_cold_gap_clo"] == 0.2  # 히트텍 clo와 같은 값
     assert messages["very_cold_gap_clo"] == build["01_items"]["items"]["I76"]["clo"]
 

@@ -159,8 +159,9 @@ def test_cold_wave_can_use_inner_layer(t):
     그전에는 1단계가 속 아우터를 제 기온으로 걸러서 한파에 두 겹이 아예 안 나왔고,
     한 겹(숏패딩)으로는 목표 1.60을 못 채워 세 벌이 모두 '추움'이었다.
     """
+    # T-67: 경계 기온(-12℃)으로 잘려 아우터 후보가 세 개다 (-15℃ 때는 숏패딩뿐이었다)
     w, c = setup(t, -15, -10, sex="여성")
-    assert [x.item.name for x in c["outer"]] == ["숏패딩"]     # 한 겹 후보는 하나뿐
+    assert "숏패딩" in [x.item.name for x in c["outer"]]
     built = []
     for pair in outfit_mod.build_pairs(t, w, c, sex="여성")[:10]:
         for overlay in outfit_mod.add_overlays(t, pair, c, sex="여성"):
@@ -168,8 +169,14 @@ def test_cold_wave_can_use_inner_layer(t):
     two = [o for o in built if len(o.by_slot("outer")) == 2]
     assert two, "한파에 두 겹이 하나도 안 만들어졌다"
     inners = {p.item.name for o in two for p in o.by_slot("outer") if p.role == "outer2"}
-    assert inners <= {"후드 집업", "기모 후드 집업", "카디건"}
-    assert "경량 패딩" not in inners          # L04 = 빼기 (패딩 안 패딩)
+    # T-67로 -12℃ 후보를 쓰게 되면서 속 아우터 선택지가 늘었다 (경량 패딩 · 블레이저도)
+    assert {"후드 집업", "기모 후드 집업"} & inners
+    # L04(숏패딩 안에 경량 패딩) = 빼기 — 그 **짝**이 없어야 한다.
+    # T-67 뒤에는 겨울 울 코트 안의 경량 패딩(L01 '가능')이 따로 나온다
+    layered = {(next(p.item.name for p in o.by_slot("outer") if p.role != "outer2"),
+                next(p.item.name for p in o.by_slot("outer") if p.role == "outer2"))
+               for o in two}
+    assert ("숏패딩", "경량 패딩") not in layered
     assert max(o.outdoor_clo() for o in two) >= w.target_clo_min
 
 
