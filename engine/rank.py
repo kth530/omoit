@@ -51,8 +51,14 @@ class Scored:
     reasons: tuple[str, ...]
     # T-55: 02 '아우터 × 상의 · 하의' 등급 (없으면 None). 정렬 키가 아니라 pick이 보는 값이다
     outer_top: str | None = None
-    # T-59: 이 코디가 맡은 자리의 스타일 (스타일별 자리가 아니면 None)
+    # T-59: 이 코디가 맡은 카드의 스타일 (스타일 카드가 아니면 None)
     slot_style: str | None = None
+    # T-66: 조각마다 속한 **카드 묶음**들 (pieces와 같은 순서). score()가 표에서 만든다
+    piece_cards: tuple[frozenset, ...] = ()
+
+    def card_hits(self, card: str) -> int:
+        """그 카드 묶음에 속한 조각 수 (T-66)."""
+        return sum(1 for cards in self.piece_cards if card in cards)
 
     def with_style(self, style: str) -> "Scored":
         """자리 스타일을 넣어 **가점만 다시 매긴** 같은 코디 (T-59).
@@ -60,23 +66,30 @@ class Scored:
         코디 · 색 · 따뜻함은 그대로고 pref_style 값만 바뀐다 — 자리마다 전체를 다시
         만들지 않고 정렬 키만 갈아 끼우려는 것이다 (한 상황에 코디가 수천 개다).
         """
-        hits = _pref_style_count(self.outfit, (style,))
+        hits = self.card_hits(style)
         key = dict(self.key, pref_style=-hits,
-                   style_slot=_style_slot_miss(self.outfit, style))
+                   style_slot=self._slot_miss(style))
         reason = (f"이 자리는 '{style}' — 그 스타일이 {hits}칸에 붙음 (T-59)" if hits
                   else f"이 자리는 '{style}' — 그 스타일이 붙은 칸은 없음 (T-59)")
         reasons = tuple(r for r in self.reasons if "(T-02)" not in r) + (reason,)
         return replace(self, key=key, reasons=reasons, slot_style=style)
 
     def slot_fits(self, style: str, slot: str) -> bool:
-        """그 칸(아우터 · 신발)이 이 스타일에 붙어 있나 (OQ-21 ①-d).
+        """그 칸(아우터 · 신발)이 이 카드 묶음에 붙어 있나 (T-63 · T-66).
 
         아우터는 **겉에 보이는 것**만 본다 (속 아우터까지 요구하면 겹쳐 입을 길이 막힌다).
         그 칸이 아예 없으면 True — 막을 이유가 없다.
         """
-        pieces = [p for p in self.outfit.pieces
-                  if p.slot == slot and not (slot == "outer" and p.role == "outer2")]
-        return all(style in p.item.styles for p in pieces)
+        return all(style in cards
+                   for cards, p in zip(self.piece_cards, self.outfit.pieces)
+                   if p.slot == slot and not (slot == "outer" and p.role == "outer2"))
+
+    def _slot_miss(self, style: str) -> int:
+        """T-63: 카드 묶음이 **안 붙은** 아우터 · 신발 칸 수 (작을수록 앞)."""
+        if not config.STYLE_SLOT_FIT:
+            return 0
+        return sum(1 for cards, p in zip(self.piece_cards, self.outfit.pieces)
+                   if p.slot in config.STYLE_SLOT_FIT_SLOTS and style not in cards)
 
     @property
     def style_hits(self) -> int:
@@ -172,24 +185,17 @@ def _basic_count(outfit: Outfit) -> int:
     return sum(1 for p in outfit.pieces if p.item.basic and not p.optional)
 
 
-def _pref_style_count(outfit: Outfit, styles) -> int:
-    """T-02: 고른 선호 스타일이 붙은 아이템 수 (필터가 아니라 가점)."""
-    if not styles:
+def _piece_cards(tables: Tables, outfit: Outfit) -> tuple[frozenset, ...]:
+    """조각마다 속한 카드 묶음 (T-66) — 02 '스타일 묶음'으로 13개를 7개로 바꾼다."""
+    return tuple(frozenset(tables.cards_of_item(p.item)) for p in outfit.pieces)
+
+
+def _pref_style_count(piece_cards, cards) -> int:
+    """T-02: 고른 카드 묶음에 속한 조각 수 (필터가 아니라 가점)."""
+    if not cards:
         return 0
-    wanted = set(styles)
-    return sum(1 for p in outfit.pieces if wanted & set(p.item.styles))
-
-
-def _style_slot_miss(outfit: Outfit, style: str) -> int:
-    """OQ-21: 자리 스타일이 **안 붙은** 아우터 · 신발 칸 수 (작을수록 앞).
-
-    02 '아이템 스타일'을 그대로 쓴다 — 표를 새로 만들지 않는 ① 안이다.
-    포멀 자리에 후드 집업이 오는 것은 스타일이 **정렬 가점으로만** 걸려서다 (2차 검수 #121).
-    """
-    if not config.STYLE_SLOT_FIT:
-        return 0
-    return sum(1 for p in outfit.pieces
-               if p.slot in config.STYLE_SLOT_FIT_SLOTS and style not in p.item.styles)
+    wanted = set(cards)
+    return sum(1 for got in piece_cards if wanted & got)
 
 
 def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
@@ -203,12 +209,13 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
     '많을수록 좋은' 기준(퍼스널컬러 '추천' 수 · 기본템 수 · 선호 스타일)은 음수로 넣는다.
     """
     outer_top = outfit_mod.outer_top_grade(tables, outfit)
+    piece_cards = _piece_cards(tables, outfit)
     key = {
         "pair_grade": 0 if outfit.pair_grade == "기본" else 1,
         # T-55: 02 '아우터 × 상의' · '아우터 × 하의' — '기본'이 앞 ('빼기'는 pick이 막는다)
         "outer_top": 0 if outer_top == "기본" else 1,
         # T-59(A-1b): 자리 스타일 가점은 등급 바로 뒤 (순서의 원본은 config.RANK_KEYS)
-        "pref_style": -_pref_style_count(outfit, pref_styles),
+        "pref_style": -_pref_style_count(piece_cards, pref_styles),
         # T-63: 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로
         "no_outer": int(not outfit.has_outer
                         and outer_need in config.OUTER_NEED_WANTS_OUTER),
@@ -262,7 +269,7 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
         reasons.append("상의 두 겹이 '가능' 등급 → 1순위에는 올리지 않는다 (T-48)")
 
     return Scored(outfit=outfit, warmth=warmth, key=key, outer_top=outer_top,
-                  reasons=tuple(dict.fromkeys(reasons)))
+                  piece_cards=piece_cards, reasons=tuple(dict.fromkeys(reasons)))
 
 
 # 세 벌을 못 채울 때 푸는 순서. 앞쪽을 먼저 풀고, 그래도 못 채우면 다음을 푼다.
@@ -467,7 +474,7 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
 # ------------------------------------------- T-59: 자리에 넣을 스타일 고르기
 
 def _style_distance(tables: Tables, a: str, b: str) -> int:
-    """두 스타일이 얼마나 먼가 (02 '스타일 궁합' 등급 → config.STYLE_DISTANCE).
+    """두 카드 묶음이 얼마나 먼가 (02 '묶음 궁합' → config.STYLE_DISTANCE, T-66).
 
     표가 한쪽만 적혀 있을 수 있어 **가까운 쪽으로** 읽는다 — 비슷한 둘을
     실수로 '먼 것'으로 뽑지 않게.
@@ -476,9 +483,10 @@ def _style_distance(tables: Tables, a: str, b: str) -> int:
         return 0
     seen = []
     for first, second in ((a, b), (b, a)):
-        grade = tables.style_fit.get(first, {}).get(second)
-        if grade is not None:
-            seen.append(config.STYLE_DISTANCE.get(grade, config.STYLE_DISTANCE_UNKNOWN))
+        grade = (tables.card_fit(first, second)
+                 or tables.style_fit.get(first, {}).get(second))
+        if grade in config.STYLE_DISTANCE:
+            seen.append(config.STYLE_DISTANCE[grade])
     return min(seen) if seen else config.STYLE_DISTANCE_UNKNOWN
 
 
@@ -495,11 +503,11 @@ def _style_supply(tables: Tables, cands: dict) -> dict:
                 continue
             names.add(cand.item.name)
             items[cand.item.name] = cand.item
-    supply = {style: 0 for style in tables.styles}
+    supply = {card: 0 for card in tables.card_styles}
     for item in items.values():
-        for style in item.styles:
-            if style in supply:
-                supply[style] += 1
+        for card in tables.cards_of_item(item):
+            if card in supply:
+                supply[card] += 1
     return supply
 
 
@@ -513,10 +521,13 @@ def choose_slot_styles(tables: Tables, cands: dict, *, sex: str,
     성별 전용 스타일은 빠진다 (남성 10개 · 여성 11개, D-03).
     """
     count = config.OUTFIT_COUNT if count is None else count
-    allowed = tables.styles_for_sex(tables.styles, sex)
+    allowed = tables.cards_for_sex(sex)
     order = {style: index for index, style in enumerate(allowed)}
     supply = _style_supply(tables, cands)
 
+    # 사용자가 13개 스타일 이름을 줬으면 카드 묶음 이름으로 바꾼다 (T-66).
+    # 같은 묶음으로 들어오는 둘(미니멀 · 포멀 → '깔끔')은 하나로 합친다
+    picked = list(dict.fromkeys(tables.card_of(style) for style in picked))
     chosen = [style for style in picked if style in order][:count]
     # '나': 그날 후보가 많은 스타일만 본다 (상위 STYLE_SUPPLY_POOL개)
     pool = sorted(allowed, key=lambda style: (-supply.get(style, 0), order[style]))
@@ -544,7 +555,8 @@ def claim_order(tables: Tables, cands: dict, styles: tuple[str, ...]) -> tuple[i
         return tuple(range(len(styles)))
 
     def supply(style: str, slot: str) -> int:
-        return sum(1 for c in cands.get(slot, []) if style in c.item.styles)
+        return sum(1 for c in cands.get(slot, [])
+                   if style in tables.cards_of_item(c.item))
 
     return tuple(sorted(range(len(styles)),
                         key=lambda i: (supply(styles[i], "outer"),

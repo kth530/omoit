@@ -116,3 +116,42 @@ def test_config_decision_ids_documented():
         assert f"| {ident} |" in text, ident
     assert "베이지" in text  # T-07
     assert len(config.SHOE_BASE_COLORS) == 8
+
+
+def test_style_groups_map_13_to_7(t):
+    """T-66: 02 '스타일 묶음'이 스타일 13개를 카드 7개로 묶는다.
+
+    아이템에 붙은 스타일은 13개 그대로다 — 아이템끼리의 궁합은 '스타일 궁합'
+    13 × 13으로 본다 (D-02 · D-03). 묶음은 **카드**에만 쓴다.
+    """
+    assert len(t.card_styles) == 7
+    assert len(t.styles) == 13
+    assert set(t.group_of) == set(t.styles)             # 13개 모두 묶음이 있다
+    assert set(t.group_of.values()) == set(t.card_styles)
+    assert t.card_of("미니멀") == t.card_of("포멀") == "깔끔"
+    assert t.card_of("스포티") == t.card_of("고프코어")
+    # 성별 전용 묶음 (D-03)
+    assert "아메카지" not in t.cards_for_sex("여성")
+    assert "러블리" not in t.cards_for_sex("남성")
+    assert set(t.cards_for_sex("여성")) <= set(t.card_styles)
+    # 7 × 7 궁합은 아이템 궁합과 같은 기준으로 채웠다 (멤버 중 가장 좋은 판정)
+    for a in t.card_styles:
+        for b in t.card_styles:
+            got = t.card_fit(a, b)
+            assert got in ("OK", "주의", "X", "—", None), (a, b, got)
+    assert t.card_fit("캐주얼", "캐주얼") == "OK"
+
+
+def test_bundle_blocks_similar_items(t):
+    """OQ-20 · T-66: 01 '묶음' 칸이 있으면 표를 **묶음 이름으로도** 찾는다.
+
+    기모 · 비슷한 아이템은 01에서 다른 아이템이라, 원래 옷에 걸어 둔 '빼기'를
+    그대로 통과했다 (후드 집업 → 기모 후드 집업 · 부츠 → 롱부츠).
+    """
+    assert t.items["후드 집업"].bundle == t.items["기모 후드 집업"].bundle == "후드 집업류"
+    assert t.items["부츠"].bundle == t.items["롱부츠"].bundle == "부츠류"
+    assert t.bundle_names("기모 슬랙스") == ("기모 슬랙스", "슬랙스류")
+    assert t.bundle_names("블레이저") == ("블레이저",)       # 묶음이 없으면 이름만
+    # 묶음으로 찾아도 '빼기' · X가 걸린다
+    assert t.outer_top_grade("기모 후드 집업", "슬랙스") == "빼기"
+    assert t.excluded_together(["기모 트레이닝 · 조거 팬츠", "롱부츠"]) == "X"

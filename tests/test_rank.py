@@ -593,16 +593,15 @@ def _cands(t, sex, temp):
 
 
 def test_choose_slot_styles_picks_far_apart_styles(t):
-    """자리 스타일은 '그날 후보가 많은' 것 중 '서로 먼' 것끼리 (12/09 결정)."""
+    """카드는 '그날 후보가 많은' 묶음 중 '서로 먼' 것끼리 (T-59 · T-66)."""
     cands, _w = _cands(t, "여성", 20)
     got = rank.choose_slot_styles(t, cands, sex="여성")
     assert len(got) == config.OUTFIT_COUNT and len(set(got)) == len(got)
-    allowed = t.styles_for_sex(t.styles, "여성")
-    assert set(got) <= set(allowed)
-    # 서로 '먼' 것 — 02 '스타일 궁합'이 셋 다 OK로 이어지지는 않는다
-    assert any(t.style_fit.get(a, {}).get(b) != "OK"
-               for a in got for b in got if a != b)
-    # 후보가 거의 없는 스타일은 올라오지 않는다 (상위 config.STYLE_SUPPLY_POOL개 안에서 고른다)
+    allowed = t.cards_for_sex("여성")
+    assert set(got) <= set(allowed), "카드는 02 '스타일 묶음'의 묶음 이름이다"
+    # 서로 '먼' 것 — '묶음 궁합'이 셋 다 OK로 이어지지는 않는다
+    assert any(t.card_fit(a, b) != "OK" for a in got for b in got if a != b)
+    # 후보가 거의 없는 묶음은 올라오지 않는다 (상위 config.STYLE_SUPPLY_POOL개 안에서)
     supply = rank._style_supply(t, cands)
     pool = sorted(allowed, key=lambda s: -supply.get(s, 0))[:config.STYLE_SUPPLY_POOL]
     assert set(got) <= set(pool)
@@ -613,10 +612,15 @@ def test_choose_slot_styles_is_fixed_and_keeps_user_pick(t):
     cands, _w = _cands(t, "남성", 20)
     first = rank.choose_slot_styles(t, cands, sex="남성")
     assert first == rank.choose_slot_styles(t, cands, sex="남성")
+    # 13개 스타일 이름을 줘도 묶음 이름으로 바꿔 앉힌다 (T-66)
     picked = rank.choose_slot_styles(t, cands, sex="남성", picked=("미니멀",))
-    assert picked[0] == "미니멀" and len(set(picked)) == config.OUTFIT_COUNT
-    # 성별 전용 스타일은 섞이지 않는다 (D-03)
-    assert "걸리시" not in rank.choose_slot_styles(t, cands, sex="남성")
+    assert picked[0] == t.card_of("미니멀") == "깔끔"
+    assert len(set(picked)) == config.OUTFIT_COUNT
+    # 같은 묶음으로 들어오는 둘은 하나로 합친다
+    both = rank.choose_slot_styles(t, cands, sex="남성", picked=("미니멀", "포멀"))
+    assert both[0] == "깔끔" and len(set(both)) == config.OUTFIT_COUNT
+    # 성별 전용 묶음은 섞이지 않는다 (D-03)
+    assert "러블리" not in rank.choose_slot_styles(t, cands, sex="남성")
 
 
 def test_slot_styles_change_what_each_slot_shows(t):
@@ -637,7 +641,7 @@ def test_slot_styles_change_what_each_slot_shows(t):
     assert [s.slot_style for s in picked] == list(styles)
     # 자리마다 그 스타일 가점이 매겨져 있다
     for s in picked:
-        assert s.key["pref_style"] == -rank._pref_style_count(s.outfit, (s.slot_style,))
+        assert s.key["pref_style"] == -s.card_hits(s.slot_style)
 
 
 def test_style_filter_keeps_only_matching_outer(t):
@@ -649,13 +653,13 @@ def test_style_filter_keeps_only_matching_outer(t):
     assert config.STYLE_SLOT_OUTER_FILTER and config.STYLE_SLOT_SHOE_FILTER
     s = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
                                           ("outer", "후드 집업")]))
-    assert "포멀" not in t.items["후드 집업"].styles
-    assert not s.with_style("포멀").slot_fits("포멀", "outer")
-    assert s.with_style("캐주얼").slot_fits("캐주얼", "outer")
-    # 속 아우터는 보지 않는다 (겹쳐 입을 길을 막지 않는다)
+    assert "깔끔" not in t.cards_of_item(t.items["후드 집업"])
+    assert not s.slot_fits("깔끔", "outer")
+    assert s.slot_fits("캐주얼", "outer")
+    # 코트는 '깔끔'이라 통과한다
     two = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
                                             ("outer", "겨울 울 코트")]))
-    assert two.with_style("포멀").slot_fits("포멀", "outer")
+    assert two.slot_fits("깔끔", "outer")
 
 
 def test_claim_order_lets_scarce_styles_pick_first(t):
@@ -663,7 +667,7 @@ def test_claim_order_lets_scarce_styles_pick_first(t):
     from engine import candidates
     w = weather.read(t, temp_min=14, temp_max=18)
     cands = candidates.collect_with_legwear(t, w, sex="여성")
-    styles = ("캐주얼", "포멀")                      # 캐주얼이 아우터가 훨씬 많다
+    styles = ("캐주얼", "깔끔")                      # 캐주얼이 아우터가 훨씬 많다
     assert rank.claim_order(t, cands, styles) == (1, 0)
     # 끄면 화면 순서대로 고른다
     config.STYLE_SCARCE_FIRST = False
