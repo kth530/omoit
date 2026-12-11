@@ -92,7 +92,7 @@ def test_item_styles_75(build):
     items = build["02_item_styles"]["items"]
     assert len(items) == 79  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다
     assert "I76" not in items
-    assert items["I27"]["styles"] == ["캐주얼", "미니멀", "스트릿", "스포티"]
+    assert items["I27"]["styles"] == ["캐주얼", "스트릿"]   # T-70: 태그 2~3개로 정리
 
 
 def test_pairs_139(build):

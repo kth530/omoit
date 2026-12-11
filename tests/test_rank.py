@@ -658,7 +658,8 @@ def test_style_filter_keeps_only_matching_outer(t):
                                           ("outer", "후드 집업")]))
     assert "깔끔" not in t.cards_of_item(t.items["후드 집업"])
     assert not s.slot_fits("깔끔", "outer")
-    assert s.slot_fits(t.card_of("캐주얼"), "outer")
+    # 후드 집업은 T-70으로 '스트릿'만 남았다 (D-18: 무난한 옷은 맞는 카드에만)
+    assert s.slot_fits(t.card_of("스트릿"), "outer")
     # 코트는 '깔끔'이라 통과한다
     two = scored(t, fake(t, "C009", pieces=[("top", "맨투맨"), ("bottom", "슬랙스"),
                                             ("outer", "겨울 울 코트")]))
@@ -670,8 +671,13 @@ def test_claim_order_lets_scarce_styles_pick_first(t):
     from engine import candidates
     w = weather.read(t, temp_min=14, temp_max=18)
     cands = candidates.collect_with_legwear(t, w, sex="여성")
-    styles = (t.card_of("캐주얼"), "깔끔")           # 캐주얼이 아우터가 훨씬 많다
-    assert rank.claim_order(t, cands, styles) == (1, 0)
+    styles = (t.card_of("캐주얼"), "깔끔")
+    # 어느 쪽이 아우터가 적은지는 표에서 읽는다 (태그가 바뀌면 따라가게)
+    supply = [sum(1 for c in cands["outer"] if style in t.cards_of_item(c.item))
+              for style in styles]
+    assert supply[0] != supply[1]
+    scarce = 0 if supply[0] < supply[1] else 1
+    assert rank.claim_order(t, cands, styles) == (scarce, 1 - scarce)
     # 끄면 화면 순서대로 고른다
     config.STYLE_SCARCE_FIRST = False
     try:
@@ -697,13 +703,14 @@ def test_wide_style_items_go_back(t):
     넓게 붙은 옷이 어느 카드에서나 1위로 올라와 카드마다 비슷한 룩이 됐다 (#124 · #125 · #136).
     """
     assert config.STYLE_SPREAD_PENALTY and config.STYLE_SPREAD_WIDE == 5
-    wide = len(t.items["가죽 스니커즈"].styles)
+    # T-70으로 태그를 2~3개로 줄인 뒤에는 **더비 · 구두(7개, 장원 확인 보류)만** 남았다
+    wide = len(t.items["더비 · 구두"].styles)
     narrow = len(t.items["러닝화"].styles)
     assert wide > config.STYLE_SPREAD_WIDE >= narrow
 
     base = dict(pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
     plain = scored(t, fake(t, "C009", shoes="러닝화", **base))
-    broad = scored(t, fake(t, "C009", shoes="가죽 스니커즈", **base))
+    broad = scored(t, fake(t, "C009", shoes="더비 · 구두", **base))
     assert plain.key["style_spread"] == 0
     assert broad.key["style_spread"] == 1
     assert plain.sort_key < broad.sort_key
@@ -713,7 +720,7 @@ def test_wide_style_items_go_back(t):
         pair_id="C009",
         pieces=(outfit_mod.Piece(slot="top", item=t.items["맨투맨"]),
                 outfit_mod.Piece(slot="bottom", item=t.items["데님 팬츠"]),
-                outfit_mod.Piece(slot="shoes", item=t.items["가죽 스니커즈"],
+                outfit_mod.Piece(slot="shoes", item=t.items["더비 · 구두"],
                                  optional=True)),
         pair_grade="기본", style_caution=0, reasons=(), colors=("네이비", "연청", "검정"),
         challenge_count=0, pc_recommend_count=0)
