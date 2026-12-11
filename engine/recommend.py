@@ -66,7 +66,7 @@ def recommend(request: Request, tables: Tables | None = None) -> dict:
 
     # T-59: 자리에 앉힐 스타일. 끄면 예전처럼 한 줄 정렬의 1 · 2 · 3위가 된다
     slot_styles = (rank.choose_slot_styles(tables, cands, sex=request.sex,
-                                           picked=request.styles)
+                                           picked=request.styles, weather=weather)
                    if config.STYLE_SLOTS else ())
 
     palettes = color_mod.slot_palettes(tables)

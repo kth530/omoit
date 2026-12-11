@@ -532,15 +532,21 @@ def _style_supply(tables: Tables, cands: dict) -> dict:
 
 def choose_slot_styles(tables: Tables, cands: dict, *, sex: str,
                        picked: tuple[str, ...] = (),
-                       count: int | None = None) -> tuple[str, ...]:
+                       count: int | None = None,
+                       weather: Weather | None = None) -> tuple[str, ...]:
     """자리에 넣을 스타일을 고른다 (T-59 · 12/09 결정: '나'+'다' 섞기).
 
     ① 사용자가 고른 스타일을 먼저 앉힌다 ② 남은 자리는 **그날 후보가 많고**
     ③ **이미 앉은 스타일과 먼** 스타일로 채운다. 같으면 표 순서 (결과 고정).
     성별 전용 스타일은 빠진다 (남성 10개 · 여성 11개, D-03).
+
+    T-72: `config.CARD_MIN_MORNING`에 적힌 카드는 그보다 추운 날 아예 안 앉힌다 —
+    **사용자가 골랐어도 빠진다** (겨울 러블리는 억지로 채우지 않는다, 12/11 회의).
     """
     count = config.OUTFIT_COUNT if count is None else count
-    allowed = tables.cards_for_sex(sex)
+    allowed = [card for card in tables.cards_for_sex(sex)
+               if weather is None
+               or weather.temp_min >= config.CARD_MIN_MORNING.get(card, -99)]
     order = {style: index for index, style in enumerate(allowed)}
     supply = _style_supply(tables, cands)
 

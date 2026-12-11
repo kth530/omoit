@@ -1,5 +1,7 @@
 """7단계 정렬 · 3개 고르기."""
 
+from dataclasses import replace
+
 import pytest
 
 from engine import (color as color_mod, config, load, outfit as outfit_mod, rank,
@@ -700,32 +702,32 @@ def test_no_outer_goes_back_when_outer_is_wanted(t):
 
 
 def test_wide_style_items_go_back(t):
-    """D-18 B · T-69: 여러 스타일에 걸친 '무난한' 옷은 카드 1위에서 뒤로.
+    """D-18 B · T-69: 여러 스타일에 걸친 '무난한' 옷은 카드 1위에서 뒤로 — **지금은 꺼져 있다**.
 
-    02 '아이템 스타일'의 태그 수를 그대로 쓴다 — 가죽 스니커즈 7 · 셔츠 7 · 카디건 6처럼
-    넓게 붙은 옷이 어느 카드에서나 1위로 올라와 카드마다 비슷한 룩이 됐다 (#124 · #125 · #136).
-
-    **T-70으로 깃발은 내렸다** (태그를 2~3개로 줄이니 켜도 꺼도 0/90). 기능은 남겨 두고
-    여기서 켜서 확인한다 — 더비 · 구두 태그가 정해지면 다시 켤 수 있게.
+    02 '아이템 스타일'의 태그 수를 그대로 쓰는 수였다. T-70(태그 2~3개로 정리) ·
+    T-73(더비 · 구두를 넷으로)으로 **기준을 넘는 아이템이 하나도 안 남아** 켜도 꺼도
+    90줄 중 0줄이 바뀐다. 기능은 남겨 두고 깃발만 내렸다 (`STYLE_SPREAD_PENALTY`).
     """
-    assert not config.STYLE_SPREAD_PENALTY           # T-70: 기본은 꺼짐
-    assert config.STYLE_SPREAD_WIDE == 5
-    # T-70으로 태그를 2~3개로 줄인 뒤에는 **더비 · 구두(7개, 장원 확인 보류)만** 남았다
-    wide = len(t.items["더비 · 구두"].styles)
-    narrow = len(t.items["러닝화"].styles)
-    assert wide > config.STYLE_SPREAD_WIDE >= narrow
+    assert not config.STYLE_SPREAD_PENALTY           # T-70 · T-73: 기본은 꺼짐
+    # 표에서 읽는다 — 기준을 넘는 아이템이 없는 것이 '끈 이유'다
+    assert max(len(i.styles) for i in t.items.values()) <= config.STYLE_SPREAD_WIDE
 
     base = dict(pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
+    assert scored(t, fake(t, "C009", shoes="더비 · 구두", **base)).key["style_spread"] == 0
+
+    # 켜면 기준을 넘는 조각만 센다 (더비 · 구두 태그가 다시 넓어지면 쓸 수 있게 남겨 둔다)
     config.STYLE_SPREAD_PENALTY = True
     try:
-        plain = scored(t, fake(t, "C009", shoes="러닝화", **base))
-        broad = scored(t, fake(t, "C009", shoes="더비 · 구두", **base))
-        assert plain.key["style_spread"] == 0
-        assert broad.key["style_spread"] == 1
-        assert plain.sort_key < broad.sort_key
-        # 꺼 두면 아무것도 안 깎는다 (지금 기본값)
-        config.STYLE_SPREAD_PENALTY = False
-        assert scored(t, fake(t, "C009", shoes="더비 · 구두", **base)).key["style_spread"] == 0
+        broad = replace(t.items["더비 · 구두"],
+                        styles=tuple(f"스타일{n}" for n in range(config.STYLE_SPREAD_WIDE + 1)))
+        wide = outfit_mod.Outfit(
+            pair_id="C009",
+            pieces=(outfit_mod.Piece(slot="top", item=t.items["맨투맨"]),
+                    outfit_mod.Piece(slot="bottom", item=t.items["데님 팬츠"]),
+                    outfit_mod.Piece(slot="shoes", item=broad)),
+            pair_grade="기본", style_caution=0, reasons=(), colors=("네이비", "연청", "검정"),
+            challenge_count=0, pc_recommend_count=0)
+        assert rank._style_spread(wide) == 1
     finally:
         config.STYLE_SPREAD_PENALTY = False
 
