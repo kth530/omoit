@@ -701,19 +701,30 @@ def test_wide_style_items_go_back(t):
 
     02 '아이템 스타일'의 태그 수를 그대로 쓴다 — 가죽 스니커즈 7 · 셔츠 7 · 카디건 6처럼
     넓게 붙은 옷이 어느 카드에서나 1위로 올라와 카드마다 비슷한 룩이 됐다 (#124 · #125 · #136).
+
+    **T-70으로 깃발은 내렸다** (태그를 2~3개로 줄이니 켜도 꺼도 0/90). 기능은 남겨 두고
+    여기서 켜서 확인한다 — 더비 · 구두 태그가 정해지면 다시 켤 수 있게.
     """
-    assert config.STYLE_SPREAD_PENALTY and config.STYLE_SPREAD_WIDE == 5
+    assert not config.STYLE_SPREAD_PENALTY           # T-70: 기본은 꺼짐
+    assert config.STYLE_SPREAD_WIDE == 5
     # T-70으로 태그를 2~3개로 줄인 뒤에는 **더비 · 구두(7개, 장원 확인 보류)만** 남았다
     wide = len(t.items["더비 · 구두"].styles)
     narrow = len(t.items["러닝화"].styles)
     assert wide > config.STYLE_SPREAD_WIDE >= narrow
 
     base = dict(pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
-    plain = scored(t, fake(t, "C009", shoes="러닝화", **base))
-    broad = scored(t, fake(t, "C009", shoes="더비 · 구두", **base))
-    assert plain.key["style_spread"] == 0
-    assert broad.key["style_spread"] == 1
-    assert plain.sort_key < broad.sort_key
+    config.STYLE_SPREAD_PENALTY = True
+    try:
+        plain = scored(t, fake(t, "C009", shoes="러닝화", **base))
+        broad = scored(t, fake(t, "C009", shoes="더비 · 구두", **base))
+        assert plain.key["style_spread"] == 0
+        assert broad.key["style_spread"] == 1
+        assert plain.sort_key < broad.sort_key
+        # 꺼 두면 아무것도 안 깎는다 (지금 기본값)
+        config.STYLE_SPREAD_PENALTY = False
+        assert scored(t, fake(t, "C009", shoes="더비 · 구두", **base)).key["style_spread"] == 0
+    finally:
+        config.STYLE_SPREAD_PENALTY = False
 
     # '있으면 좋다' 칸(선택)은 세지 않는다
     optional = outfit_mod.Outfit(
