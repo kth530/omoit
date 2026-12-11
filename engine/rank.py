@@ -185,6 +185,19 @@ def _basic_count(outfit: Outfit) -> int:
     return sum(1 for p in outfit.pieces if p.item.basic and not p.optional)
 
 
+def _style_spread(outfit: Outfit) -> int:
+    """D-18: 여러 스타일에 걸친 '무난한' 조각 수 (작을수록 앞).
+
+    02 '아이템 스타일'의 태그 수를 그대로 쓴다 — 넓게 붙은 옷(가죽 스니커즈 7 · 셔츠 7 ·
+    카디건 6)은 어느 카드에서나 1위로 올라와 카드마다 비슷한 룩이 됐다
+    (2차 · 3차 검수 #124 · #125 · #136). '있으면 좋다' 칸(선택)은 세지 않는다.
+    """
+    if not config.STYLE_SPREAD_PENALTY:
+        return 0
+    return sum(1 for p in outfit.pieces
+               if not p.optional and len(p.item.styles) > config.STYLE_SPREAD_WIDE)
+
+
 def _piece_cards(tables: Tables, outfit: Outfit) -> tuple[frozenset, ...]:
     """조각마다 속한 카드 묶음 (T-66) — 02 '스타일 묶음'으로 13개를 7개로 바꾼다."""
     return tuple(frozenset(tables.cards_of_item(p.item)) for p in outfit.pieces)
@@ -219,7 +232,9 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
         # T-63: 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로
         "no_outer": int(not outfit.has_outer
                         and outer_need in config.OUTER_NEED_WANTS_OUTER),
-        # OQ-21: 자리 스타일이 정해진 뒤에 with_style()이 채운다 (여기서는 0)
+        # D-18: 여러 스타일에 걸친 '무난한' 조각 수 (적을수록 앞)
+        "style_spread": _style_spread(outfit),
+        # T-63: 카드 스타일이 정해진 뒤에 with_style()이 채운다 (여기서는 0)
         "style_slot": 0,
         "tier2": outfit.tier2_count,          # T-01: 2순위 아이템이 적은 쪽
         "style_caution": outfit.style_caution,

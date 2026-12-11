@@ -444,7 +444,8 @@ def test_style_layer_never_first(t):
     속 아우터(후드 집업 · 카디건)가 기본템이라 그냥 두면 정렬 7기준 '기본템 수'에서
     한 겹을 이겨 1순위를 10/30이나 차지했다.
     """
-    layered = scored(t, fake(t, "C009", style_layered=True, shoes="가죽 스니커즈"))
+    # T-69(태그 수 벌점)가 먼저 끼어들지 않게 신발을 같게 둔다 (가죽 스니커즈 7 vs 러닝화 4)
+    layered = scored(t, fake(t, "C009", style_layered=True, shoes="러닝화"))
     plain = scored(t, fake(t, "C033", shoes="러닝화",
                            pieces=[("top", "맨투맨"), ("bottom", "슬랙스")]))
     assert layered.sort_key < plain.sort_key, "멋 레이어드가 정렬에서는 더 앞이다"
@@ -462,7 +463,7 @@ def test_point_never_first_in_tail_mode(t):
     무채색으로 두고 2 · 3순위에만 올린다.
     """
     assert config.POINT_WHERE == "always"          # 기본값
-    point = scored(t, fake(t, "C009", shoes="가죽 스니커즈"))
+    point = scored(t, fake(t, "C009", shoes="러닝화"))     # T-69: 신발을 같게
     point = rank.score(t, outfit_mod.Outfit(
         pair_id="C009", pieces=point.outfit.pieces, pair_grade="기본",
         colors=point.outfit.colors, point_color="버건디"),
@@ -532,7 +533,7 @@ def test_style_layer_allowed_first_when_nothing_else(t):
 
 def test_warmth_driven_two_layer_can_be_first(t):
     """따뜻함 때문에 필요한 두 겹(T-31)은 1순위에 올 수 있다 (T-33과 다른 점)."""
-    warm_two = scored(t, fake(t, "C009", style_layered=False, shoes="가죽 스니커즈"))
+    warm_two = scored(t, fake(t, "C009", style_layered=False, shoes="러닝화"))
     plain = scored(t, fake(t, "C033", shoes="러닝화",
                            pieces=[("top", "맨투맨"), ("bottom", "슬랙스")]))
     got = rank.pick([warm_two, plain], count=1)
@@ -687,3 +688,33 @@ def test_no_outer_goes_back_when_outer_is_wanted(t):
     assert rank.score(t, o, warm, wet=False, outer_need="권장").key["no_outer"] == 1
     assert rank.score(t, o, warm, wet=False, outer_need="없음").key["no_outer"] == 0
     assert rank.score(t, o, warm, wet=False).key["no_outer"] == 0     # 안 주면 안 본다
+
+
+def test_wide_style_items_go_back(t):
+    """D-18 B · T-69: 여러 스타일에 걸친 '무난한' 옷은 카드 1위에서 뒤로.
+
+    02 '아이템 스타일'의 태그 수를 그대로 쓴다 — 가죽 스니커즈 7 · 셔츠 7 · 카디건 6처럼
+    넓게 붙은 옷이 어느 카드에서나 1위로 올라와 카드마다 비슷한 룩이 됐다 (#124 · #125 · #136).
+    """
+    assert config.STYLE_SPREAD_PENALTY and config.STYLE_SPREAD_WIDE == 5
+    wide = len(t.items["가죽 스니커즈"].styles)
+    narrow = len(t.items["러닝화"].styles)
+    assert wide > config.STYLE_SPREAD_WIDE >= narrow
+
+    base = dict(pieces=[("top", "맨투맨"), ("bottom", "데님 팬츠")])
+    plain = scored(t, fake(t, "C009", shoes="러닝화", **base))
+    broad = scored(t, fake(t, "C009", shoes="가죽 스니커즈", **base))
+    assert plain.key["style_spread"] == 0
+    assert broad.key["style_spread"] == 1
+    assert plain.sort_key < broad.sort_key
+
+    # '있으면 좋다' 칸(선택)은 세지 않는다
+    optional = outfit_mod.Outfit(
+        pair_id="C009",
+        pieces=(outfit_mod.Piece(slot="top", item=t.items["맨투맨"]),
+                outfit_mod.Piece(slot="bottom", item=t.items["데님 팬츠"]),
+                outfit_mod.Piece(slot="shoes", item=t.items["가죽 스니커즈"],
+                                 optional=True)),
+        pair_grade="기본", style_caution=0, reasons=(), colors=("네이비", "연청", "검정"),
+        challenge_count=0, pc_recommend_count=0)
+    assert rank._style_spread(optional) == 0
