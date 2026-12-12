@@ -103,7 +103,8 @@ def test_pairs_139(build):
     # T-68: 반바지 넷 — 여성 기본 · 남성 가능 (T-58 ⑥을 따랐다)
     # T-74: 큐롯 · 치마바지 14줄 (미디 · 플리츠 스커트와 같은 등급 — 기본 3 · 가능 11)
     # T-76: C076 · C079 · C138을 가능 → 기본 (4차 검수 12/12)
-    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 53, "가능": 113, "빼기": 18}
+    # T-78: C045 · C062 · C102 · C128 · C148을 가능 → 기본 (4차 검수 12/12)
+    assert Counter(p["grade"] for p in pairs.values()) == {"기본": 58, "가능": 108, "빼기": 18}
     assert pairs["C067"]["grade"] == pairs["C101"]["grade"] == "기본"
     assert Counter(p["kind"] for p in pairs.values()) == {"상하의": 180, "원피스": 4}
     assert pairs["C009"]["top"] == "맨투맨"

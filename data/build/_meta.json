@@ -11,12 +11,12 @@
     {
       "file": "data/source/01_weather_items.xlsx",
       "table": "옷 · 날씨표",
-      "sha256": "d6c9d775b0063c2da77a11e497c5ac6d04ca902131ad9da3e2dda722094095b9"
+      "sha256": "727ce3884c27906bfb1fc3c576e89f4b6ba21a0d4ef0417baaaaea736f0c8028"
     },
     {
       "file": "data/source/02_outfit_combos.xlsx",
       "table": "옷 조합표",
-      "sha256": "c00b9528c5cbba306f4276a708e5cb8072928d5527e9d8e2b519c42c13ba83d7"
+      "sha256": "3595f08a4f93c2ed10ef02ac0742ec84be09c1d81cf27a8caa95b0f6532b01d3"
     },
     {
       "file": "data/source/03_color_pairs.xlsx",
