@@ -746,7 +746,7 @@
       "layering_advised": null,
       "target_temp": null,
       "outdoor_need_clo": null,
-      "target_clo_min": 0.25,
+      "target_clo_min": 0.2,
       "target_clo_max": 0.45,
       "indoor_clo_max": null,
       "example_clo": 0.37,
