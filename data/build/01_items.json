@@ -80,7 +80,9 @@
     "I77",
     "I78",
     "I79",
-    "I80"
+    "I80",
+    "I81",
+    "I82"
   ],
   "items": {
     "I01": {
@@ -276,9 +278,9 @@
       "slot": "아우터",
       "name": "플리스",
       "thickness": "보통",
-      "temp_min": 5,
+      "temp_min": 2,
       "temp_max": 11,
-      "tier2_range_text": "3~13℃",
+      "tier2_range_text": "0~13℃",
       "layer": null,
       "clo": 0.35,
       "clo_level": "두툼",
@@ -308,7 +310,7 @@
         "폴리스"
       ],
       "clo_source": "추정: 재킷(ET)",
-      "memo": null,
+      "memo": "12/12: 최저 5 → 2℃ (스포티 카드가 0~8℃에 쓸 아우터가 없었다 — T-74)",
       "use": true,
       "bundle": null
     },
@@ -3033,6 +3035,81 @@
       "memo": "D-19 ④ (12/11): 반바지를 넷으로 쪼갰다 (2차 · 3차 검수 #131 · #132 · #133 — '반바지의 범위가 어디까지인가')",
       "use": true,
       "bundle": "반바지류"
+    },
+    "I81": {
+      "id": "I81",
+      "slot": "하의",
+      "name": "큐롯 · 치마바지",
+      "thickness": "얇음",
+      "temp_min": 12,
+      "temp_max": 33,
+      "tier2_range_text": "10~35℃",
+      "layer": null,
+      "clo": 0.12,
+      "clo_level": "얇음",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "아이보리",
+        "베이지"
+      ],
+      "sub_colors": [
+        "흰색",
+        "그레이",
+        "네이비",
+        "브라운"
+      ],
+      "sex": "여성",
+      "search": "큐롯",
+      "search_variants": [
+        "치마바지",
+        "큐롯 팬츠"
+      ],
+      "clo_source": "확인 필요 (무신사 조회 전 — 미디 · 플리츠 스커트 0.14보다 짧음)",
+      "memo": "12/11 저녁 회의: 러블리 카드가 쓸 하의 추가 (T-74)",
+      "use": true,
+      "bundle": null
+    },
+    "I82": {
+      "id": "I82",
+      "slot": "아우터",
+      "name": "겨울 바람막이",
+      "thickness": "보통",
+      "temp_min": -5,
+      "temp_max": 12,
+      "tier2_range_text": "-7~14℃",
+      "layer": null,
+      "clo": 0.4,
+      "clo_level": "두툼",
+      "cool_delta": null,
+      "basic": "보통",
+      "drop_when_wet": null,
+      "main_colors": [
+        "검정",
+        "차콜",
+        "네이비",
+        "라이트그레이"
+      ],
+      "sub_colors": [
+        "카키",
+        "베이지",
+        "흰색",
+        "하늘"
+      ],
+      "sex": "공용",
+      "search": "겨울 바람막이",
+      "search_variants": [
+        "기모 바람막이",
+        "윈드브레이커",
+        "안감 바람막이"
+      ],
+      "clo_source": "확인 필요 (무신사 조회 전 — 야상 0.45보다 얇고 경량 패딩 0.35보다 두꺼움)",
+      "memo": "12/11 저녁 회의: 스포티 카드의 겨울 아우터 (T-74). 야상 · 경량 패딩과 경계가 애매해 스포티 전용으로 둔다",
+      "use": true,
+      "bundle": null
     }
   }
 }

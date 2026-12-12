@@ -11,9 +11,9 @@ def t():
 
 
 def test_items_merged(t):
-    # T-68: 반바지를 넷으로 쪼개 80개 (데님 · 치노 · 버뮤다 추가)
-    assert len(t.items) == 80
-    assert len(t.items_by_id) == 80
+    # T-74: 큐롯 · 치마바지(I81) · 겨울 바람막이(I82)를 더해 82개 (12/12 회의)
+    assert len(t.items) == 82
+    assert len(t.items_by_id) == 82
     mm = t.items["맨투맨"]
     assert mm.id == "I27"
     assert mm.slot == "상의" and mm.slot_code == "top"
