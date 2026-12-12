@@ -19,7 +19,7 @@ def test_items_merged(t):
     assert mm.slot == "상의" and mm.slot_code == "top"
     assert (mm.temp_min, mm.temp_max, mm.clo) == (-15, 19, 0.3)   # 01 v1.5
     assert mm.basic is True
-    assert mm.styles == ("캐주얼", "스트릿")      # 02에서 합쳐짐 (T-70 태그 정리)
+    assert mm.styles == ("캐주얼", "스트릿", "스포티")   # T-75: 스포티 카드 상의가 모자랐다
     # 히트텍은 스타일이 없다 (코디에 안 넣는다)
     assert t.items["히트텍 · 발열 내의"].styles == ()
     assert t.items["히트텍 · 발열 내의"].slot_code == "underwear"

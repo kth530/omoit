@@ -75,14 +75,19 @@ class Scored:
         return replace(self, key=key, reasons=reasons, slot_style=style)
 
     def slot_fits(self, style: str, slot: str) -> bool:
-        """그 칸(아우터 · 신발)이 이 카드 묶음에 붙어 있나 (T-63 · T-66).
+        """그 칸이 이 카드 묶음에 붙어 있나 (T-63 · T-66 · T-75).
 
-        아우터는 **겉에 보이는 것**만 본다 (속 아우터까지 요구하면 겹쳐 입을 길이 막힌다).
-        그 칸이 아예 없으면 True — 막을 이유가 없다.
+        **겉에 보이는 것만 본다** — 아우터는 속 아우터(`outer2`)를, 상의는 두 겹일 때
+        안쪽(`top`)을 뺀다. 속까지 요구하면 겹쳐 입을 길이 막히고, 안쪽은 깃 · 소매만
+        보인다 (T-65). 그 칸이 아예 없으면 True — 막을 이유가 없다.
         """
-        return all(style in cards
-                   for cards, p in zip(self.piece_cards, self.outfit.pieces)
-                   if p.slot == slot and not (slot == "outer" and p.role == "outer2"))
+        pairs = [(cards, p) for cards, p in zip(self.piece_cards, self.outfit.pieces)
+                 if p.slot == slot]
+        if slot == "outer":
+            pairs = [(c, p) for c, p in pairs if p.role != "outer2"]
+        elif slot == "top" and any(p.role == "top2" for _c, p in pairs):
+            pairs = [(c, p) for c, p in pairs if p.role == "top2"]
+        return all(style in cards for cards, _p in pairs)
 
     def _slot_miss(self, style: str) -> int:
         """T-63: 카드 묶음이 **안 붙은** 아우터 · 신발 칸 수 (작을수록 앞)."""
@@ -300,7 +305,7 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
 # 아홉 개나 있는데도 카디건이 스트릿 카드에 들어갔다 (D-19: 룩이 스타일다운 것이 먼저다).
 RELAX_ORDER = ("style_layer", "point", "top_layer",
                "outer", "top", "shoes", "color_signature", "pair",
-               "style_shoe", "style_outer", "outer_top")
+               "style_shoe", "style_bottom", "style_top", "style_outer", "outer_top")
 
 
 def pick(scored: list[Scored], weather: Weather | None = None, *,
@@ -386,14 +391,16 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
         if "top" not in relaxed and config.PREFER_UNIQUE_TOP:
             if s.top_key is not None and s.top_key in used_tops:
                 return False                                # T-57
-        # OQ-21 ①-d: 그 카드 스타일에 맞는 아우터 · 신발이 풀에 있을 때만 거른다
+        # OQ-21 ①-d: 그 카드 스타일에 맞는 옷이 풀에 있을 때만 거른다
         if s.slot_style is not None:
-            if ("style_outer" not in relaxed and config.STYLE_SLOT_OUTER_FILTER
-                    and has_fit(slot, "outer") and not s.slot_fits(s.slot_style, "outer")):
-                return False
-            if ("style_shoe" not in relaxed and config.STYLE_SLOT_SHOE_FILTER
-                    and has_fit(slot, "shoes") and not s.slot_fits(s.slot_style, "shoes")):
-                return False
+            for name, piece_slot, on in (
+                    ("style_outer", "outer", config.STYLE_SLOT_OUTER_FILTER),
+                    ("style_shoe", "shoes", config.STYLE_SLOT_SHOE_FILTER),
+                    ("style_top", "top", config.STYLE_SLOT_TOP_FILTER),
+                    ("style_bottom", "bottom", config.STYLE_SLOT_BOTTOM_FILTER)):
+                if (on and name not in relaxed and has_fit(slot, piece_slot)
+                        and not s.slot_fits(s.slot_style, piece_slot)):
+                    return False
         return True
 
     def take(s: Scored) -> None:

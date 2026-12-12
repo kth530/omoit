@@ -93,7 +93,7 @@ def test_item_styles_75(build):
     items = build["02_item_styles"]["items"]
     assert len(items) == 81  # 히트텍(I76)은 코디에 안 넣어서 스타일이 없다 (T-74로 둘 추가)
     assert "I76" not in items
-    assert items["I27"]["styles"] == ["캐주얼", "스트릿"]   # T-70: 태그 2~3개로 정리
+    assert items["I27"]["styles"] == ["캐주얼", "스트릿", "스포티"]   # T-75: 스포티 더함
 
 
 def test_pairs_139(build):
@@ -121,7 +121,8 @@ def test_exclusions_only_judged(build):
     """
     excl = build["02_exclusions"]
     assert all(p["verdict"] in ("X", "주의") for p in excl["pairs"])
-    assert len(excl["pairs"]) == 19          # 확정 9 + T-36의 5 + 조거 × 부츠류 5 (T-61)
+    # T-75: 슬랙스류 × 롱부츠 한 줄 추가 (4차 검수 #142)
+    assert len(excl["pairs"]) == 20          # 확정 9 + T-36의 5 + 조거 × 부츠류 5 + 슬랙스 × 롱부츠
     assert len(excl["_skipped"]) == 5        # 비우기로 정한 줄 (아이템이 없거나 해석이 과함)
     pairs = {frozenset({p["item_a"], p["item_b"]}): p["verdict"] for p in excl["pairs"]}
     # 기모 아이템은 01에서 다른 아이템이라 원래 옷의 판정을 그대로 통과한다 (OQ-20) —

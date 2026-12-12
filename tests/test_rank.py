@@ -433,13 +433,14 @@ def test_relax_order_starts_with_first_slot_rules(t):
     첫 카드는 다른 제약이 아직 아무것도 안 걸려 있어(쓴 것이 없다) 이 셋만이
     그 카드를 막을 수 있다. 그다음은 다양성(아우터 · 상의 · 신발) · 색 · 조합이다.
 
-    **스타일에 맞는 아우터 · 신발은 거의 맨 뒤다** (T-71) — 전에는 4 · 5번째라
+    **스타일에 맞는 옷(아우터 · 신발 · 상의)은 거의 맨 뒤다** (T-71 · T-75) — 전에는 4 · 5번째라
     색 · 상의 다양성보다 먼저 버려져, 맞는 아우터가 아홉 개 있는 날에도 카드에
     안 맞는 것이 들어갔다. D-19(룩이 스타일다운 것이 먼저)와 같은 방향이다.
     '빼기'(T-55)만 그보다 뒤에 있다.
     """
     assert rank.RELAX_ORDER[:3] == ("style_layer", "point", "top_layer")
-    assert rank.RELAX_ORDER[-3:] == ("style_shoe", "style_outer", "outer_top")
+    assert rank.RELAX_ORDER[-5:] == ("style_shoe", "style_bottom", "style_top",
+                                     "style_outer", "outer_top")
     assert "practical" not in rank.RELAX_ORDER
 
 
