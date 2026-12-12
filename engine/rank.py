@@ -216,8 +216,25 @@ def _pref_style_count(piece_cards, cards) -> int:
     return sum(1 for got in piece_cards if wanted & got)
 
 
+def _men_shorts(tables: Tables, outfit: Outfit, sex: str | None,
+                day_high: float | None) -> int:
+    """T-77: 남성 자리에서 반바지가 든 코디인가 (1이면 뒤로).
+
+    01 '묶음'이 '반바지류'인 하의를 본다. `MEN_LONG_BOTTOM_HEAT_OFF`가 있으면
+    낮 최고가 그 값 이상인 날에는 벌점을 끈다 ((나) 안).
+    """
+    if not config.MEN_LONG_BOTTOM_FIRST or sex != "남성":
+        return 0
+    off = config.MEN_LONG_BOTTOM_HEAT_OFF
+    if off is not None and day_high is not None and day_high >= off:
+        return 0
+    return int(any(p.item.bundle == "반바지류"
+                   for p in outfit.pieces if p.slot == "bottom"))
+
+
 def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
-          wet: bool, pref_styles=(), outer_need: str | None = None) -> Scored:
+          wet: bool, pref_styles=(), outer_need: str | None = None,
+          sex: str | None = None, day_high: float | None = None) -> Scored:
     """색까지 입힌 코디 + 따뜻함 판정 → 정렬 값과 이유를 붙인 Scored.
 
     outer_need는 01 '기온별 후보'의 아우터 필요도다 (T-63) — '필수 · 권장'이면
@@ -237,6 +254,8 @@ def score(tables: Tables, outfit: Outfit, warmth: Warmth, *,
         # T-63: 아우터가 '필수 · 권장'인 구간에서 아우터 없는 코디는 뒤로
         "no_outer": int(not outfit.has_outer
                         and outer_need in config.OUTER_NEED_WANTS_OUTER),
+        # T-77: 남성 자리에서는 반바지를 뒤로 (폭염은 예외)
+        "men_shorts": _men_shorts(tables, outfit, sex, day_high),
         # D-18: 여러 스타일에 걸친 '무난한' 조각 수 (적을수록 앞)
         "style_spread": _style_spread(outfit),
         # T-63: 카드 스타일이 정해진 뒤에 with_style()이 채운다 (여기서는 0)

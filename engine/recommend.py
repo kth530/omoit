@@ -86,7 +86,8 @@ def recommend(request: Request, tables: Tables | None = None) -> dict:
                     continue
                 scored.append(rank.score(
                     tables, fixed, warmth, wet=request.wet,
-                    pref_styles=request.styles, outer_need=weather.outer_need))
+                    pref_styles=request.styles, outer_need=weather.outer_need,
+                    sex=request.sex, day_high=weather.temp_max))
 
     # T-63: 쓸 아우터 · 신발이 적은 스타일 카드가 먼저 고른다 (화면 순서는 그대로)
     order = (rank.claim_order(tables, cands, slot_styles) if slot_styles else None)
