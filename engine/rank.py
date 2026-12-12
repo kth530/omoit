@@ -393,11 +393,14 @@ def pick(scored: list[Scored], weather: Weather | None = None, *,
                 return False                                # T-57
         # OQ-21 ①-d: 그 카드 스타일에 맞는 옷이 풀에 있을 때만 거른다
         if s.slot_style is not None:
+            # 하의는 카드 하나(러블리)를 뺀다 — 그 카드 하의가 스커트뿐이다 (T-76)
+            bottom_on = (config.STYLE_SLOT_BOTTOM_FILTER
+                         and s.slot_style not in config.STYLE_SLOT_BOTTOM_FILTER_SKIP)
             for name, piece_slot, on in (
                     ("style_outer", "outer", config.STYLE_SLOT_OUTER_FILTER),
                     ("style_shoe", "shoes", config.STYLE_SLOT_SHOE_FILTER),
                     ("style_top", "top", config.STYLE_SLOT_TOP_FILTER),
-                    ("style_bottom", "bottom", config.STYLE_SLOT_BOTTOM_FILTER)):
+                    ("style_bottom", "bottom", bottom_on)):
                 if (on and name not in relaxed and has_fit(slot, piece_slot)
                         and not s.slot_fits(s.slot_style, piece_slot)):
                     return False
